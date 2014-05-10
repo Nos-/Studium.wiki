@@ -258,3 +258,13 @@ Einbindungstest der Seite [[playground:luthers_bibel]]:
 Einbindungstest der Tag-Übersicht für "Informatik:":
 
 {{tagtopic>Informatik}}
+
+==== Pagelist-Bsp. ====
+
+<pagelist&[flags]>
+  * [[..:blog:|Blog Plugin]]
+  * [[..:discussion:|Discussion Plugin]]
+  * [[..:editor:|Editor Plugin]]
+  * [[..:tag:|Tag Plugin]]
+  * [[..:wrap|Wrap Plugin|This is shown in the description cell]]
+</pagelist>
