@@ -1,0 +1,5 @@
+====== Buchtest1 ======
+  * [[:start]]
+  * [[:studium:mitschriften]]
+  * [[:playground:playground]]
+  * [[:dokuwiki_technisches]]
