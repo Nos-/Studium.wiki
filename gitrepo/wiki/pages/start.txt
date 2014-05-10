@@ -1,7 +1,6 @@
-Willkommen im Mitschriftenwiki
-==============================
+====== Willkommen im Mitschriftenwiki ======
 
-Du tippst im Studium fleißig an deinem Rechner mit und möchtest deine Mitschriften nicht länger auf deiner Festplattte, bei Dropbox oder Google versauern lassen? Du bist es leid, nach jedem Studientag deine Aufzeichnungen aufwendig mit denen deiner Kommilitonen abzugleichen. Du benutzt eh viel lieber die [[http://www.wikipedia.org|Wikipedia]], als jedesmal in die Bibliothek zu gehen?
+Du tippst im Studium fleißig an deinem Rechner mit und möchtest deine Mitschriften nicht länger auf deiner Festplatte, bei Dropbox oder Google versauern lassen? Du bist es leid, nach jedem Studientag deine Aufzeichnungen aufwendig mit denen deiner Kommilitonen abzugleichen. Du benutzt eh viel lieber die [[http://www.wikipedia.org|Wikipedia]], als jedes mal in die Bibliothek zu gehen?
 
 Dann bist du hier richtig!
 
@@ -45,27 +44,25 @@ Stichwort basierte [[SeitenSuche]]
 
 </WRAP>
 
-Aufbau dieses Wikis
--------------------
+==== Aufbau dieses Wikis ====
 
 Dieses Wiki besteht aus den folgenden drei Bereichen:
 
-### Die "Spielwiese" (engl.: playground) ###
+=== Die "Spielwiese" (engl.: playground) ===
 
 Ist die Experimentierecke des Wikis. [[Playground:Playground|Sie]] bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
 
 
-### Der Bereich Studium ###
+=== Der Bereich Studium ===
 
 Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
 
-### Der Bereich Wiki/ Dokumentation ###
+=== Der Bereich Wiki/ Dokumentation ===
 
 Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
 
 
-FAQ (Häufig gestellte Fragen)
------------------------------
+==== FAQ (Häufig gestellte Fragen) ====
 
 * Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
 
