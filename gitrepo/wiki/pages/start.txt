@@ -1,0 +1,82 @@
+Willkommen im Mitschriftenwiki
+==============================
+
+Du tippst im Studium fleißig an deinem Rechner mit und möchtest deine Mitschriften nicht länger auf deiner Festplattte, bei Dropbox oder Google versauern lassen? Du bist es leid, nach jedem Studientag deine Aufzeichnungen aufwendig mit denen deiner Kommilitonen abzugleichen. Du benutzt eh viel lieber die [[http://www.wikipedia.org|Wikipedia]], als jedesmal in die Bibliothek zu gehen?
+
+Dann bist du hier richtig!
+
+Dieses [[http://de.wikipedia.org/wiki/Wiki|Wiki]] soll nach dem Vorbild der [[http://www.wikipedia.org|Wikipedia]] (nur im wesentlich kleinerem Rahmen), dem gemeinsamen Erstellen [[http://de.wikipedia.org/wiki/Open_Educational_Resources|freier Lerninhalte]] dienen. Das heißt, während deiner Vorlesungen schreibst du (allein oder zusammen mit anderen) z.B. in einem [[http://de.wikipedia.org/wiki/Etherpad|ChaosPad]] mit. Anschließend überarbeitest du deine Mitschriften und trägst sie ins Wiki ein. Der Vorteil hierbei besteht darin, das du dich beim Überarbeiten mit der entsprechenden Thematik auseinandersetzt und sie somit besser verstehen und dir besser merken kannst.
+
+Durch die gemeinsame Arbeit an den Einträgen - auch Wikiartikel genannt - können Fehler eher gefunden und korrigiert werden. Außerdem lässt sich somit eine größere Bandbreite an Themengebieten und verschiedene Sichtweisen auf sie realisieren.
+
+Für ein gutes Miteinander ist jedoch das einigen auf bestimmte Regeln wichtig:
+
+
+
+<WRAP center round info 45%>
+===== Benutzungsregeln =====
+
+Bitte beachte die [[Grundregeln dieses Wikis|Grundregeln dieses Wikis]]!
+
+Vor allem die Punkte:
+  * Nettiquette
+  * Was darf/ soll ins Wiki, was nicht
+  * "freie" Lizenz der Inhalte
+  * erst denken, dann editieren/ hochladen - die Einträge sind öffentlich!
+</WRAP>
+
+
+<WRAP right round box 40%>
+===== Übersicht per Stichwort-'wolken' =====
+
+(Für die Informatiker unter uns: Der Wikipediaartikel über [[http://de.wikipedia.org/wiki/TagCloud|"TagClouds"]] , ihre Funktion und einigen theoretischen Grundlagen ;-)
+
+**Stichworthäufigkeit per "Tag-cloud":**
+~~TAGCLOUD~~
+
+**Worthäufigkeit per "Word-Cloud":**
+~~CLOUD~~
+
+Stichwort basierte [[SeitenSuche]]
+
+**Die häufigsten Suchbegriffe als Wolke:**
+
+(derzeit abgeschaltet)
+
+</WRAP>
+
+Aufbau dieses Wikis
+-------------------
+
+Dieses Wiki besteht aus den folgenden drei Bereichen:
+
+### Die "Spielwiese" (engl.: playground) ###
+
+Ist die Experimentierecke des Wikis. [[Playground:Playground|Sie]] bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
+
+
+### Der Bereich Studium ###
+
+Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
+
+### Der Bereich Wiki/ Dokumentation ###
+
+Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
+
+
+FAQ (Häufig gestellte Fragen)
+-----------------------------
+
+* Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
+
+* Für technische Informationen zum Wiki siehe auch: [[Dokuwiki_Technisches]] sowie die Dokumentation des Wikis im Bereich [[wiki:welcome|Wiki]].
+
+* **Zum Einstieg** hier noch ein [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Youtube-Video zum allgemeinen Umgang mit Wikis]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich)
+
+
+{{tag>Einarbeitung Übersichtsseite TODO}}
+
+----------
+
+===== Neueste Diskussionen =====
+{{threads>*&count=10&skipempty=1}}
