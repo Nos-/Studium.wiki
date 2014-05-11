@@ -78,7 +78,7 @@ Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selb
 
 [[blog:start|Alle Blogeinträge anzeigen...]]
 
-{{blog>}}
+  {{blog>}}
 
 ==== Vor kurzem überarbeitet ====
 
