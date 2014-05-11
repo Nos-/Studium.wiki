@@ -74,8 +74,15 @@ Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selb
 
 ----------
 
-===== Vor kurzem überarbeitete Wikiartikel =====
+===== Neuigkeiten aus dem Wiki =====
 
-{{autoarchive>studium}}
-===== Neueste Diskussionen =====
+[[blog:start|Alle Blogeinträge anzeigen...]]
+
+{{blog>}}
+
+==== Vor kurzem überarbeitet ====
+
+{{autoarchive>*}}
+
+==== Neueste Diskussionen ====
 {{threads>*&count=10&skipempty=1}}
