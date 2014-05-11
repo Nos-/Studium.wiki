@@ -33,10 +33,10 @@ Vor allem die Punkte:
 **Stichworthäufigkeit per "Tag-cloud":**
 ~~TAGCLOUD~~
 
+Stichwort basierte [[SeitenSuche]]
+
 **Worthäufigkeit per "Word-Cloud":**
 ~~CLOUD~~
-
-Stichwort basierte [[SeitenSuche]]
 
 **Die häufigsten Suchbegriffe als Wolke:**
 
