@@ -268,3 +268,15 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
   * [[..:tag:|Tag Plugin]]
   * [[..:wrap|Wrap Plugin|This is shown in the description cell]]
 </pagelist>
+
+
+==== Blog-Bsp. ====
+
+Blog:
+{{blog>*?5&topform}}
+
+Blogarchiv:
+{{archive>*?*]}}
+
+Autoarchiv:
+{{autoarchive>*}}
