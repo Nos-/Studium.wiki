@@ -187,7 +187,7 @@ with namespaces: {{tag>:test-ns1:tag1 test-ns1:tag2 test-ns2:subns1:tag3}}
 
 ===== Diskussionsecke =====
 
-~~DISCUSSION|Deine Meiung dazu?~~
+~~DISCUSSION|Deine Meinung dazu?~~
 
 ===== Social Bookmarking =====
 
