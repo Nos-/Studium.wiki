@@ -1,5 +1,4 @@
 ====== Willkommen im Mitschriftenwiki ======
-
 Du tippst im Studium fleißig an deinem Rechner mit und möchtest deine Mitschriften nicht länger auf deiner Festplatte, bei Dropbox oder Google versauern lassen? Du bist es leid, nach jedem Studientag deine Aufzeichnungen aufwendig mit denen deiner Kommilitonen abzugleichen. Du benutzt eh viel lieber die [[http://www.wikipedia.org|Wikipedia]], als jedes mal in die Bibliothek zu gehen?
 
 Dann bist du hier richtig!
@@ -9,8 +8,6 @@ Dieses [[http://de.wikipedia.org/wiki/Wiki|Wiki]] soll nach dem Vorbild der [[ht
 Durch die gemeinsame Arbeit an den Einträgen - auch Wikiartikel genannt - können Fehler eher gefunden und korrigiert werden. Außerdem lässt sich somit eine größere Bandbreite an Themengebieten und verschiedene Sichtweisen auf sie realisieren.
 
 Für ein gutes Miteinander ist jedoch das einigen auf bestimmte Regeln wichtig:
-
-
 
 <WRAP center round info>
 ===== Benutzungsregeln =====
@@ -24,10 +21,33 @@ Vor allem die Punkte:
   * erst denken, dann editieren/ hochladen - die Einträge sind öffentlich!
 </WRAP>
 
+<WRAP group>
+<WRAP half column>
 
-<WRAP right round box 40%>
+==== Aufbau dieses Wikis ====
+Dieses Wiki besteht aus den folgenden drei Bereichen:
+
+=== Die "Spielwiese" (engl.: playground) ===
+Ist die Experimentierecke des Wikis. [[Playground:Playground|Sie]] bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
+
+=== Der Bereich Studium ===
+Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
+
+=== Der Bereich Wiki/ Dokumentation ===
+Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
+
+==== FAQ (Häufig gestellte Fragen) ====
+* Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
+
+* Für technische Informationen zum Wiki siehe auch: [[Dokuwiki_Technisches]] sowie die Dokumentation des Wikis im Bereich [[wiki:welcome|Wiki]].
+
+* **Zum Einstieg** hier noch ein [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Youtube-Video zum allgemeinen Umgang mit Wikis]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich)
+</WRAP>
+
+<WRAP half column>
+<WRAP right round box>
+
 ===== Übersicht per Stichwort-'wolken' =====
-
 (Für die Informatiker unter uns: Der Wikipediaartikel über [[http://de.wikipedia.org/wiki/TagCloud|"TagClouds"]] , ihre Funktion und einigen theoretischen Grundlagen ;-)
 
 **Stichworthäufigkeit per "Tag-cloud":**
@@ -41,46 +61,18 @@ Stichwort basierte [[SeitenSuche]]
 **Die häufigsten Suchbegriffe als Wolke:**
 
 (derzeit abgeschaltet)
-
+</WRAP>
 </WRAP>
 
-==== Aufbau dieses Wikis ====
-
-Dieses Wiki besteht aus den folgenden drei Bereichen:
-
-=== Die "Spielwiese" (engl.: playground) ===
-
-Ist die Experimentierecke des Wikis. [[Playground:Playground|Sie]] bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
-
-
-=== Der Bereich Studium ===
-
-Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
-
-=== Der Bereich Wiki/ Dokumentation ===
-
-Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
-
-
-==== FAQ (Häufig gestellte Fragen) ====
-
-* Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
-
-* Für technische Informationen zum Wiki siehe auch: [[Dokuwiki_Technisches]] sowie die Dokumentation des Wikis im Bereich [[wiki:welcome|Wiki]].
-
-* **Zum Einstieg** hier noch ein [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Youtube-Video zum allgemeinen Umgang mit Wikis]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich)
+</WRAP>
 
 {{tag>Einarbeitung Übersichtsseite ZuErledigen}}
 
 ----------
 
 ===== Neuigkeiten aus dem Wiki =====
-
 [[blog:start|Alle Blogeinträge anzeigen...]]
 
-
-
 {{autoarchive>*}}
-
 ==== Neueste Diskussionen ====
 {{threads>*&count=10&skipempty=1}}
