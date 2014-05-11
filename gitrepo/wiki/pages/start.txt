@@ -12,7 +12,7 @@ Für ein gutes Miteinander ist jedoch das einigen auf bestimmte Regeln wichtig:
 
 
 
-<WRAP center round info 45%>
+<WRAP center round info>
 ===== Benutzungsregeln =====
 
 Bitte beachte die [[Grundregeln dieses Wikis|Grundregeln dieses Wikis]]!
