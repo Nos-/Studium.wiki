@@ -71,7 +71,7 @@ Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selb
 * **Zum Einstieg** hier noch ein [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Youtube-Video zum allgemeinen Umgang mit Wikis]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich)
 
 
-{{tag>Einarbeitung Übersichtsseite TODO}}
+{{tag>Einarbeitung Übersichtsseite ZuErledigen}}
 
 ----------
 
