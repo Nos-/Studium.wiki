@@ -177,8 +177,8 @@ s.a. in der Wikipedia: [[wp>Tag_(metadata)]] (englischsprachig) oder [[http://de
 
 ~~TAGCLOUD~~
 
-{{tag>test-tag1 test-tag2 test-tag3}}
-with namespaces: {{tag>:test-ns1:tag1 test-ns1:tag2 test-ns2:subns1:tag3}}
+{{tag>Test-Stichwort1 Test-Stichwort2 Test-Stichwort3}}
+with namespaces: {{tag>TestA:StichwortA1 TestA:StichwortA2 TestB:StichwortB1}}
 
 ===== Newsfeed-Beispiel =====
 
