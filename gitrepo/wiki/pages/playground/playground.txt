@@ -275,6 +275,8 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
 Blog (Bindet in letzter Zeit erstellte Seiten ein):
   {{blog>wiki?5&topform}}
 
+{{blog>}}
+
 Blogarchiv:
 {{archive>studium?*}}
 
