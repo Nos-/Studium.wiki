@@ -249,7 +249,7 @@ Zu-Erledigen-Box
 <wrap lo>weniger wichtig</wrap>
 
 
-==== Includetest ====
+=== Includetest ===
 
 Einbindungstest der Seite [[playground:luthers_bibel]]:
 
@@ -259,7 +259,7 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
 
 {{tagtopic>Informatik}}
 
-==== Pagelist-Bsp. ====
+=== Pagelist-Bsp. ===
 
 <pagelist&[flags]>
   * [[..:blog:|Blog Plugin]]
@@ -270,7 +270,7 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
 </pagelist>
 
 
-==== Blog-Bsp. ====
+=== Blog-Bsp. ===
 
 Blog:
 {{blog>*?5&topform}}
