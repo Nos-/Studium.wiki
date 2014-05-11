@@ -273,10 +273,10 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
 ===== Blog-Bsp. =====
 
 Blog:
-{{blog>*?5&topform}}
+{{blog>studium?5&topform}}
 
 Blogarchiv:
-{{archive>*?*]}}
+{{archive>studium?*}}
 
 Autoarchiv:
-{{autoarchive>*}}
+{{autoarchive>studium}}
