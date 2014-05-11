@@ -1,0 +1,12 @@
+====== Wikiupdate ======
+
+Dieses Wochenende ist es wieder einmal Zeit für ein Update der Wikisoftware gewesen. Grund genug für mich auch gleich die [[:start|Startseite]] komplett neuzugestalten.
+
+Zu den neuen Funktionen gehören dieser Blog und der (endlich funktionierende) Latex-Export. Im Gegenzug entfernte ich einige bisher so gut wie nicht verwendete Funktionen.
+
+ --- //Admin 2014/05/11 15:04//
+
+{{tag>Technisches:Dokuwiki-Update Überarbeitung}}
+
+
+~~DISCUSSION~~
