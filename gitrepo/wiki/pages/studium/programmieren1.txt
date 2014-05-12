@@ -1,0 +1,657 @@
+Programmieren 1
+===============
+
+* Professor: Beck
+* http://www2.htw-dresden.de/~beck/
+* [[Programmieren-Themenseite]] (Wikiartikel)
+* (einige) meiner Programmierprojekte: https://github.com/Nos-/Studium
+
+Vorlesungsmitschriften vom 17.12.2013
+-------------------------------------
+
+* *realloc* zum vergrößern von Arrays
+    * Bsp.: `pStud=realloc(pStud, sizeof(tStud)*3);  // gleich 3 neue anlegen`
+
+Vorlesungsmitschriften vom 06.01.2014
+-------------------------------------
+
+### Funktionspointer ###
+
+<code C>
+    typedef void f (void);      // Variante 1: Funktionstyp
+    typedefvoid (*f) (void);    // Variante 2: Funktionspointertyp
+
+    f* pf;  // Variante 1
+    f  pF;  // Variante 2
+    
+    void (*pF) (void);
+</code>
+
+Können z.B. zum Hinzufügen von Listenelementen verwendet werden.
+
+Beispiel:
+
+<code C>
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    /// Dieses Programm enthält verschiedene Beispiele für Funktionspointer
+    
+    typedef void (*f) (int);
+    
+    f pFunc;
+    
+    void printDec(int i)
+    {
+        printf("%d\n", i);
+    }
+    void printHex(int i)
+    {
+        printf("%X\n", i);
+    }
+    
+    void printX(void (*pF) (int i), int i)
+    {
+        pF(i);
+    }
+    
+    f choice(int x)
+    {
+        if (x==0) return printDec;
+        else      return printHex;
+    }
+    
+    int main(int argc, char* argv[])
+    {
+        int z;
+        f vf[]={printDec, printHex};
+        if (argc!=2){fprintf(stderr, "usage %s <zahl>\n", argv[0]); exit(-1);}
+        z=atoi(argv[1]);
+        pFunc=printDec;
+        pFunc(z);
+        pFunc=printHex;
+        pFunc(z);
+        puts("Aufruf aus Array");
+        vf[0](z);
+        vf[1](z);
+        puts("Aufruf über Parameter");
+        printX(printDec, z);
+        printX(printHex, z);
+        puts("Aufruf über Returnwert");
+        pFunc=choice(0);
+        pFunc(z);
+        choice(0)(z);
+        choice(1)(z);
+        return 0;
+    }
+</code>
+.
+### Rekursion ###
+
+Eine *Rekursive Funktion*: Funktion ruft sich selber auf. Hierbei besizt jede Instanz ihren eigenen Satz an Variablen auf dem Stack.
+
+Arten von Rekursion:
+
+* *direkte Rekursion* (also Selbstaufruf)
+* *indirekte Rekursion* (häufige Programmierfehlerursache)
+* *Linksrekursion* (also am Funktionsanfang, auch iterativ lösbar)
+* *Zentralrekursion* (also mittendrin, NICHT iterativ lösbar)
+* *Rechtsrekursion* (also am Funktionsende, auch iterativ lösbar)
+
+Beispiel:
+
+<code C>
+    /// Beispielprogramm zur Textausgabe ganz ohne C-Bibliotheken ()
+    /// \TODO: Compilefehler suchen
+    
+    void myputc (char * c);
+    void uputd(unsigned int u)
+    {
+        char c;
+        if (u/10)uputd(u/10);
+        c=u%10+'0';
+        myputc(c);
+    }
+    
+    /// Zeichenausgabe per Inlineassambler
+    void myputc(char*c)
+    {
+        asm("mov $4, %eax");        // Dateiausgabe
+        asm("mov $¹, %ebx");        // stdout
+        asm("mov 8(%ebp), %ecx");   // Parameter c
+        asm("mov $1, %edx");        // Ein Zeichen
+        asm("int $0x80");           // Kernelaufruf
+    }
+    
+    int main()
+    {
+        int i=108;
+        char n1='\n';
+        uputd(i);
+        myputc(&n1);
+        return 0;
+    }
+</code>
+
+.
+Mitschriften vom 09.01.2014
+---------------------------
+
+### Funktionspointer ###
+
+<code C>
+    typedef int tfx(int, int);  // Datentyp def.
+    tfx* myfktptr;              // Variable anlegen
+    
+    myfktptr=fmin;              // myfktptr Pointer auf fmin() zuweisen
+    mymin=myfktptr(x1, x2);     // fmin aufrufen und Rückgabewert mymin zuweisen
+    
+    myfktptr=fmax;              // myfktptr Pointer auf fmax() zuweisen
+    mymax=myfktptr(x1, x2);     // fmax aufrufen und Rückgabewert mymax zuweisen
+    
+    // alternative Deklarat.
+    typedef int(*tfx)(int, int);
+    tfx myfktptr;
+    
+    int f(int i, tfx* myfktptr);    // Je nach...
+    int f(int i, tfx myfktptr);     // ...verw. Deklaration
+    
+    int f(int, int (*myfunc)(int, int));    // alternative, eigenständige Variante
+    f(i, fmin)                      // Aufruf (es wird i und ein Pointer auf fmin übergeben)
+</code>
+
+Die letzte Aufrufvariante (`f(i, fmin)`) wird recht häufig verw. - z.B. um einer `qsort()` einen Pointer auf einen Vergl.algo. zu übergeben.
+
+#### Beispielprogramm für Binäre Bäume mit Funktionspointern ####
+
+<code C>
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    typedef struct tLEAF
+    {
+        struct tLEAF* pl;   // Pointer auf linken Zweig
+        struct tLEAF* pr;   // Pointer auf rechten Zweig
+        void* pdata;
+    } tleaf;
+    
+    char *vData[]={"Peter", "Marcus", "Christian"};
+    
+    void addToTree(tleaf*pTree, void*pItem);
+    {
+        if ()
+    }
+    
+    tleaf* pTree;
+    tleaf LeafNULL={NULL; NULL, NULL};
+    
+    int main()
+    {
+        int i;
+        pTree=malloc(sizeof(tleaf));
+        *pTree=LeafNULL;
+        for (i=0; i<sizeof(vData)/sizeof(void*); i++)
+        {
+            addToTree(pTree, vData[i]);
+        }
+    }
+</code>
+    
+.
+Mitschrift vom 14.01.2013
+-------------------------
+
+### Der Preprozessor ###
+
+"Der *Preprozessor* durchsucht *Quelltexte* nach allem was 'grün' ist." (Zitat Prof. Beck)
+Gemeint sind include- Anweisungen & Co, die den Quelltext modifizieren, und vor dem eigentl. *Compilieren* ausgeführt werden.
+
+Ausgaben des *Prepozessors* speichern mit `gcc -E`.
+
+
+### Umwandlung von 3-Zeichenfolgen ###
+
+<code C>
+    #   -> ??=
+    \   -> ??/
+    ^   -> ??'  '// Nur ein Anführungsstrich bitte
+    [   -> ??(
+    ]   -> ??)
+    {   -> ??<
+    }   -> ??>
+    |   -> ??!
+    ~   -> ??-
+</code>
+
+.
+### Zeilenverlängerung ###
+
+    Dies ist ein\
+    mehrzeiliger Text \
+    mit Zeilenverlängerung (Dank '\'-Zeichen am Zeilenende)
+
+.
+### include's ###
+
+Zum einfügen einer Datei.
+
+* include mit < > für Systemheaderfiles
+* Include mit " " für Quellincludes im Arbeitsverzeichnis
+
+### Symbole / Symbolvereinbarungen ###
+
+* Symbol und Wert durch ein White-space getrennt
+* Wert kann auch beliebig Leerzeichen enthalten
+* Wert ist beliebiger Text, durch den Symbol ersetzt wird
+* Es folgt in der Regel kein Semikolon
+* Konstanten `#define SYMBOL wert`
+    (vgl. `const=wert`, welches erst vom Compiler verarbeitet wird. - Achtung: kleine Unterschiede!)
+
+### Bedingte Kompilierung ###
+
+Wird verwendet um (nur) bestimmte Programmteile zu übersetzen bzw. um zwischen verschiedenen Varianten zu wählen (etwa zur *Portabiliät*)
+
+<code C>
+    #if <const cond>
+    ...
+    #endif
+
+    #if <const cond>
+    ...
+    #elif <const cond>
+    ...
+    #else
+    ...
+    #endif
+</code>
+
+Die Ausdrücke müssen natürlich allesamt schon zur Compile-Zeit ermittelbar sein.
+
+Quelltext wird nur Wahlweise übersetzt:
+
+<code C>
+    #if SYMBOL==wert
+    #ifdef SYMBOL
+    #if defined SYMBOL
+    #ifndef SYMBOL
+    #if !defined SYMBOL
+</code>
+
+Aufruf: `gcc -D <SYMBOL> <Wert>`
+
+Auflistung vordef. Symbole mit: ...
+
+
+### Parameterbehaftete Macros ###
+
+Achtung keine Leerzeichen zwischen Fkt.name und Parameterliste!
+
+Einige Bsp.:
+
+<code C>
+    #define PYTH(a,b) sqrt(a*a + b*b)
+</code>
+
+Um *x* direkt in den umgebenden String einzubauen:
+
+<code C>
+    #define Str1(x) "Max " #x " Moritz"
+</code>
+
+Um die Konstanten *x* und *y* zusammenzufügen:
+
+<code C>
+    #define Str2(x,y) x##y
+</code>
+
+Es gibt auch verschiedenste vordef. Konstanten - etwa das Komilierdatum
+
+
+Mitschriften vom 21.01.2013
+---------------------------
+
+### Variable Parameterliste ###
+
+<code C>
+    printf("Max und Moritz");
+    printf("Ergebnis: %d\n", erg);
+</code>
+
+Definition: `int printf(const char *format, ...);` (Achtung kein Leerzeichen zwischen Symbolname und Klammer mit der Param.liste)
+
+
+* mind. einen festen *benannten Parameter* in der *Parameterliste* (z.B.: die Gesamtzahl aller Parameter)
+* variabler Teil mit `...`
+* Compiler kann die Korrektheit **nicht** mehr prüfen
+* Programmierer ist selbst verantwortlich für:
+    * die Übernahme der Parameterliste
+    * Korrektheit der Parameterliste
+
+* Verwendung von `#include <stdarg.h>` 
+
+Makros:
+
+<code C>
+    va_list ap
+    va_start(ap, lastParam)
+    va_arg(ap, typ)
+    va_end(ap)
+</code>
+
+.
+#### Beispielprog. Implemetierung eines eigenen *printf* ####
+
+<code C>
+    // #include "recout.h" 
+    # include <recout.h>
+    # include <stdarg.h>
+    
+    int myprintf(char* fmt,...);
+    va_list ap;
+    char    *p, *sval, cval;
+    int     ival;
+    unsigned uval;
+    double  dval;
+    va_start(ap,fmt); // ap zeigt jetzt auf 1. variables Argument
+    for (p=fmt; *p; p++)    // iteriere durch die Zeichenfolge
+    {
+        if(*p!='%')
+        {
+            myputc(*p);
+        }
+        else{
+            switch(*++p)    // Was folgt auf das %-Zeichen?
+            {
+                case 'd': ival=va_arg(ap, int); myputd(ival); break; // analog zu: printf("%d", ival)
+                case 'u': uval=va_arg(ap, unsigned); myuputd(uval); break;
+                case 'x': uval=va_arg(ap, unsigned); myputx(uval); break;
+                // ...
+                case 's': sval=va_arg(ap,char*); myputc(cval); break;
+                default: myputc(*p);
+           }
+        }
+    }
+    
+    int main (int argc, char* argv[])
+    {
+        // Prüfung der Eingabeparam. (Eine Zahl)
+        
+        int i= myatoi(argv[1]);
+        myprintf("Dez: %d, Hex: %x, Char: %s\n", i, i, "das war's");
+        myputsn1("stop");
+        
+        return 0;
+    }
+</code>
+
+.
+#### Ein anderes Beispiel ####
+...
+
+<code C>
+    int f(int n,...)    // n = Anzahl der übergebenen Parameter
+    {
+        int i, j;
+        va_list ap;
+        
+        va_start(ap, n);
+        for(j=0;j<n;j++)
+        {
+            i=va_arg()ap, int;
+            printf("%d: %d\n",j,i);
+        }
+        va_end();
+        return 0;
+    }
+</code>
+
+.
+### eine eigene Ausgabefunktion: `myuputd(unsigned long d)` ###
+
+<code C>
+    // Gibt die übergebene Zahl Zifferweise als einzelne ASCII-Zeichen aus.
+    void myuputd(unsigned long d)
+    {
+        if (l/10)myuputd(l/10); // Rekursivaufruf
+        myputc(l%10+'0');       // Ausgabe der einzelnen Ziffern als ACII-Zeichen
+    }
+</code>
+
+.
+### Der Preprozessor und Makros ###
+
+Headerfiles enthalten häufig Makros - z.B. um doppelte Einbindung in größeren Projekten (und daraus resultierende Fehler) zu vermeiden.
+
+<code C>
+    #ifndef <Symbolname>    // nur fortfahren, falls Symbol noch nicht definiert
+    #ifdef <Symbolname>     // nur fortfahren, falls Symbol bereits definiert ist
+    #define <Symbolname>    // Symbol definieren
+    ...
+    // Deklarationen
+    ...
+    #endif // Ist die Schreibweise korrekt?
+</code>
+
+Mit `gcc -E` können Quelltexte in Objektdateien (also nicht fertig) kompiliert werden. Das ist manchmal nützlich, um den Quelltext mit ersetzen Makros einsehen zu können.
+
+Mit `ar` kann man ein *Objektfile* in eine *Bibliothek* umwandeln. Die Bibliothek und ihr *Headerfile* können anschließend in die entspr. Systemverz. (`/usr/local/lib` bzw. `/usr/local/include`) kopiert werden. (Bei ihrer Einbindung mit include müssen sie dann statt in Anführungszeichen in Spitzklammern angegeben werden.)
+
+(Möglichst) Niemals Makros in den Aufruf von Funktionen schreiben! Am besten sie gleich alleine in eine eigene Zeile (ohne abschließendes Semikolon!) schreiben
+.
+Mitschriften vom 28.01.2014 (letzte Vorlesung des 1. Semesters)
+-----------------------------------------------------------
+
+{{tag> Mitschriften Programmierung C Programmiertechniken}}
+
+### Dateien ###
+
+#### Text-/ Binärdateien ####
+
+* Textdateien
+    * Bytes werden nach dem ASCII-Code interpret.
+    * häufig Zeilenweise orientiert
+    * nahezu unbegrenzt protabel (von unterschiedl. Zeilenendzeichen abgesehen; Sondebehandlung nötig)
+    * `fgets` `fputs`
+* Binärdateien
+    * Bytes können beliebige Bedeutung haben
+    * `fread` `fwrite`
+    * meist nicht portabel
+
+#### Dateiaufbau ####
+
+* Dateien mit fester Satzlänge
+    * Alle Datensätze (Ds.) haben den selben Aufbau
+    * meistens Binärdateien
+    * Oft 1:1 abgelegte Strukturen
+    * Direkter Zugriff auf beliebige Datensätze
+    * oft nicht portabel
+* Dateien mit variabler Ds.länge
+    * Ds. sind unterschiedlich lang
+    * Textdateien haben oft variabel lange Ds., wenn man Zeilen als Ds. betrachtet
+    * sequentielle Verarbeitung, oder extra geführte Datensatzverwaltung (Index)
+
+#### Dateiverarbeitung ####
+
+* High level I/O
+    * portabel
+    * gepuffert
+    * FILE-Pointer FILE*
+* Low level I/O
+    * eingeschränkt portabel
+    * ungepuffert (u.U. langsam)
+    * Filehandle (int)
+    * sehr systemnah
+
+#### Ein Bsp.: ####
+
+Der Struct aus der Studentenverw.übung soll in ein Binärdatei gespeichert werden.
+
+Dateiaufbau (*serialisiert* genannt und nahezu uneingeschränkt portabel):
+
+* "4000"  -> Datei enth. 4 Ds. (Intwert)
+* "0F" -> Der folgende Ds. ist 15 Zeichen lang
+* beliebige weitere Ds.: < Längenbyte>< Datensatz>
+
+#### Low-level Dateioperationen ####
+
+(Die Dateifunktionen OHNE das vorangestellt f, welche mit numerischen Filehandles anstatt Filepointern funktionieren.)
+
+* öfnen mit `open`; gibt Dateihandle (auch Dateideskriptor) zurück
+    * stdin =0
+    * stdout=1
+    * Stderr=2
+
+* lesen mit `read`
+    * geht nur Byteweise
+    * liefert am Dateiende -1 zurück
+
+* schreiben mit `write`
+    * schreibt in Datei oder nach stdin/-out/-err
+
+* mit `lseek` und Konsorten den Dateipositionszeiger setzen (beim High-level-Dateizugriff heißt  sie `fseek`)
+
+Dies wird auch *direkter Dateizugriff* genannt. Es ist somit z.B. möglich Daten direkt in Dateien zu sortieren.
+
+### Low-level Dateioperation zur Gerätesteuerung ###
+
+Test einer *seriellen Schnittstelle* mit einem externen Usb-Seriell-Adapter an `/dev/ttyUsb0` zur Tempmessung.
+Hierfür müssen nach dem öffene noch einige weitere Parameter (wie z.B. die Bautrate) gesetzt werden.
+
+Oder auch Sms-Versand mittels eines Gsm-Modems. Hierbei müssen dann aber auch die entspr. AT-Kommandos gesendet werden.
+
+### Grafische Benutzerschnittstellen (GUI) mit libforms ###
+
+* Folien sind Online
+* Graphischer Designer: `fdesign`
+* wirkt etwas altmodisch, da direkt X-basierend
+* funzt mittels *Callback-Funktionen*, in die die eigene Funktionalität eingefügt wird
+* Eigenwillige Bedienung: doppelt mit rechts ins Designerfenster klicken, um neue Komponenten einzufügen
+* nach der Generierung des C-Quellcodes kompilieren mit `gcc *.c -lforms`
+* ggf. Hauptdatenstruktur als extern ins Headerfile kopieren, um aus anderen Prog.teilen drauf zugreifen zu können
+* s.a. ggf. http://ipc145.informatik.htw-dresden.de/~beck/ oder http://141.56.66.140
+
+### Netzwerkfunktionalität ###
+
+* per externen Programm `sendDatagram <IP-Adresse> set <Zahl>` zur Ansteuerung eines RaspberryPis (der einfache Funk-Schaltsteckdosen steuert)
+* XOR-Verknüpfung (zur Ansteuerung einzelner Bits): `x^=2^BitNr;`
+
+### C-Code als CGI-Skript für Webseiten ###
+
+* nicht vergessen, CGI-Skripts in den Configs des Webservers (hier: *Apache 2*) freizuschalten - auch in *userdir.conf*
+
+* Dokumente in: *public_html/* 
+
+* CGI- Skripte: *public_html/cgi-bin/* 
+
+* C-Datei compilieren und in .cgi umbenennen
+
+* *Html-Formulare* als Herzstück der Interaktion - siehe http://de.selfhtml.org
+
+* Der *Query-String* kann mit den C-Stringfunktioen zusammengebaut und untersucht werden (s.a. *stdin* und *stdout*)
+
+* Achtung! Bei jeder Anfrage wird eine neue Instanz des Programms gestartet - *konkurrierende Zugriffe* und *Sync-Problematik*
+
+
+### Tipps und Tricks im Umgang mit Makros ###
+
+Headerfiles enthalten häufig Makros - z.B. um doppelte Einbindung in größeren Projekten (und daraus resultierende Fehler) zu vermeiden.
+
+<code C>
+    #ifndef <Symbolname>    // nur fortfahren, falls Symbol noch nicht definiert
+    #ifdef <Symbolname>     // Symbol definieren
+    ...
+    // Deklarationen
+    ...
+    #enddef // Ist die Schreibweise korrekt?
+</code>
+
+Mit `gcc -c` können Quelltexte in Objektdateien (also nicht fertig) kompiliert werden. Das ist manchmal nützlich.
+
+Mit `ar` kann man ein *Objektfile* in eine *Bibliothek* umwandeln. Die Bibliothek und ihr *Headerfile* können anschließend in die entspr. Systemverz. (`/usr/local/lib` bzw. `/usr/local/include`) kopiert werden. (Bei ihrer Einbindung mit include müssen sie dann statt in Anführungszeichen in Spitzklammern angegeben werden.)
+
+(Möglichst) Niemals Makros in den Aufruf von Funktionen schreiben! Am besten sie gleich alleine in  eine eigene Zeile (ohne abschließendes Semikolon!) schreiben.
+
+
+### Prüfungstipps ###
+
+* die Klausur darf entgegenkommenderweise am PC (Editor: KWrite) erstellt werden - oder ebend auf Papier
+* **KEIN Netzwerk!**, aber www.cplusplus.com lokal
+* **KEIN Kompiler!**
+
+* zugelassene Hilfsmittel
+	* C-Dokumentation www.cplusplus.com - vorher einarbeiten
+	* einen Din-A4-Zettel (beidseitig beschr./ bedruckt) - möglichst selber machen!
+
+* Schwerpunkte
+	* Zeichenketten
+	* Dateiarbeit
+
+
+Allgemeine Tipps und Tricks
+---------------------------
+
+{{tag> Notizen Tipps+Tricks Programmierung C}}
+
+
+### formatierte Ausgabe ###
+
+<code C>
+	printf("%3.2d %10s %-10s", Zahl, Text_linksbuendig, Text_rechtbuendig);
+</code>
+
+
+### der *Fragezeichen-Operator* ###
+
+	<Bedingung> ? <Anweisung> : <Ansonsten>;
+
+
+### Einbindung von Bibos ###
+<code C>
+	# include <stdio.h>	// Eine Bibliothek mit Grundfunktionen
+	# include <string.h>	// (System)bibliothek; Achtung: Einzubindende Bibo muss im **Suchpfad** liegen!
+	# include "mat.h"	// Nutzerbibliothek; Achtung: Einzubindende Datei muss im **aktuellen Verzeichnis** liegen!
+</code>
+
+
+### Nützliche Funktionen ###
+
+^**Funktion**					^**Include** 		^**Beschreibung**^
+| `atoi()`						| stdlib.h		| Wandelt Text in Int-Zahlen um ("123" -> 123)
+| `atof()`						| stdlib.h		| Wandelt Text in Double-Zahlen um ("123.456" -> 123.456)
+| `strlen()`					| string.h		| Länge einer Zeichenkette bestimmen (nützlicher als sizeof)|
+| `strcpy()`					| string.h		| Kopierfunktion für Strings|
+| `strcmp()`					| string.h		| Stringsvergleichen|
+| `strstr()`					| string.h		| Einen String in einem anderen suchen|
+| `strtok()`					| string.h		| Zum Splittern von Strings an einem Trennzeichen |
+| `malloc()`					| stdlib.h		| Dyn. Speicheranforderung|
+| `strtok(char *str, const char *delim);`	| string.h		| |
+| `toupper()`					| ctype.h		| Text in Großschreibung|
+| `tolower()`					| ctype.h		| Text in Kleinschreibung|
+| `qsort()`					| stdlib.h		| Array aufsteigend sortieren (erfordert eine Vergleichsfunktion als Funktionspointer)|
+| `qsort_r()`					| stdlib.h		| Array absteigend sortieren (erfordert eine Vergleichsfunktion als Funktionspointer)|
+| `random()`					| stdlib.h		| Zufallsgenerator|
+| `srandom(<sich ändernder Wert>)`		| time.h		| Initialisieren des Zufallsgenerators (z.B. mit Uhrzeit), damit er nicht jedesmal die selben 'Zufalls'- Werte liefert!|
+| `time()`					| time.h		| Uhrzeit ermitteln|
+| `wait`					| sys/types.h, sys/wait.h| auf etwas warten (z.B. das Ende (aller/ eines bestimmten) Kindprozesse(s))|
+| `sleep()`					| unistd.h		| Eine bestimmte Zeit warten|
+| `fork()`					| unistd.h		| Programm klonen (aufspalten/ gabeln)|
+
+.
+### Der Preprozessor ###
+
+### Kompilieren eines Programms mit mehreren Modulen (c-Dateien/ Obj-Dateien) ###
+
+	gcc -Wall -lm figuren.c Geometrie.c -o GesamtProgramm.out	// siehe auch prakt. 15
+
+Nützliche Optionen:
+
+  * `-lm` um die Mathebibo miteinzubinden
+  * `-c` um zu *kompilieren ohne zu linken*
+
+### Kompilieren unter/ für Windows ###
+
+[Cygwin](http://www.cygwin.com/) / [MinGW](http://mingw.org/) sind hierbei sehr hilfreich.
+
+{{tag>Cross-Compiler Kompilieren_für_Windows TODO:Programmieren1_überarbeiten}}
+
+Tags: {{tag>Programmieren Semester:WS2013/2014 Programmieren:Semester_1 Programmieren:Semester_2}}

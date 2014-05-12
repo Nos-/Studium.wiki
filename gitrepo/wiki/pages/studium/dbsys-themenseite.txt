@@ -1,0 +1,11 @@
+Themenseite Datenbanksysteme
+============================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Datenbanksysteme thematisch strukturieren.
+
+* [[Was sind Datenbanksysteme]]
+* [[Datenbank-Grundlagen]]
+* [[Datenbankkonzepte]]
+* ...
+
+{{tag>Datenbanken Datenbanksysteme}}

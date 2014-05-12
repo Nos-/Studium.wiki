@@ -1,0 +1,44 @@
+{{ :studium:htw-dresden-logo-1000px.svg.png?300 |Logo der HTW-Dresden }}
+Vorlesungsmitschriften und Praktikumsnotizen
+============================================
+
+|**Hochschule**|Htw-Dresden|
+|**Studiengang**|Informatik (Bachelor)|
+|**Semester**  | WS 2013/2014, SS 2014|
+
+Zusammenfassung:
+---------------
+Diese Aufzeichnung gehen zurück auf die im Wintersemester 2013/2014 und Sommersemester 2014 an der HTW Dresden, im Studiengang „Allgemeine Informatik“, gehaltenen Vorlesungen sowie den dazugehörigen Praktikas, Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit. Konstruktive Verbesserungsvorschläge können aber gerne hier im Wiki oder einem der [[http://de.wikipedia.org/wiki/Etherpad|ChaosPads]] unter https://mitschriften.pads.ccc.de/2 hinterlassen werden.
+
+**Die Idee hierbei ist:** Vorlesungsmitschriften zuerst gemeinsam in ChaosPads (eins je Vorlesung oder so) zu verfassen und anschließend das hieraus gewonnene Wissen thematisch strukturiert in dieses Wiki hier zuübertragen.
+Inhalt
+------
+
+<WRAP group>
+<WRAP third column>
+  * **[[Mathe]]**			
+  * **[[E-Technik]]**		
+  * **[[Betriebssysteme]]**	
+  * **Programmieren**	 	
+    * [[Programmieren1]] 	 	
+    * [[Programmieren2]]	 	
+</WRAP>
+<WRAP third column>
+  * **[[GdI|Grundlagen der Informatik (GdI)]]**	
+  * **[[ThInf|Theoretische Informatik (ThInf)]]**	
+  * **[[DbSys|Datenbanksysteme]]**					
+  * **[[Bwl|Betriebswirtschaft (Bwl)]]**			
+  * **[[Englisch]]**								
+</WRAP>
+<WRAP third column>
+  * **Studium Integrale**						 
+    * [[IuG|Informatik und Gesellschaft (IuG)]] 
+  * **Sonstiges**								 
+    * Allgemeines								 
+    * Wiki & Co.								 
+    * [[Latex]]								 
+</WRAP>
+</WRAP>
+

@@ -1,0 +1,18 @@
+Themenseite Programmieren
+=========================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Programmierung thematisch strukturieren.
+
+* [[Was ist Programmieren]]
+* [[Grundlagen der Programmierung]]
+* [[Programmiertechniken]]
+* ...
+
+
+Siehe auch:
+-----------
+
+Betriebssystem-Einstieg: [[studium:betriebssysteme-themenseite|Themenseite Betriebssysteme]]
+
+
+{{tag>Programmierung}}
