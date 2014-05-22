@@ -304,11 +304,13 @@ Per SVG-Edit:
 embed svg using do=export_svg (recommended)
 
 {{svg>svg-logo.svg}}
-{{svg>playground:svg-logo.svg}}
+
+{{svg>:playground:svg-logo.svg}}
 
 base64 encode svg directly (requires or &purge every time SVG changes)
 
 {{SVG>svg-logo.svg}}
+
 {{SVG>playground:svg-logo.svg}}
 
 base64 encode inline svg directly (originaly for internal use, but have fun if you like it…)
