@@ -284,3 +284,10 @@ Blogarchiv:
 
 Autoarchiv:
 {{autoarchive>studium}}
+
+
+===== Videochat =====
+
+Palava: [[https://palava.tv/Mitschriften-Chat]]
+
+Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
