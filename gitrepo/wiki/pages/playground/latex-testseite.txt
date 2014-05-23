@@ -23,29 +23,29 @@ x
 printf ("Noch ein Codeblock");
 </code>
 
-<latex> %%\%%documentclass[
+<latex> <nowiki>\</nowiki>documentclass[
 
 <code>
 ngerman,    % an alle Paket durchreichen
 ]{scrartcl}    % Dokumentklasse Artikel
 </code>
 
-%%\%%usepackage{fontspec} % Umlaute unterstützen %%\%%usepackage{babel}
+<nowiki>\</nowiki>usepackage{fontspec} % Umlaute unterstützen <nowiki>\</nowiki>usepackage{babel}
 
-%%\%%usepackage{marginnote} % Randnotizen %%\%%usepackage{todonotes} % Todo-Randbemerkungen %%\%%usepackage{booktabs} % Tabellenformatierung %%\%%usepackage{tabularx} % Tabellen fester Breite %%\%%usepackage{graphicx} % Bilder mit %%\%%includegraphics einfügen
+<nowiki>\</nowiki>usepackage{marginnote} % Randnotizen <nowiki>\</nowiki>usepackage{todonotes} % Todo-Randbemerkungen <nowiki>\</nowiki>usepackage{booktabs} % Tabellenformatierung <nowiki>\</nowiki>usepackage{tabularx} % Tabellen fester Breite <nowiki>\</nowiki>usepackage{graphicx} % Bilder mit <nowiki>\</nowiki>includegraphics einfügen
 
-%%\%%usepackage{tikz}
+<nowiki>\</nowiki>usepackage{tikz}
 
-% Als letztes Paket einbinden! (nur wenige Ausnahmen) %%\%%usepackage[
+% Als letztes Paket einbinden! (nur wenige Ausnahmen) <nowiki>\</nowiki>usepackage[
 
 <code>
 unicode,    % Umlaute im PDF-Inhaltsverzeichnis
 ]{hyperref}
 </code>
 
-%%\%%title{Vorlesungsmitschriften Betriebssysteme I} %%\%%subtitle{HTW-Dresden - WS 2013/2014} %%\%%author{Norman Schwirz}
+<nowiki>\</nowiki>title{Vorlesungsmitschriften Betriebssysteme I} <nowiki>\</nowiki>subtitle{HTW-Dresden - WS 2013/2014} <nowiki>\</nowiki>author{Norman Schwirz}
 
-%%\%%begin{document} % Eigentlicher Anfang des Dokuments %%\%%maketitle %%\%%tableofcontents
+<nowiki>\</nowiki>begin{document} % Eigentlicher Anfang des Dokuments <nowiki>\</nowiki>maketitle <nowiki>\</nowiki>tableofcontents
 
 <nowiki>
 
@@ -57,35 +57,35 @@ Hallo Welt!
 
 ======   ======
 
-%%\%%end{document} </latex>
+<nowiki>\</nowiki>end{document} </latex>
 
 So, und nun ein wenig Latex ohne drumnherum, also ohne jeglichen Header:
 
-<latex> %%\%%section{Überschriften in Latex}
+<latex> <nowiki>\</nowiki>section{Überschriften in Latex}
 
 <code>
 Bla, bla, Blah...
 </code>
 
-%%\%%subsection{Unterabschnitt}
+<nowiki>\</nowiki>subsection{Unterabschnitt}
 
 <code>
 \blindtext
 </code>
 
-%%\%%subsubsection{noch etws feingliedriger}
+<nowiki>\</nowiki>subsubsection{noch etws feingliedriger}
 
 <code>
 \blindtext
 </code>
 
-%%\%%paragraph{text}
+<nowiki>\</nowiki>paragraph{text}
 
 <code>
 \blindtext
 </code>
 
-%%\%%subparagraph{text2}
+<nowiki>\</nowiki>subparagraph{text2}
 
 <code>
 \blindtext
