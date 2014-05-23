@@ -2,27 +2,6 @@
 
 **Latex-Testseite**
 
-^A ^B |
-|abc |def |
-|x |y |
-
-===== Blabla =====
-
-Ein Fileblock:
-
-<file>
-int main (int x)
-{
-// ...
-}
-</file>
-
-x
-
-<code>
-printf ("Noch ein Codeblock");
-</code>
-
 <latex> <nowiki>\</nowiki>documentclass[
 
 <code>
@@ -93,6 +72,4 @@ Blub, Blub...
 </code>
 
 </latex>
-
-\\
 
