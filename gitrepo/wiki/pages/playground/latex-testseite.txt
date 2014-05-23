@@ -1,0 +1,98 @@
+
+
+**Latex-Testseite**
+
+^A ^B |
+|abc |def |
+|x |y |
+
+===== Blabla =====
+
+Ein Fileblock:
+
+<file>
+int main (int x)
+{
+// ...
+}
+</file>
+
+x
+
+<code>
+printf ("Noch ein Codeblock");
+</code>
+
+<latex> %%\%%documentclass[
+
+<code>
+ngerman,    % an alle Paket durchreichen
+]{scrartcl}    % Dokumentklasse Artikel
+</code>
+
+%%\%%usepackage{fontspec} % Umlaute unterstützen %%\%%usepackage{babel}
+
+%%\%%usepackage{marginnote} % Randnotizen %%\%%usepackage{todonotes} % Todo-Randbemerkungen %%\%%usepackage{booktabs} % Tabellenformatierung %%\%%usepackage{tabularx} % Tabellen fester Breite %%\%%usepackage{graphicx} % Bilder mit %%\%%includegraphics einfügen
+
+%%\%%usepackage{tikz}
+
+% Als letztes Paket einbinden! (nur wenige Ausnahmen) %%\%%usepackage[
+
+<code>
+unicode,    % Umlaute im PDF-Inhaltsverzeichnis
+]{hyperref}
+</code>
+
+%%\%%title{Vorlesungsmitschriften Betriebssysteme I} %%\%%subtitle{HTW-Dresden - WS 2013/2014} %%\%%author{Norman Schwirz}
+
+%%\%%begin{document} % Eigentlicher Anfang des Dokuments %%\%%maketitle %%\%%tableofcontents
+
+<nowiki>
+
+======   ======
+
+Hallo Welt!
+
+</nowiki>
+
+======   ======
+
+%%\%%end{document} </latex>
+
+So, und nun ein wenig Latex ohne drumnherum, also ohne jeglichen Header:
+
+<latex> %%\%%section{Überschriften in Latex}
+
+<code>
+Bla, bla, Blah...
+</code>
+
+%%\%%subsection{Unterabschnitt}
+
+<code>
+\blindtext
+</code>
+
+%%\%%subsubsection{noch etws feingliedriger}
+
+<code>
+\blindtext
+</code>
+
+%%\%%paragraph{text}
+
+<code>
+\blindtext
+</code>
+
+%%\%%subparagraph{text2}
+
+<code>
+\blindtext
+Blub, Blub...
+</code>
+
+</latex>
+
+\\
+
