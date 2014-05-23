@@ -1,5 +1,4 @@
-===== Latex-Testseite =====
-
+Latex-Testseite
 
 <latex>
 \documentclass[
