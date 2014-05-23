@@ -292,37 +292,3 @@ Palava: [[https://palava.tv/Mitschriften-Chat]]
 
 Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
 
-
-===== SVG-Edit-Test =====
-
-Als "normales" Bild:
-
-{{:playground:svg-logo.svg|als normales Bild}}
-
-Per SVG-Edit:
-
-embed svg using do=export_svg (recommended)
-
-{{svg>svg-logo.svg}}
-
-{{svg>:playground:svg-logo.svg}}
-
-base64 encode svg directly (requires or &purge every time SVG changes)
-
-{{SVG>svg-logo.svg}}
-
-{{SVG>playground:svg-logo.svg}}
-
-base64 encode inline svg directly (originaly for internal use, but have fun if you like it…)
-
-  <svg args...>...code...</svg>
-
-<svg width="100" height="100" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
- <!-- Created with SVG-edit - http://svg-edit.googlecode.com/ -->
- <g>
-  <title>Layer 1</title>
-  <ellipse ry="34" rx="31" stroke-width="5" stroke="#000000" fill="#ff0000" id="svg_2" cy="55" cx="63"/>
-  <rect stroke-width="5" stroke="#000000" fill="#000080" id="svg_1" height="39" width="45" y="11" x="12"/>
- </g>
-</svg>
-
