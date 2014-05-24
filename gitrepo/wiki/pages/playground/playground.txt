@@ -193,6 +193,19 @@ with namespaces: {{tag>test_a:Stichwort_a1 test_b:Stichwort_b2 test_b:Stichwort_
 
 {{socialshareprivacy2}}
 
+  {{service[.type]:parameter|name}}
+
+{{facebook.link:https://www.facebook.com/full/links/here}}
+
+{{facebook.profile:https://www.facebook.com}}
+
+{{github.link:https://www.github.com/full/links/here}}
+
+{{github.profile:https://www.github.com}}
+
+google, twitter, github etc.
+
+
 ===== Container und Infoboxen =====
 
 Beipsiel für zweispaltigen Text
