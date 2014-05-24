@@ -191,7 +191,7 @@ with namespaces: {{tag>test_a:Stichwort_a1 test_b:Stichwort_b2 test_b:Stichwort_
 
 ===== Social Bookmarking =====
 
-{{socialmark}}
+{{socialshareprivacy2}}
 
 ===== Container und Infoboxen =====
 
