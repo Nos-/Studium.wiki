@@ -315,7 +315,8 @@ Funzt leider nicht.
 
 ===== Bildergallerien =====
 
-{{gallery>:playground?~3&showname&showtitle}}
+{{gallery>:playground?=10}}
+{{gallery>:Studium?~10&showname&showtitle?lightbox}}
 
 ===== ImageMaps =====
 
