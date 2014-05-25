@@ -315,7 +315,7 @@ Funzt leider nicht.
 
 ===== Bildergallerien =====
 
-{{gallery>playground}}
+{{gallery>:playground?~3&showname&showtitle}}
 
 ===== ImageMaps =====
 
