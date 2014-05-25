@@ -342,7 +342,3 @@ Type normal wiki markup here. Links will be automatically detected and used in t
 {{<map}}
 
 
-===== Bildergallerien =====
-
-{{gallery>playground}}
-
