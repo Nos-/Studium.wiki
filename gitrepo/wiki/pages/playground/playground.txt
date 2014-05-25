@@ -311,3 +311,18 @@ Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
   {{contact>}}
   {{contact>to=profile1|subj=Mitteilung vom Kontaktformular des Mitschriftenwikis}}
 Funzt leider nicht.
+
+
+===== ImageMaps =====
+
+{aimg> :playground:latex-beispiel.png?200 |Image title}}
+
+@10,30,60,60|Annotation title
+the content is optional, as well as the title and author name.
+coordinates format is:
+top,left,width,height.
+~author
+
+... wash, rinse, repeat ...  
+
+{{<aimg}}
