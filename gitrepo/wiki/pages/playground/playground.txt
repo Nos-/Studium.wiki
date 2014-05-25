@@ -316,6 +316,7 @@ Funzt leider nicht.
 ===== ImageMaps =====
 
 Bsp. des Aimg-Plugins
+
 {{aimg> :playground:latex-beispiel.png?200x303 |Image title}}
 
 @10,30,60,60|Annotation title
@@ -327,3 +328,15 @@ top,left,width,height.
 ... wash, rinse, repeat ...  
 
 {{<aimg}}
+
+
+Bsp. des Imagemap-Plugins:
+
+{{map>:playground:latex-beispiel.png?200x303|Alternate Text}}
+
+Type normal wiki markup here. Links will be automatically detected and used in the image map.
+
+  * [[:Start|Description @ 10,12,100,100]]
+  * [[wp>image_map|An interwiki link @ 110,50,40]]
+  * [[http://www.dokuwiki.org|{{:wiki:dokuwiki-128.png?100|Even image links work @10,115,80,95,150,115,80,135}}]]
+{{<map}}
