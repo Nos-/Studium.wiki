@@ -315,13 +315,14 @@ Funzt leider nicht.
 
 ===== ImageMaps =====
 
-{aimg> :playground:latex-beispiel.png?200 |Image title}}
+Bsp. des Aimg-Plugins
+{{aimg> :playground:latex-beispiel.png?200x303 |Image title}}
 
 @10,30,60,60|Annotation title
 the content is optional, as well as the title and author name.
 coordinates format is:
 top,left,width,height.
-~author
+~author Ich
 
 ... wash, rinse, repeat ...  
 
