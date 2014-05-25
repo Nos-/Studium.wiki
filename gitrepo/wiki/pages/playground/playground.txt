@@ -1,5 +1,14 @@
 ====== PlayGround ======
 
+<WRAP center round info 60%>
+===== Willkommen auf der 'Spielwiese', der Experimentierecke, dieses Wikis. =====
+
+In diesem Wikibereich kannst du mit der [[wiki:syntax|Wikisyntax]] rumexperimentieren, bevor du sie in anderen Wikirtikeln verwendest.
+
+Auf dieser Seite findest du Beispiele zur Verwendung nahezu aller installierten Addons, die du einfach übernehmen und anpassen kannst.
+</WRAP>
+
+
 ~~SLIDESHOW thesis~~
 
 ===== Folie Eins =====
@@ -116,18 +125,18 @@ digraph finite_state_machine {
 </graphviz>
 
 ==== Das Wiki als MindMap ====
+
 {{mindmap>playground#depth=3}}
 
-===== Pandoc/ Markdown-Test =====
+===== Pandoc bzw. Markdown-Test =====
+
 [[BspMitschriften]]
 
-==== Markdown- Syntay-Highlighting- Bsp. ====
-~~~~~~~~~~~~~{.c}
-    int main (int argc, char* argv[]) {
-    {
-      printf("Hallo Welt.");
-    }
-~~~~~~~~~~~~~
+==== Markdown-Syntay-Highlighting-Bsp. ====
+
+  vorrübergehend entfernt
+
+(Welches leider nicht funktioniert(e))
 
 ==== Test eines (externen) Etherpad-Lites ====
 Eingebunden per HTML- iframe-Tag
@@ -163,6 +172,74 @@ Infos zu neue Seiten per Vorlage gibts hier: https://www.dokuwiki.org/namespace_
 
 Siehe: `_template.txt`
 
+
+===== Bilder =====
+
+Einfach:
+
+{{ :playground:latex-beispiel.png?200 |}}
+
+Mit Imagemap per Aimg-Plugin:
+
+==== ImageMaps ====
+
+Bsp. des Aimg-Plugins
+{{aimg> :playground:latex-beispiel.png?200x303 |Image title}}
+
+@10,30,60,60|Annotation title
+the content is optional, as well as the title and author name.
+coordinates format is:
+top,left,width,height.
+~author Ich
+
+... wash, rinse, repeat ...  
+
+{{<aimg}}
+
+und per Imagemap-Plugin:
+
+  {{map>:playground:latex-beispiel.png?200x303|Alternate Text}}
+  
+  Type normal wiki markup here. Links will be automatically detected and used in the image map.
+  
+    * [[:Start|Description @ 10,12,100,100]]
+    * [[wp>image_map|An interwiki link @ 110,50,40]]
+    * [[http://www.dokuwiki.org|{{:wiki:dokuwiki-128.png?100|Even image links work @10,115,80,95,150,115,80,135}}]]
+  {{<map}}
+
+
+===== Bildergallerien =====
+
+{{gallery>:playground?=10}}
+{{gallery>:Studium?~10&showname&showtitle?lightbox}}
+
+===== Videoclips =====
+
+
+==== lokale Videoclips (lokale Dateien)====
+
+Hier Ein Bsp. des [[https://media.c3d2.de/u/astro/m/weddingbugs-8558/|C3D2]] unter CC0 1.0 Lizenz:
+
+{{:playground:weddingbugs2.medium.webm| Elektronik in Aktion}}
+
+
+==== Online-Videoclips (gestreamt)====
+
+Ein Beispiel von Youtube:
+
+{{ youtube>AqF-FPriY2k?medium |Eine kleine Dokuwikianleitung}}
+Quelle: http://www.youtube.com/watch?v=AqF-FPriY2k Lizenz: CreativeCommons Namensnennung 2.0 Deutschland (kurz: CC BY 2.0 DE)
+
+<WRAP center round important 60%>
+**Bei verlinkt eingebetteten Medien bitte immer die Quelle und Lizenz mit angeben!**
+
+Videoclips von Youtube & Co. werden hier nur verlinkt (anders als lokale Videoclips und Bilder), sie sind eigentlich nicht selbst Bestandtei des Wikis.
+
+Um dies für alle Wikinutzer kenntlich zu machen, gib bitte die Quell-Url (Internetadresse) des Videos und seine [[http://de.wikipedia.org/wiki/Lizenz|Lizenz]] an.
+
+{{tag>FAQ:EingebundeneMedien FAQ:Quellenangabe FAQ:Lizenzangabe Hinweis:Onlinevideoclip}}
+</WRAP>
+
 ===== Refnotes =====
 Die ist ein Text[(genauergesagt ein Beispieltext)] mit Fußnoten[(note>wie dieser hier)]. Wie xyz sagte[(cite:>bla bla.)]...
 ~~REFNOTES~~
@@ -191,7 +268,7 @@ with namespaces: {{tag>test_a:Stichwort_a1 test_b:Stichwort_b2 test_b:Stichwort_
 
 ===== Social Bookmarking =====
 
-{{socialmark}}
+{{socialshareprivacy2}}
 
 ===== Container und Infoboxen =====
 
@@ -284,3 +361,10 @@ Blogarchiv:
 
 Autoarchiv:
 {{autoarchive>studium}}
+
+
+===== Videochat =====
+
+Palava: [[https://palava.tv/Mitschriften-Chat]]
+
+Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]

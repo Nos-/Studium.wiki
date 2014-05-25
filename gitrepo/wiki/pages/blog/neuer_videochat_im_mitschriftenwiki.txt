@@ -1,0 +1,20 @@
+====== Neuer Videochat im Mitschriftenwiki ======
+{{ :blog:palava-logo.png?200|}}
+Anlässlich einer heutigen Palava-Hacksession, bei der ich kurz vorbeischaute, baute ich auch gleich die gleichnamige Gruppen-Videochatfunktion hier im [[:start|Mitschriftenwiki]] ein.
+
+Das heißt, ihr braucht euch nicht mehr nur auf das Diskussionsfeld am unteren Seitenrand beschränken, sondern könnt nun quasi von Angesicht zu Angesicht miteinander diskutieren. Somit erklären sich an und für sich trockene Studieninhalte sowie die Wikibedienung selbst noch viel besser.
+
+===== Was brauche ich für den Videochat? =====
+
+Für den Videochat brauchst du nur einen Webbrowser (sowie einen Computer oder ein Smartphone mit Internetverbindung natürlich) und sonst nichts. Aber all das nutzt du ja bereits, um dies hier lesen zu können.
+
+Falls du noch einen einigermaßen aktuellen Webbrowser - wie z.B. [[http://www.mozilla.org/de/ | Firefox]] - nutzt, solte es funktonieren. Der verwendete Videochat (https://Palava.tv) ist kostenfrei und du brauchst kein Extraprogramm installieren!
+
+===== Los geht's =====
+
+Zum Gruppenchat: https://palava.tv/Mitschriften-Chat
+
+
+{{tag>Tools:Videochat Kommunikation}}
+
+~~DISCUSSION~~

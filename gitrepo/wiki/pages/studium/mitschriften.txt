@@ -42,3 +42,6 @@ Inhalt
 </WRAP>
 </WRAP>
 
+---
+
+{{socialshareprivacy2}}
