@@ -1,1 +1,7 @@
+====== Wiki-Blog ======
+
+===== Aktuelles ===== 
+
+{{autoarchive>}}
+
 {{archive>*?*}}

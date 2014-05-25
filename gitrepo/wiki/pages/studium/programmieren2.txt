@@ -13,9 +13,6 @@ Programmierung 2
 Objektorientierte Programmierung mit C++
 ----------------------------------------
 
-* C++
-* Java
-
 #### Das erste C++ Programm ####
 
 Beispiel:
@@ -88,7 +85,7 @@ Weitere Informationen: www.cplusplus.com
     cin >> buff;  // Achtung Eingabe (">>")!
     cout<<"buf:    "<<buff<<endl;
     cout<<"davor:  "<<davor<<endl;
-    cout<<"danach: "<<<<danach<<endl;
+    cout<<"danach: "<<<<danach<<endl;	// ???
     int i;
     // cin>>i; // Zahleneingabe mit automatischer Typumwandlung (Texte werden (bis zum nächsten Leerzeichen ausgewertet und) ggf. als 0 gewertet).
     // cout<<"i: "<<i<<endl;
@@ -1363,3 +1360,282 @@ Operatorenüberladungen für:
 
 GCC kennt einen Dummyargument, um sowohl Präfix- als auch Postfix- Operatoren unterstützen zu können.
 Weniger ist mehr, was das Überladen angeht. Also  müssen nur die wirklich benötigten Operatoren überladen werden und damit Situationen vermeiden, indenen sich der Kompiler nicht zwischen verschiedenen Möglichkeiten entscheiden kann.
+
+### Vererbung ###
+
+Ein Beispiel in C als kleiner Rückblick zum Themeneinstieg:
+
+<code C Besch.c>
+struct Besch
+{
+    char Name[30];
+    char Art; // Lohn, Gehalt
+    union
+    {
+        double Gehalt;
+        struct
+        {
+            int Stunden;
+            double Stundenlohn;
+        }Lohn;
+    }Spec;
+};
+</code>
+
+...und nun weiter in C++
+
+<code C++ Besch.cpp>
+#include <iostream>
+#include <iomanip>
+using namespace std;
+#include "cstrg.h"
+class Besch
+{
+    public:
+        Besch(CString name):Name(name){}
+        CString& getName(){ return Name; }
+        void setName(const CString& name)
+        {
+            Name=name;
+        }
+        void show(ostream & os){ os<<Name; }
+        double lohn() { return 0; }
+    private:
+        CString Name;
+};
+class Lohnempf : public Besch    // Die abgeleitete Klasse Lohnempf *erbt* von der Eltern-Klasse Besch, wobei die public Member wieder public werden (*durchsichtige* Vererbung)
+{
+    public:
+        Lohnempf(CString Name, double Stdl): Besch(name)    // Basisklasseninitialisierer
+        { stdLohn=Stdl; Std=0; }
+        double    getStdLohn() { return stdLohn; }
+        double    setStdLohn(double stdl) { stdLohn=stdl; }
+        int        getStd() { return Std; }
+        void    setStd(int std) { Std=std; }
+        double    lohn() { return Std*stdLohn; }                // *Überschriebene* Funktion, welche die von der Elternklasse ursprünglich geerbte Funktion überschreibt. Beide Fnktionen müssen hierfür je einen gleichen Prototyp haben.
+        void    show(ostream&os)
+        {os<<getName()<<" StdLohn:"<<stdLohn
+                      <<" Stunden:"<<Std
+                      <<" Auszahlung:"<<lohn(); }
+    private:
+        int        Std;        // Stunden
+        double    stdLohn;    // Stundenlohn
+};
+class Gehaltsempf : public Besch    // Die abgeleitete Klasse Gehaltsempf *erbt* ebenfalls von der Basisklasse Besch
+{
+    public:
+        Gehaltsempf(CString Name, double gehalt): Besch(name)    // Basisklasseninitialisierer
+        { Gehalt=gehalt; }
+        double    getStdGehalt() { return Gehalt; }
+        double    setStdGehalt(double gehalt) { Gehalt=gehalt; }
+        double    lohn() { return Gehalt; }                // *Überschriebene* Funktion, welche die von der Elternklasse ursprünglich geerbte Funktion überschreibt. Beide Fnktionen müssen hierfür je einen gleichen Prototyp haben.
+        void    show(ostream&os)
+        {os<<getName()<<" Gehalt:"<<Gehalt
+                      <<" Auszahlung:"<<lohn(); }
+    private:
+        double Gehalt;
+};
+class Haendler : public Besch    // @TODO: Hausaufgabe
+{
+    public:
+        Gehaltsempf(CString Name, double gehalt): Besch(name)    // Basisklasseninitialisierer
+        { ... }
+        
+        // Lohn + Provision auf eigenen Umsatz
+        
+    private:
+        double Gehalt;
+};
+int main ()
+{
+    Besch b1("NoName");
+    b1.show(cout);
+    cout<<endl;
+    
+    Lohnempf b2("Huckebein");
+    b2.setStd(8);
+    b2.show(cout)
+    cout<<endl;    
+    Gehaltsempf b3("Schlich", 2345.67);
+    b3.show(cout);
+    cout<<endl;
+    // und nun etwas universeller (dank Array mit Pointern auf die Objekte)
+    Besch* Personal[]={b1, b2, b3};
+    for (int i=0; i<3; i++)                // Ruft die Show-Funktion der Basisklasse auf (als nur Name; kein Loh/ Gehalt)!
+    {
+        cout<<"Pers "<<i; Personal[i]->show(cout);
+        cout<<endl;
+    }
+    ((Lohnempf*)    Personal[1])->show(cout);cout<<endl;    // Ruft Show-Funktion der Klasse Lohnempf auf (incl. Lohn)
+    ((Gehaltsempf*)    Personal[2])->show(cout);cout<<endl;    // Ruft Show-Funktion der Klasse Gehaltsempf auf (incl. Gehalt)
+    return 0;
+}
+</code>
+
+Vorsicht beim typecasten und Zuweisen zwischen unterschiedlichen Klassen! Es werden nur identische Methoden zugewiesen + Speicherfehler.
+
+
+So sollte es aussehen:
+<code C++ besch.h >
+#include <iostream> 
+#include <iomanip> 
+using namespace std; 
+#include "cstrg.h" 
+class Besch 
+{ 
+public: 
+  Besch(CString name):Name(name){} 
+  CString& getName(){return Name;} 
+  void setName(const CString& name) 
+  { 
+    Name=name; 
+  } 
+  void show(ostream & os){os<<Name;} 
+  double lohn(){return 0;} 
+  private: 
+    CString Name; 
+}; 
+class Lohnempf : public Besch 
+{ 
+public: 
+  Lohnempf(CString name, double Stdl):Besch(name) 
+  {stdLohn=Stdl; Std=0;} 
+  double getStdLohn(){return stdLohn;} 
+  void   setStdLohn(double stdl){stdLohn=stdl;} 
+  int    getStd(){return Std;} 
+  void   setStd(int std){Std=std;} 
+  double lohn(){return Std*stdLohn;} 
+  void   show(ostream&os) 
+  {os<< ((CString&)getName())<<" StdLohn:"<<stdLohn 
+                <<" Stunden:"<<Std 
+                <<" Auszahlung:"<<lohn();} 
+private: 
+  int Std; 
+  double stdLohn; 
+}; 
+class Gehaltsempf : public Besch 
+{ 
+public: 
+  Gehaltsempf(CString name, double gehalt):Besch(name) 
+  {Gehalt=gehalt;} 
+  double getStdGehalt(){return Gehalt;} 
+  void   setStdGehalt(double gehalt){Gehalt=gehalt;} 
+  double lohn(){return Gehalt;} 
+  void   show(ostream&os) 
+  {os<< ((CString&)getName())<<" Gehalt:" <<Gehalt 
+                             <<" Auszahlung:"<<lohn();} 
+private: 
+  double Gehalt; 
+}; 
+class Haendler : public Lohnempf 
+{ 
+public: 
+private: 
+  double Provision; 
+  double Umsatz; 
+} 
+</code>
+<code C++ beschMain.cpp>
+#include <iostream> 
+#include <iomanip> 
+using namespace std; 
+#include "cstrg.h" 
+#include "besch.h" 
+int main() 
+{ 
+  Besch b1("NoName"); 
+  b1.show(cout); 
+  cout<<endl; 
+  Lohnempf b2("Huckebein",5.55); 
+  b2.setStd(8); 
+  b2.show(cout); 
+  cout<<endl; 
+  Gehaltsempf b3("Schlich",2345.67); 
+  b3.show(cout); 
+  cout<<endl; 
+  Besch* Personal[]={&b1,&b2,&b3}; 
+  for (int i=0; i<3; i++) 
+  { 
+    cout<<"Pers "<<i; Personal[i]->show(cout); 
+    cout<<endl; 
+  } 
+  ((Lohnempf*)     Personal[1])->show(cout);cout<<endl;     // Ruft Show-Funktion der Klasse Lohnempf auf (incl. Lohn)
+  ((Gehaltsempf*)Personal[2])->show(cout);cout<<endl;     // Ruft Show-Funktion der Klasse Gehaltsempf auf (incl. Gehalt)
+  return 0; 
+} 
+</code>
+
+
+
+
+
+
+
+
+
+Klassen können also von *Elternklassen* erben. Die neuen Klassen heißen dann *abgeleitete Klassen*.
+
+
+#### Mehrfachvererbung ####
+
+(Nicht prüfungsrelevant)
+
+Eine Klasse erbt von zwei oder mehreren Basisklassen.
+Problematisch kanns werden, wenn Elternklassen von der selben Basisklasse abstammen (gleichbenannte, geerbte, Methoden mit Unterscheidungsproblem).
+
+
+#### "Virtual"-Klassen ####
+
+(wieder Prüfungsrelevant)
+
+* Bsp.: Klassendekl.: `class Gehaltsempf : virtual public Besch {...}`
+* Bsp.: Methodendekl.: `virtual void show(ostream&os)` Dank *virtual* ird automatisch der richtige Typ (also die richtigen (Groß-)Elternklasse) verwendet.
+* Besonderheiten bei (Default-)Konstruktoren und Memberinitialisierer beachten!
+-> s.a. Praktikumsaufgabe zu Musikinstrumenten
+
++---------+  +----------------+
+| Besch |   | Lohnempf. |
++---------+  +----------------+
+| VMT   |   | VMT         |
+| Name  |  | Name        |
+| ...       |  | ...              |
++---------+ +-----------------+ ...
+
+*VMT -Virtual Method Table*: Es wird ein verborgendes Datenmember erstellt, auf einen Pointer auf irgendetwas was von der Klasse abgeleitet ist.
+
+* Essentiell für die objektorientierte Programmierung
+* Prinzip der späten/dynamischen Bindung
+
+
+##### Reinvirtuelle Funktion (prüfungsrelevant !) #####
+
+* statt der Anweisung kommt ein =0 nach der Funktion
+
+Bsp.: 
+    virtual double lohn()=0; //reinvirtuelle Funktion 
+
+Klasse ist nicht mehr vollständig ausprogrammiert und wird zum abstrakten Datentyp. (Sie ist also nur noch ein Gerüst, das erst ausprogrammiert werden muss) (vgl. Java's *Interfaces*)
+Der Vorteil dieser Art der Vererbung besteht darin, immer die richtige Variante einer entspr. Methode der Vorfahren (quasi eine (Groß-)Elternklasse) verwenden zu können.
+Jede Klasse, die virtuelle Methoden enthält, sollte auch einen virtuellen Destruktor enthalten!
+
+Bsp.:
+    virutal ~Besch(){}
+
+
+#### Membersichtbarkeit und Protected- Member ####
+
+Nach *Public* (für alle sichtbar) und *Private* (nur innerhalb der Klasse sichtbar), kommt nun *Protected*:
+Protectedmember Können von allen Member der Vererbungshierarchie gesehen werden.
+Für Außenstehende Klassen hingegen werden diese als private behandelt.
+
+Bsp.:
+<code C++>
+    class ca
+    {
+        protected: 
+        int a;    
+    }
+</code>
+
+Protected- und Privatemember können anscheinend von anderen Objekten vom selben Klassentyp zugegriffen werden (ich dachte bisher immer das die Abschottung Sinn von Private bzw. Protected wäre).
+>>>>>>> 40e59be2de1a4a48107240ff3378bbc6ae040583

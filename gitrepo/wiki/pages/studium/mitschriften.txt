@@ -42,3 +42,7 @@ Inhalt
     * [[Latex]]								 
 </WRAP>
 </WRAP>
+
+---
+
+{{socialshareprivacy2}}
