@@ -308,5 +308,6 @@ Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
 
 ===== Kontaktformular =====
 
-{{contact>}}
-{{contact>to=profile1|subj=Mitteilung vom Kontaktformular des Mitschriftenwikis}}
+  {{contact>}}
+  {{contact>to=profile1|subj=Mitteilung vom Kontaktformular des Mitschriftenwikis}}
+Funzt leider nicht.
