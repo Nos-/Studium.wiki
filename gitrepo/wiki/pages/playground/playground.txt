@@ -309,4 +309,4 @@ Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
 ===== Kontaktformular =====
 
 {{contact>}}
-{{contact>to=profile1|subj=Feedback from Site}}
+{{contact>to=profile1|subj=Mitteilung vom Kontaktformular des Mitschriftenwikis}}
