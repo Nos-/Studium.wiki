@@ -1,0 +1,5 @@
+===== Nach Stichwörtern (Tags) suchen =====
+{{searchtags}}
+
+===== Übersicht der Stichworthäufigkeit =====
+{{count>}}

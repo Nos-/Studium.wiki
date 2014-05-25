@@ -1,0 +1,1365 @@
+
+Programmierung 2
+================
+
+* Professor: Beck
+* http://www2.htw-dresden.de/~beck/
+* [[Vorlesungsmitschriften_Programmieren2|Vorlesungsmitschriften]] (ChaosPad)
+* [[Programmieren-Themenseite]] (Wikiartikel)
+* (einige) meiner Programmierprojekte: https://github.com/Nos-/Studium
+
+{{tag>Programmierung:Objektorientierte_Programmierung Programiersprache:C++ Programmiersprache:Java Programmieren Semester:SS2014 Mathematik:Semester_2}}
+
+Objektorientierte Programmierung mit C++
+----------------------------------------
+
+* C++
+* Java
+
+#### Das erste C++ Programm ####
+
+Beispiel:
+
+<code C++ Willkommen_im_zweiten_Semester.cpp>
+  #include <iostream>  // kein ".h" in includes
+  
+  using namespace std;  // Namensbereich vorgeben (der Bequemlichkeit wegen)
+  
+  
+  int main()
+  {
+    int sem=2;
+    cout<<"Willkommen im "<< sem <<". Semester<<endl";  // Text in den Ausgabekanal "cout" (per "<<") verschieben. Man beachte auch die Verw. der Variabelen, die automatisch konvertiert wird.
+    return 0;
+  }
+</code>
+  
+Kompilieren per `g++` (statt `gcc`)
+
+#### Ein weiteres Bsp. ####
+
+<code C++ Textausgabe_in_C++.cpp>
+  #include <iostream>  // kein ".h" in includes
+  #include <iomanip>
+  
+  using namespace std;  // Namensbereich vorgeben (der Bequemlichkeit wegen)
+  
+  
+  int main()
+  {
+    int sem=2;
+    cout<< setw(20)<< right<<"Willkommen im "<< setw(3) << setfill('0') << sem <<". Semester<<endl";  // Text in den Ausgabekanal "cout" (per "<<") verschieben. Man beachte auch die Verw. der Variabelen, die automatisch konvertiert wird. Und die Manipulatoren für die Stringformatierung.
+    
+    // Ausgaben in versch. Zahlenformaten
+    sem=99;
+    cout<<"semdec: "<<dec<<sem   // Dezimal
+        <<"semhex: "<<hex<<sem   // Hexa-Dez.
+        <<"semoct: "<<oct<<endl; // Oktal
+    // wieder auf Dezimale Ausgabe zurückstellen
+    cout<<dec<<sem<<endl;
+    
+    return 0;
+  }
+</code>
+
+* `cin`  - Standardeingabestream
+* `cout` - Standardausgabestream
+* `cerr` - Standardfehlerstream
+
+Also, es werden in *C++* sog. Manipulatoren für die formatierte Ausgabe/ Stringformatierung verwendet, anstatt dem `printf()` von *C*.
+
+Weitere Informationen: www.cplusplus.com
+
+#### Und noch ein 3. Bsp. ####
+
+<code C++ Texteingabe_in_C++.cpp>
+  #include <iostream>
+  #include <cstdlib>
+  
+  using namespace std;
+  
+  int main()
+  {
+    char davor [8]="xxxxxxxx";
+    char buff  [8]="";
+    char danach[8]="yyyyyyy";
+    
+    cout<<"Ihre Eingabe:";
+    cin >> buff;  // Achtung Eingabe (">>")!
+    cout<<"buf:    "<<buff<<endl;
+    cout<<"davor:  "<<davor<<endl;
+    cout<<"danach: "<<<<danach<<endl;
+    int i;
+    // cin>>i; // Zahleneingabe mit automatischer Typumwandlung (Texte werden (bis zum nächsten Leerzeichen ausgewertet und) ggf. als 0 gewertet).
+    // cout<<"i: "<<i<<endl;
+
+//    cin.clear();			// 
+//    cin.ignore(INT_MAX, '\n');	// Eingabepuffer leeren
+
+    cin.getline(buff, 8);  // Achtung, gelegentlich bleibt noch ein Zeilenumbruch (von cin) im Tastaturpuffer, was zu Seiteneffekten führen kann
+    cout<<buff<<endl;
+  }
+</code>
+
+
+#### 4. Bsp. zu Namespaces ####
+
+<code C++ Namespace-Bsp.cpp>
+  #include <iostream>
+  
+  using namespace std;
+  
+  namespace spass  // Achtung: hier KEIN Semikolon
+  {
+    int myVar;
+  };
+  
+  int myVar;
+  
+  int main()
+  {
+    // using Namespace spass;  // je nachdem ob man's ein- oder auskommentiert, ist die Variable *myVar* eindeutig oder nicht
+    std::cin>>::myVar;
+    std::cin>>myVar;
+    cout<<"myVar: "<<myVar<<" spass::myVar: "<< spass::myVar <<std::endl;
+    
+    return 0;
+  }
+</code>
+
+
+### Prototypen in C++ ###
+
+* Prototypen deklarieren Funktionen (ähnlich Variablendeklarationen in Headerfiles)
+* Sind in C++ zwingend erforderlich.
+* Funktionen können in C++ keine *variable Parameterliste* haben
+* Außerdem werden in C++ die Parameter von links nach rechts ausgewertet
+
+
+#### Defaultfunktionswerte, also Standardwerte ####
+
+<code C++ Standardwerte-Bsp.cpp>
+	#include <iostream>
+	
+	using namespace std;
+	
+	void myFunc(int i=5, double d=1.2345)
+	{
+		cout << "i: "<<i<<" d: "<<d<<endl;
+	}
+	
+	int main()
+	{
+		myFunc(7, 8.999);
+		myFunc(6);
+		myFunc();
+		
+		return 0;
+	}
+</code>
+
+oder 
+
+<code C++ Standardwerte-Bsp2.cpp>
+
+	//	...
+	
+	// Prototyp (incl. Standardwerte)
+	void myFunc(int i=5, double d=1.2345);
+	
+	// Funktionsdefinition (ohne(!) Standardwerte)
+	void myFunc(int i, double d)
+	{
+		cout << "i: "<<i<<" d: "<<d<<endl;
+	}
+	
+	// ...
+
+</code>
+
+Die Defaultwerte dürfen sich nicht wiedersprechen, können sich aber gern ergänzen.
+
+
+#### Variablendefinitonen ####
+
+<code C++ Variablendefinitionen_in_c++-Bsp.cpp>
+	int i=9999;  // globale Variable *i*; Zugriff per *scope-Operator* (::i)
+
+	int main()
+	{
+		// int i;	// funktionsweit verwendbare Variable *i*
+		
+		for (int i=0; i<10; i++) cout << i << '  ';	// Die hier deklarierte Variable *i* ist nur innerhalb der Schleife bekannt!
+		cout << endl;
+		cout << i << "nach der Schleife." << endl;
+		cout << "globales i: " << ::i << endl;		// Der *scope-Operator* in Aktion
+		return 0;
+	}
+</code>
+
+### Überladen von Funktionen ###
+
+Dient der Verwendung von Funktionen (gleichen Namens), mit unterschiedlichen Parametern (Anzahl, Typ).
+
+<code C++ Funktionsüberladung_in_C++.cpp>
+	unsigned int myabs(int i)
+	{
+		return myabs(i);
+	}
+
+	double myabs(double d)
+	{
+		return fabs(d);
+	}
+	
+	int main (int argc, char* argv[])
+	{
+		int i=atoi(argv[1]);
+		cout << "i: "<<i<<" abs(i): "<<myabs(i)<<endl;
+
+		double d=atof(argv[2]);
+		cout << "d: "<<i<<" abs(d): "<<myabs(d)<<endl;
+		
+		return 0;
+	}
+</code>
+
+Oder auch:
+
+<code C++ Funktionsüberladung_in_C++-Bsp2.cpp>
+	int max(int a, int b)		 {return a>b?a:b;}	// Maximum von zwei Int-Werten
+	int max(int a, int b, int c) {max(max(a,b),c);}	// Maximum von drei Int-Werten
+	
+	int main (int argc, char* argv[])
+	{
+		int i,j,k;
+		i=atoi(argv[1]);
+		j=atoi(argv[2]);
+		k=atoi(argv[3]);
+		
+		cout << "max("<<i<<", "<<j<<"): "<<max<<(i,j)<<endl;
+		cout << "max("<<i<<", "<<j<<", "<<k<<"): "<<max<<(i,j,k)<<endl;
+	}
+</code>
+
+Überladene Funktionen und Defaultwerte dürfen nicht zu Mehrdeutigkeit führen!
+
+
+### Funktionen vs. "Inline"-Aufrufe ###
+
+Per `inline` deklarierte Funktinen werden direkt an der Stelle ihres Aufrufs komplett eingefügt, anstelle eines Sprunges.
+
+Vorteil: Kein Unterprogrammaufruf nötig (Ressourcen- und Laufzeit-sparend)
+
+Nachteil: Redundanter Code. Daher nur für kleine Funktionen geeignet.
+
+
+### Konstanten in C++ ###
+
+#### Typisierte Konstanten ####
+
+<code C++ Typisierte_Konstanten-in_C++-Bsp.cpp>
+	// const int n=10;
+	
+	// ...
+	
+	int main()
+	{
+		const int N=10;	// Konstante vom Typ Int
+		int intArr[N];
+		for (int i=0; i<N; i++) intArr[i]=i;
+		for (int i=0; i<N; i++) cout<<intArr[i]<<' ';
+		cout <<endl;
+		
+		return 0;
+	}	
+</code>
+
+
+#### Const in Verbindung mit Pointern ####
+
+* Const vor dem Typ in der Pointervereinbarung. -> Pointer auf eine Konstante: `const int* p=&i;`
+* Const hinter dem Typ in der Pointervereinbarung.-> Const-Pointer auf irgendwas: `int *const p=&i`
+* Beides lässt sich kombinieren: `const int* const p=&i`
+
+
+### Referenzen ###
+
+Robert Louis Stevenson's Buch: *Dr. Jackyl und Mr. Hyde* Zum Einstieg. Drum hüte man sich vor Referenzen ;-)
+
+<code C++ Referenzen-Bsp.cpp>
+	int i;
+	int & ri=i;	// eine Referenz auf die Variable *i* (Ähnlich Pointer, nur das sie keinen eigenen Speicher haben!)
+
+	ri++;				// Zugriff auf *i* über über die Referenz *ri*
+	sizeof ri......		// Ermittlung der Größe von *i*
+	
+</code>
+
+Man kann
+
+* Referenzen als Parameter übergeben
+* Referenzen als Returnwert zurückgeben
+
+Man kann **nicht**
+
+* Man kann nicht mit Referenzen rechnen
+
+<code C++ DrJackyl_und_MrHyde.cpp>
+	#include <iostream>
+	using namespace std;
+	
+	int main ()
+	{
+		int myInt=123;
+		int & myOtherInt = myInt;
+		
+		cout<<"myInt"<< 	myInt<<endl;
+		cout<<"myOtherInt"<<myOtherInt<<endl;
+		
+		//...
+	}
+</code>
+
+<code C++>
+	#include <iostream>
+	using namespace std;
+	
+	struct s
+	{
+		int num;
+		char text[1000];
+	};
+	
+	// in C++ werden *Structs* ohne *Typedef* verwendet!
+	s so={123, "das ist ein grosser Text"};
+	
+	void valFunc(s val)
+	{
+		cout<<"valFunc"<<endl;
+		cout<<val.num<<endl;
+		cout<<val.text<<endl;
+		val.num=111;
+		cout<<val.num<<endl;
+	}
+
+	void ptrFunc(s *val)
+	{
+		cout<<"valFunc"<<endl;
+		cout<<val->num<<endl;
+		cout<<val->text<<endl;
+		val.num=222;
+		cout<<val.num<<endl;
+	}
+
+	void refFunc(s & val)
+	{
+		cout<<"valFunc"<<endl;
+		cout<<val.num<<endl;
+		cout<<val.text<<endl;
+		val.num=333;
+		cout<<val.num<<endl;
+	}
+	
+	int main ()
+	{
+		valFunc(so);
+		cout<<"num in main: "<<so.num<<endl;
+		ptrFunc(&so);
+		cout<<"num in main: "<<so.num<<endl;
+		refFunc(so);
+		cout<<"num in main: "<<so.num<<endl;
+		
+		return 0;
+	}	
+</code>
+
+Referenzen sind also so ähnlich wie Poiner. Um per Referenz übergebene Parameter schreibzuschützen, können diese per const in der Param.liste def. werden.
+
+Ein weiteres Bsp.:
+
+<code C++>
+	#include <iostream>
+	using namespace std;
+
+	int myNum=99;
+	
+	// Variante per Referenz
+	int & num()
+	{
+		return myNum;
+	}
+	
+	// Variante per Pointer
+	int * pnum()
+	{
+		return &myNum;
+	}
+	
+	int main()
+	{
+		int i=0;
+		i=num();
+		num()=111;				// <- Funktion *num()* gibt Referenz auf *myNum* zurück, der 111 zugewiesen wird.
+		*pnum()=222;			// Alternative Variante per Pointer
+		cout<<"i: "<<i<<endl;
+		cout<<"myNum: "<<myNum<endl;
+		return 0;
+	}
+</code>
+
+
+<code C+>
+	#include <iostream>
+	using namespace std;
+	
+	int & f(int *vInt, int idx)
+	{
+		return vInt[idx];
+	}
+	
+	int main ()
+	{
+		const int n=10;
+		int intArr[n]={};
+		for (int i=0;i<n;i++) f(intArr, i)=i;				// Array mit Werten füllen
+		for (int i=0;i<n;i++) cout<<f(intArr, i) << '  ';	// Werte des Array ausgeben
+		cout << endl;
+	}
+</code>
+
+
+### Programme mit Gemischten C und C++ Code ###
+
+<code C++>
+	extern "C"
+	{
+		// C-function prototypes
+	}
+	
+	// C++ Programm
+	
+</code>
+
+
+### Klassen in C++ ###
+
+Eine Klasse stellt einen Verbund von Daten und Funktionen dar.
+Eine Klasse ist eine Erzeugungsvorschrift für gleichartige Objekte
+
+Status/ Verhalten
+Status: Zustand der Variablen
+Verhalten: durch Funktionen beschrieben
+
+
+<code C++ date.h>
+	struct Date
+	{
+		int tag;
+		int monat;
+		int jahr;
+		void setDate(int t, int m, int j);
+		int getTag  () {return tag;};
+		int getMon  () {return monat;};
+		int getJahr () {return jahr;};
+		void display();
+	}
+	
+</code>
+
+<code C++ date.cpp>
+	#include <iostream>
+	#include "date.h"		// Das Headerfile von ebend
+	using namespace std;
+	
+	void Date::setDate(int t, int m, int j)
+	{
+		tag = t;
+		monat=m;
+		jahr=j;
+	}
+	
+	void Date::display()
+	{
+		cout<<tag<<"."<<monat<<"."<<jahr;
+	}
+</code>
+
+<code C++ datetest.cpp>
+	#include <iostream>
+	#include "date.h"		// Das Headerfile von ebend
+	using namespace std;
+	
+	int main()
+	{
+		Date d; // Objekt der Klasse d;
+		d.setDate(3,4,2014);
+		// Aufruf display zu Objekt d
+		d.display();
+		cout<<endl;
+		return 0;
+	}
+</code>
+
+
+#### Objekte und deren Abbildungen ####
+
+C'est n'est pas une pipe. - Dies ist keine Pfeife (sondern nur ein (Ab)Bild davon)!
+
+
+#### Was ist eine Klasse - etwas detailierter ####
+
+* Ist ein Datentyp
+* Verbund von Daten und Funktionen
+* **Daten**: Memberdaten/ Instanzdaten/ Datenmenber
+* **Funktionen**: Memberfunktionen/Methoden
+* **Objekt**: Instanz einer Klasse (belegt Speicher)
+* **Status**: Gesamtheit der Werte der Datenmember
+* **Verhalten**: Beschrieben durch Methoden
+
+Syntax:
+    <class_decl>::
+    <class_key> <class_name> [inheritance]
+    '{' <list_of_members> '}'
+    <class_key>::
+    'struct' | 'class'
+
+
+#### Sicherheit und "information hiding" ####
+
+Zum Verbergen von Interna. Es sollen nur die dafür vorgesehenen Schnittstellen genutzt werden können.
+
+* **public**: ist öffentlich sichtbar
+* **private**: ist nur innerhalb der Klasse sichtbar
+
+<code C++ Date-Class.cpp>
+    
+    /// Datumsklasse
+    struct Date
+    {
+        private:                    // sind nur intern sichtbar
+            int tag;
+            int monat;
+            int jahr;
+        public:                        // sind auch nach außen sichtbar
+        Date (int t, int m, int j); // Constructor Der Klasse
+        void setDate(int t, int, m, int j);
+        void getDate();
+        void display();
+    };
+</code>
+
+<code C++ date.cpp>
+    #include <iosream>
+    #include "date.h"/*siehe oben*/
+    
+    using namespace std;
+    
+    inline int min(int a,int b) {return a<b?a:b;}
+    inline int max(int a,int b) {return a>b?a:b;}
+    
+    /// Der Constructor der Klasse
+    Date::Date(int t, int, m, int j)
+    {
+        stating int dpm={0,31,29,31,30,31,30,31,31,30,31,30,31}
+        monat=max(1,m);
+        monat=min(monat,12);
+        tag  =max(1,t);
+        tag  =min(tag,dpm[monat]);
+        jahr =max(1,j);
+    }
+    
+    /// Datumseingabe
+    void Date::setDate(int t, int, m, int j)
+    {
+        stating int dpm={0,31,29,31,30,31,30,31,31,30,31,30,31}
+        monat=max(1,m);
+        monat=min(monat,12);
+        tag  =max(1,t);
+        tag  =min(tag,dpm[monat]);
+        jahr =max(1,j);
+    }
+</code>
+
+<code C++ Date-Class.h>
+    void Date::Date(int t, int, m, int j);
+    void Date::setDate(int t, int, m, int j);
+</code>
+
+<code C++ Date-Class-Beispiel.cpp>
+
+    // ...
+    
+    int main ()
+    {
+        Date d(30, 4, 2014);
+        
+        cout << getTag() << "." << getMonat() << "." << getJahr() << endl;
+    }
+</code>
+
+
+#### Constructor ####
+
+* Constructor legt fest, dass beim Erzeugen von Objekten Parameter festgelegt werden sollen
+* wird automatisch aufgerufen, wenn ein Objekt erzeugt wird
+* kann überladen sein
+
+Der Defaultconstructor
+* Defaultconstructor besitzt keine Parameter und wird daher immer Ausgeführt
+* Wird ausgeführt, wenn Ojekt ohne übergebene Parameter erzeugt wird
+
+Beispiel:
+<code C++ ConstBsp.h>
+    struct Date
+    {
+        private:
+            int tag;
+            int monat;
+            int jahr;
+        public:
+            Date(int t,int m,int j);    //Constructor
+            Date();                        //Defaultconstructor
+    };
+</code>
+
+<code C++ ConstBsp.cpp>
+    //... include, min(),max(),usw.
+    
+    Date::Date(int t,int m,int j)    //Constructor
+    {
+        statig int dpm={0,31,29,31,30,31,30,31,31,30,31,30,31}
+        monat=max(1,m);
+        monat=min(monat,12);
+        tag  =max(1,t);
+        tag  =min(tag,dpm[monat]);
+        jahr =max(1,j);
+    }
+    
+    
+    #include <ctime>
+    Date::Date()                        //Defaultconstructor (Beispiel setzt aktuelles Datum ein)
+    {
+        time_t mytime=time(NULL);
+        struct tm*timeinfo;
+        timeinfo=localtime(&mytime);
+        tag     = timeinfo -> tm_day;
+        monat   = timeinfo -> tm_mon+1;
+        jahr    = timeinfo -> tm_year+1990;
+    }
+</code>
+
+class vs. struct:
+* **class**: Member sind zunächst private
+* **struct**: Member sind zunächst public
+* Public* und *Private* regeln die Sichtbarkeit.
+
+
+#### Memberfunktionen ####
+
+* Prototyp steht in der Klasse
+* Implementation steht in der Klasse selbst (inline)
+* Bei Implementation außerhalb der Klasse muss die Zuordnung zur Klasse explizit erfolgen: `Klassenname::Funktionsname`
+* Memberfunktionen kennen die Daten ihres Objektes (sowohl die öffentlichen, als auch die privaten), dank des verborgenen Pointers **this**.
+
+<code C++>
+    // Die folgenden zwei Zeilen sind identisch.
+    cout << tag << "." << monat;
+    cout << this->tag << "." << this->monat
+</code>
+
+Die Verwendung von **this** ist praktisch, um eine Verwechselung zwischen Klassenmember und Übergabeparameter zu vermeiden. Achtung 'this' bezieht sich auf die variable der Klasse, nicht verwechseln!!
+
+<code C++ Bsp.cpp>
+    #include <iostream>
+    #include <iomanip>
+    #include <cstring>
+    
+    using namespace std;
+    
+    class demo
+    {
+        char name[30+1];
+        public:
+            // Constructor
+            demo(const char* str)
+            {
+                strncpy(name, str, 30);
+                cout << "Constructor called for " << name << endl;
+            }
+            // Destructor
+            ~demo()
+            {
+                cout << "Destructor called for " << name << endl;
+            }
+    };
+    
+    void func()
+    {
+        demo localObj("localObject");
+        static localStaticObj("staticLocalObject");
+        cout << "end of function" << endl;
+    }
+    
+    demo globalObj("globalObject");
+    
+    int main()
+    {
+        demo localMainObj("localMainObj");
+        cout << "in main 1" << endl;
+        func();
+        cout << "in main 2" << endl;
+        func();
+        cout << "end of main" << endl;
+        return 0;
+    }
+</code>
+
+Ausgabe:
+    Constructor called for globalObject
+    Constructor called for locakMainObject
+    in main 1
+    Constructor called for localObject
+    Constructor called for statcLocalObject
+    end of function
+    Destructor called for localObject
+    in main 2
+    Constructor called for localObject
+    end of funktion
+    Destructor called for localObject
+    end of main
+    Destructor called for localMainObject
+    Destructor called for staticLocalObject
+    Destructor called for global Object
+
+Man beachte die Lebenszeit der einzelnen Objekte!
+
+Hier nun eine Anwendung aus der Mathematik:
+
+<code C++ Fraction.cpp>
+/// Mathe für Informatiker - Eine Klasse für gebrochenrationale Zahlen in C++ (Lern-Bsp.)
+
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+
+/// Gebrochenrationale Zahlen als C++ Klasse incl. Grundrechenoperationen
+class Fraction
+{
+	private:
+
+		long Numerator;							 			///< Zähler (intern)
+		long Denom;											///< Nenner (intern)
+
+	public:
+
+		Fraction() {Numerator=0; Denom=1;}					///< überladener Konstruktor mit Standardwerten (0/1=0)
+		Fraction(long Num, long Den);						///< Konstruktor
+		long getNumerator() const {return Numerator;}		///< Gibt den Zähler zurück
+		long getDenom() const {return Denom;}				///< Gibt den Nenner zurück
+		void Display() const;								///< Ausgabe des Bruches
+		float getValue();									///< Gibt den Bruch als Dezimalbruch zurück
+		~Fraction(){Numerator=0;Denom=0;};					///< Der Destruktor
+
+		// Rechenoperationen
+		Fraction add(const Fraction & others) const;		///< 2 Brüche miteinander addieren
+		Fraction operator+(const Fraction & others) const;	///< 2 Brüche miteinander addieren per *Operatorenüberladung* (Hiermit geht nun auch etwas wie: `BruchA + BruchB`)
+		Fraction substract(const Fraction & others) const;	///< 2 Brüche voneinander substrahieren
+
+		/* Lust selber zu programmieren?
+		 * Ja, dann ergänze doch noch die Rechenoperationen für Multiplikation und Division...
+		 */
+
+	private:
+	
+		// interne Hilfsfunktionen
+		long min(long a, long b) const;						///< Gibt den kleineren der beiden Werten zurück (intern)
+		long ggt(long first, long sec) const;				///< Größten gemeinsamen Teiler (kurz: ggT; wurde auch *gcf* genannt) zurückgeben (intern)
+};
+
+/// Konstruktor, der den neuen Bruch auch gleich kürzt
+Fraction::Fraction(long Num, long Den)
+{	
+	Numerator = Num;
+
+	// Falls der Nenner 0 ist, ihn auf 1 setzen
+	Denom = Den ? Den : 1;	//! ggf. wegen Fehlermeldung überlegen
+
+	// Vorzeichen prüfen
+	Denom<0 ? (Denom=-Denom,Numerator=-Numerator) : (Numerator=Numerator);				// Bsp. des ?-Operators: `<Bedingung> ? <Aktion> : <Ansonsten-Aktion>;`
+
+	// Bruch kürzen
+	long ggt1 = ggt(Numerator, Denom);
+	if (ggt1 > 1) {
+		Numerator /= ggt1;
+		Denom /= ggt1;
+	}
+}
+
+//Hilfsfunktionen
+
+/// Gibt den Größten gemeinsamen Teiler (kurz: ggT) zurück.
+long Fraction :: ggt(long first, long sec) const
+{
+	int tmp;
+
+	// Vorzeichen entfernen
+	if (first < 0)first=-first;
+	if (sec< 0)sec=-sec;
+
+	// die eigentl. Berechn.
+	while (sec)
+	{
+		tmp = first % sec;
+		first   = sec;
+		sec  = tmp;
+	}
+	
+	return first;
+}
+
+long Fraction::min(
+  long a,
+  long b
+  ) const {
+	if (a < b) return a;
+	else return b;
+}
+
+/// Sollte der auszugebende Bruch ganzzahlig sein, wird nur der Zähler ausgegeben.
+void Fraction::Display()const
+{
+	Denom !=1 ? (cout << Numerator << " / " << Denom) : (cout << Numerator);
+}
+
+float Fraction::getValue()
+{
+	return (float)Numerator / (float)Denom;						// gecastet wegen ganzzahliger Division, die hier nutzlos wäre
+}
+
+// Rechenoperationen
+
+/// 2 Brüche miteinander addieren
+Fraction Fraction::add(
+  const Fraction & others									///< der 2. Summand
+  ) const {
+	long ggt1 = ggt(Denom, others.Denom);
+	//~ long sum_num    = (Numerator * others.getDenom()) + (others.getNumerator() * Denom);	/// 1. Zähler mit Nenner des jeweils anderen Bruches erweitern und mit dessen Zähler addieren.
+	//~ long main_denom = Denom * others.getDenom();			/// 2. Haupnenner bilden (=Nenner1 * Nenner2)
+	long Mult1  = Denom / ggt1;
+	long Mult2  = others.Denom / ggt1;
+	long NumRes = Numerator * Mult2 + others.Numerator * Mult1;
+	long DenRes = Denom * Mult2;	
+	//~ Fraction Sum(sum_num, main_denom);
+	//~ return Sum;
+	return Fraction(NumRes, DenRes);
+}
+
+/// Brüche addieren per *Operatorenüberladung* (Also Bruch1 + Bruch2)
+Fraction Fraction::operator+(const Fraction & others) const
+{
+	long ggt1 = ggt(Denom, others.Denom);
+	//~ long sum_num    = (Numerator * others.getDenom()) + (others.getNumerator() * Denom);	/// 1. Zähler mit Nenner des jeweils anderen Bruches erweitern und mit dessen Zähler addieren.
+	//~ long main_denom = Denom * others.getDenom();			/// 2. Haupnenner bilden (=Nenner1 * Nenner2)
+	long Mult1  = Denom / ggt1;
+	long Mult2  = others.Denom / ggt1;
+	long NumRes = Numerator * Mult2 + others.Numerator * Mult1;
+	long DenRes = Denom * Mult2;	
+	//~ Fraction Sum(sum_num, main_denom);
+	//~ return Sum;
+	return Fraction(NumRes, DenRes);	
+}
+
+Fraction Fraction::substract(
+  const Fraction & others
+  ) const {
+
+	/** Nur Übung macht den Meister, sagt man. ;-)
+	 * Implementiere Diese Methode daher selbst!
+	 * 
+	 * Vielleicht hilft dir ein Blick in die Additionsmethode...
+	 */
+
+}
+
+
+// Hauptprogramm
+int main ()
+{
+	Fraction Frac1, Frac2(4, 8), Frac3(5, 4);
+	
+	cout << "Bruchrechnen mit C++" << endl;
+	cout << "vorher:" << endl;
+	cout << "Frac1=";
+	Frac1.Display();
+	cout << endl << "Frac2=";
+	Frac2.Display();
+	cout << endl << "Frac3=";
+	Frac3.Display();
+	cout << endl;
+
+	Frac1 = Frac1.add(Frac2);
+	Frac3 = Frac3.multiply(Frac1);
+	Frac3 = Frac3.divide(Frac2);
+
+	cout << "nachher:" << endl;
+	cout << "Frac1=";
+	Frac1.Display();
+	cout << endl << "Frac2=";
+	Frac2.Display();
+	cout << endl << "Frac3=";
+	Frac3.Display();
+	cout << endl;
+
+	cout << "...und nun per Operatorenüberladung:" << endl;
+	Frac1 = Frac2+Frac3;
+	cout << "Frac3=";
+	Frac1.Display();
+	cout << endl << "Als Dezimalbruch:" << Frac1.getValue() << endl;
+}
+</code>
+
+
+### Konstante Objekte ###
+
+Um Modifizierungen an, als const deklarierten, Objekten zu verhindern, wird der Zugriff auf sie eingeschränkt.
+Es darf auch nicht auf Daten und Methoden des Objektes zugegriffen werden, außer man deklariert sie als const.
+Damit soll das Objekt vor modifizierenden Zugriffen (außerhalb des Konstruktors) geschützt werden. (Der Compiler prüft nach!)
+Const- Funktionen und normale Funktionen können überladen werden.
+
+TODO: Beispiel einfügen
+{{tag>TODO}}
+
+### Memberobjekte ###
+
+Sind eingebettete Objekte in anderen Objekten.
+<code C++ Person.cpp>
+    #include <iostream>
+    #include <cstring>
+    
+    using namespace std;
+    #include "date.h"
+    
+    class Person
+    {
+        public:
+            Person(char* name, int gtag, int gmon, int gjahr)
+            void display();
+        private:
+            char name[32];
+            Date gebdat;
+    }
+    
+    Person::Person(char* name, int gtag, int gmon, int gjahr)
+    :gebdat(gtag, gmon, gjahr)                                // Memeberinitialisierer: Ruft den jeweiligen Konstruktor des eingebetteten Objektes anstatt dessen Defaultkonstruktors auf.
+    {
+        strncpy(this->name, name, 32);
+        gebdat.setDate(gtag, gmon, gjahr);
+    }
+    void Person::display()
+    {
+        cout << name << "Geburtstag: ";
+        gebdat.display();
+        cout << endl;
+    }
+    
+    int main()
+    {
+        Person p("Hans Huckebein", 1, 8, 2001);
+        p.display();
+        return 0;
+    }
+</code>
+
+Eingebettete Objekte werden vor dem Aufruf des Konstruktors des Hauptobjektes erzeugt. D.h. sie werden jeweils per Defaultkonstruktor initialisiert. Ein *Memberinitialisierer* schafft hier mehr Freiheit.
+
+### Dyn. Speicher in C++ ###
+
+^In C              ^in C++           ^
+|*Heap*            |*free store*     |
+|*malloc* / *free* |*new* / *delete* |
+
+* New:
+  * Bereitstellung des Speichers
+  * Aufruf des Konstruktors
+* Delete:
+  * Aufruf des Destruktors
+  * Freigabe des Speichers
+
+Klassen mit Pointermembern und Fehlerbehandlung
+
+<code C++ dattestnew.cpp>
+    #include <iostream>
+    #include <cstring>
+    
+    using namespace std;
+    #include "date.h"
+    
+    // Fehlerbehandlung für *Out of Memory* Fehler
+    void my_mem_handler()
+    {
+        cerr<< "Kein Speicher mehr verfügbar";
+    }
+    
+    int main()
+    {
+        set_new_handler(my_mem_handler);                    // Fehlerbehandlung für Nicht mehr genügend Speicher verfügbar
+        Date *pd=new Date(30, 4, 2014);
+        Date *px=new Date();
+        int * pint=new int[12];                                // wird nicht initialisiert, da kein Konstruktor enth.
+        
+        cout << "Walpurgisnacht: ";
+        pd->display();
+        cout << endl;
+        cout << "Heute: ";
+        px->display();
+        cout << endl;
+        
+        delete[] pint;
+        delete pd;
+        delete px;
+        return 0;
+    }
+</code>
+
+Ein weiteres Beispiel:
+
+<code C++ myStr.h>
+    #include <iostream>
+    #include <cstring>
+    
+    using namespace std;
+    
+    // Eine String-Klasse
+    class myStr
+    {
+        private:
+            int length;
+            char* pstr;
+        public:
+            myStr() {pstr=NULL; length=0;}
+            myStr(const char* ptext);
+            void display()const {cout<<pstr;}
+            ~myStr() {delete pstr;}
+            myStr& operator=(myStr&other);                    // Überladener Zuweisungsoperator
+    };
+</code>
+
+<code C++ myStr.cpp>
+    #include <iostream>
+    #include <cstring>
+    #include "myString.h"
+    
+    using namespace std;
+    
+    myStr::myStr(const char* ptxt)
+    {
+        length=strlen(ptxt);
+        pstr=new char[length+1];
+        strcpy(pstr, ptxt);
+    }
+    
+    // Überladener Zuweisungsoperator
+    myStr& myStr::operator=(myStr&other)
+    {
+        if (&other!=this)
+        {
+            delete(pstr);
+            length=other.length;
+            pstr=new char[length+1];
+            strcpy(pstr, other.pstr);
+        }
+    }
+    
+</code>
+
+<code C++ myStrTest.cpp>
+    #include <iostream>
+    #include <cstring>
+    #include "myString.h"
+    
+    using namespace std;
+    
+    int main ()
+    {
+        myStr s1 ("Ostern");
+        myStr s2;
+        s2 = s1;                                            // Achtung Fehlerquelle! Objekt s1 wird mit Objekt s2 überschrieben. Ein *überladener Zuweisungsoperator schafft Abhilfe*!
+        s1.display();
+        cout<<endl;
+        return 0;
+    }    
+</code>
+
+
+
+
+
+
+### Stringobjekte ###
+
+Nochmal die Stringklasse von letztem mal zum Thema *Operatorenüberladung* und *Destruktoren*:
+
+<code C++ myStr.h>
+#include <iostream>
+#include <cstring>
+using namespace std;
+class myStr
+{
+  private:
+    int length;
+    char* pstr;
+    // Deklaration static Member
+    static int c; 
+  public:
+    myStr(){pstr=NULL;length=0;c++;}
+    myStr(const char* ptxt);
+    myStr(const myStr& other);
+    char& charAt(int i);
+    const char& charAt(int i)const;
+    void display()const {cout<<pstr;}
+   ~myStr(){delete pstr;}
+    myStr& operator=(const myStr &other);    // überladener Zueisungsoperator
+    static void showc(){cout<<c;}
+    friend void show(myStr & o);
+};
+</code>
+
+Enthält eine Klasse pointer als Member, benötigt man unbedingt:
+* einen Kopier-Constructor
+* einen überladenen Zuweisungsoperator
+* einen Destructor
+
+<code C++ mystr.cpp>
+#include <iostream>
+#include <cstring>
+using namespace std;
+#include "myStr.h"
+int myStr::c=0;
+myStr::myStr(const char* ptxt)
+{
+  length=strlen(ptxt);
+  pstr=new char[length+1];
+  strcpy(pstr,ptxt);
+  c++;
+}
+// Kopierconstructor
+myStr::myStr(const myStr & other)
+{
+  length=other.length;
+  pstr=new char[length+1];
+  strcpy(pstr,other.pstr);
+  c++;
+}
+// Ueberladener Zuweisungsoperator
+myStr& myStr::operator=(const myStr &other)
+{
+  if (&other!=this)
+  {
+    delete(pstr);
+    length=other.length;
+    pstr=new char[length+1];
+    strcpy(pstr,other.pstr);
+  }
+  return *this;
+}
+char& myStr::charAt(int i)
+{
+  static char dummy=0;
+  if (i>=0 && i<length) return pstr[i];
+  else 
+  {
+    cerr<<"Index "<<i<<" out of Range"<<endl;
+    return dummy;
+  }
+}
+const char& myStr::charAt(int i)const
+{
+  static char dummy=0;
+  if (i>=0 && i<length) return pstr[i];
+  else 
+  {
+    cerr<<"Index "<<i<<" out of Range"<<endl;
+    return dummy;
+  }
+}
+void show(myStr & o)
+{
+  cout<<o.pstr<<endl;
+}
+</code>
+
+<code C++ myStrTest.cpp>
+#include <iostream>
+#include <cstring>
+using namespace std;
+#include "myStr.h"
+int main()
+{
+  cout<<"Count bei Start: ";
+  myStr::showc();
+  cout<<endl;
+  const myStr s1("Frohe Ostern");
+  myStr s2;
+  myStr s3(s1);
+  s2=s1;                                                  // Achtung Fehlerquelle! Objekt s1 wird mit Objekt s2 überschrieben.   Ein *überladener Zuweisungsoperator schafft Abhilfe*!
+  //s1.charAt(5)='s';
+  cout<<"s1: ";
+  s1.display();
+  cout<<endl;
+  cout<<"s2: ";
+  s2.display();
+  cout<<endl;
+  cout<<"s3: ";
+  s3.display();
+  cout<<endl;
+  cout<<s1.charAt(0)<<endl;
+  cout<<"Ausgabe mit show: ";
+  show(s3);
+  cout<<"Count: ";
+  myStr::showc();//s3.showc();
+  cout<<endl;
+  return 0;
+}
+</code>
+
+Der Unterschied zwischen versch. Wertzuweisungen.
+Ein weiterer Construtor: *Kopierkonstruktor*
+...
+
+nächstes Bsp.:
+
+
+### Friendfunktionen & -Klassen ###
+
+<code C++ myStr.h>
+#include <iostream>
+#include <cstring>
+using namespace std;
+class myStr{
+    private:
+        int length;
+        char* pstr;
+    public:
+        myStr(){pstr=NULL;length=0;}
+        myStr(const char* ptxt);
+        myStr(const myStr &other);
+        char &charAt(int i);
+        void display()const{cout<<pstr;}
+        ~myStr(){delete pstr;}
+        myStr& operator=(const myStr &other);    // Überladener Zuweisungsoperator
+            
+            friend void show(myStr & o);    // eine externe (nichtmember)-Funktion, die Zugriff auf die Klassen interna haben soll
+    };
+</code>
+
+<code C++ myStrTest.cpp>
+
+    // ...
+    
+// eine externe *friend* Klasse mit Zugriff auf die Klasseninterna (also die privaten Daten). Da sie nicht zum Objekt gehört, gibts auch kein *this*!
+void show(myStr & o)
+{
+    cout<<o.pstr<<endl;
+}
+</code>
+
+Freundklassen müssen **in der Klassendeklaration als `friend` dekl.** werden!
+
+
+### Array-Objekte: ###
+
+<code C++ DateArray.cpp>
+// Array von Date(-Objekten). Für noch nicht initialisierte Objekte ird der Defaultconstructor aufgerufen
+#include <iostream>
+using namespace std;
+#include "date.h"
+int main()
+{
+    Date Dat[]={Date(20, 4, 2014),
+                      Date(23,3,1995),
+                      Date(11,11,2013)};
+    for (int i=0; i<5;i++)
+    {
+        Dat[i].display();
+        cout<<endl;
+    }
+    cout << "Array jetzt mit new erzeugt!"<<endl;
+    for (int i=0; i<5;i++)
+    {
+        pd[i].display();    // Keine Initialisierung mögl.! Stattdessen ird der Defaultconstructor aufgerufen.
+        cout<<endl;
+    }
+    delete[] pd;     // Beim Arraylöschen an die eckigen Klammern denken!
+    
+    return 0;
+}
+</code>
+
+
+### Klassenmember ###
+
+<code C++ myStr.h>
+class myStr
+{
+    private:
+    // ...
+ 
+    static int c;    // Deklaration satic Member ("Klassenmember")
+    static void showc() {cout<<c;}
+    //...
+    
+</code>
+
+<code C++ myStr.cpp>
+myStr::myStr(...)
+{
+    
+    // ...
+    
+    c++;    // *c* bei jedem Anlegen eines neuen Objektes um eins hochzählen.
+}
+</code>
+
+<code C++ strtest.cpp>
+    // ...
+    
+    myStr::showc();                     // Gebe die Anzahl aller bisher erzeugten Objekte aus
+    s_GibtsNochNicht.showc();    // ...selbiges. *static Memberfunktionen* können auch für noch nicht erzeugte Objekte aufgerufen werden.
+</code>
+
+* Statische Datenmember haben Klassenbezug
+* Sie existieren in einer Instanz für alle Objekte
+* Datenmember müssen separat definiert werden im c++-File
+* Dennoch unterliegen sie public/ private
+
+
+### Pointer auf Member ###
+
+Geht auch wieder per Klasse und per Objekt. 
+Ist ziemlich speziell und eher selten.
+    pXm=& X::m1;    // Pointer mit Klassenbezug
+    this->*pXm=99    // Wertzueisung
+
+### Operator(en)überladung ###
+
+Es könen nur die bereits existierenden Operatoren überladen werden. Es können also keine neuen Operatoren erschaffen werden.
+Folgende Operatoren können nicht überladen erden: `.`, `.*`, `::`, `?:`, `sizeof`
+Folgende Eigenschaften bleiben erhalten:
+
+* Unär/ binär
+* Assoziativität
+* Priorität
+
+Wenigstens ein Datentyp muss von einer Klasse abstammen.
+Der erste Operand muss von der eigenen Klasse sein.
+Operatorenüberladungen für:
+
+* *=
+* << (für cout)
+* ++ (die Tücken von Postfix und Postfix-Operat.)
+
+GCC kennt einen Dummyargument, um sowohl Präfix- als auch Postfix- Operatoren unterstützen zu können.
+Weniger ist mehr, was das Überladen angeht. Also  müssen nur die wirklich benötigten Operatoren überladen werden und damit Situationen vermeiden, indenen sich der Kompiler nicht zwischen verschiedenen Möglichkeiten entscheiden kann.

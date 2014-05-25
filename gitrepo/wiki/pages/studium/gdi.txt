@@ -1,0 +1,22 @@
+Grundlagen der Informatik
+=========================
+
+* Professor: Prof. Dr. Boris Hollas (http://www2.htw-dresden.de/~hollas/)
+* Studiengang: Informatik, HTW-Dresden
+  * Sommersemester 2014
+    * [[Vorlesungsmitschriften_GdI|Vorlesungsmitschriften]]
+    * [[GdI-Themenseite]] (Wikiartikel)
+    * Übung
+      * (einige) meiner Programmierprojekte: https://github.com/Nos-/Studium
+  * Literaturempfehlungen
+    * sein eigenes Buch: [[http://www.springer.com/spektrum+akademischer+verlag/informatik/theoretische+informatik/book/978-3-8274-1826-5|Grundkurs Theoretische Informatik]]
+
+Zusammenfassung:
+----------------
+
+Diese Aufzeichnung gehen zurrück auf die im Wintersemester 2013/2014 an der HTW Dresden, im Studiengang "Allgemeine Informatik", gehaltene Vorlesung "Grundlagen der Informatik" von Herrn Prof. Dr. Boris Hollas (http://www2.htw-dresden.de/~hollas/) sowie den dazugehörigen Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit.
+Konstruktive Verbesserungsvorschläge können aber gerne hier hinterlassen werden.
+
+Tags: {{tag>Grundlagen_der_Informatik Semester:WS2013/2014 Informatik:Semester_1}}

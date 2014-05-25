@@ -1,0 +1,12 @@
+Themenseite Mathematik
+======================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Mathematik thematisch strukturieren.
+
+* [[Was ist Mathematik]]
+* [[Mathe-Grundlagen]]
+* [[Kurvendiskussion(Mathe)]]
+* [[Integralrechnung]]
+* ...
+
+{{tag>Mathematik}}
