@@ -23,30 +23,6 @@ Vor allem die Punkte:
   * erst denken, dann editieren/ hochladen - die Einträge sind öffentlich!
 </WRAP>
 
-==== Aufbau dieses Wikis ====
-Dieses Wiki besteht aus den folgenden drei Bereichen:
-
-=== Die "Spielwiese" (engl.: playground) ===
-Ist die Experimentierecke des Wikis. [[Playground:Playground|Sie]] bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
-
-=== Der Bereich Studium ===
-Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
-
-=== Der Bereich Wiki/ Dokumentation ===
-Hier befindet sich schließlich die [[wiki:syntax|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
-
-==== FAQ (Häufig gestellte Fragen) ====
-* Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
-
-* Für technische Informationen zum Wiki siehe auch: [[Dokuwiki_Technisches]] sowie die Dokumentation des Wikis im Bereich [[wiki:welcome|Wiki]].
-
-* **Zum Einstieg** hier noch ein [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Youtube-Video zum allgemeinen Umgang mit Wikis]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich)
-
-<WRAP right round box>
-=======
-
-</WRAP>
-
 
 <WRAP right round box 45%>
 

@@ -7,6 +7,7 @@ Vorlesungsmitschriften und Praktikumsnotizen
 |**Studiengang**|Informatik (Bachelor)|
 |**Semester**  | WS 2013/2014, SS 2014|
 
+
 Zusammenfassung:
 ---------------
 Diese Aufzeichnung gehen zurück auf die im Wintersemester 2013/2014 und Sommersemester 2014 an der HTW Dresden, im Studiengang „Allgemeine Informatik“, gehaltenen Vorlesungen sowie den dazugehörigen Praktikas, Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
@@ -14,6 +15,8 @@ Diese Aufzeichnung gehen zurück auf die im Wintersemester 2013/2014 und Sommers
 Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit. Konstruktive Verbesserungsvorschläge können aber gerne hier im Wiki oder einem der [[http://de.wikipedia.org/wiki/Etherpad|ChaosPads]] unter https://mitschriften.pads.ccc.de/2 hinterlassen werden.
 
 **Die Idee hierbei ist:** Vorlesungsmitschriften zuerst gemeinsam in ChaosPads (eins je Vorlesung oder so) zu verfassen und anschließend das hieraus gewonnene Wissen thematisch strukturiert in dieses Wiki hier zuübertragen.
+
+
 Inhalt
 ------
 
@@ -42,6 +45,35 @@ Inhalt
     * [[Latex]]								 
 </WRAP>
 </WRAP>
+
+
+Veranstaltungsnotizen vom Kongress Nachhaltige Hochschule 2014
+==============================================================
+
+|**Hochschule**|Htw-Dresden|
+|**Studiengang**|Informatik (Bachelor)|
+|**Semester**  | WS 2013/2014, SS 2014|
+
+
+Zusammenfassung:
+---------------
+
+
+Inhalt
+------
+
+<WRAP group>
+<WRAP third column>
+* [[Wikischulung-KnH_2014]]
+</WRAP>
+<WRAP third column>
+
+</WRAP>
+<WRAP third column>
+
+</WRAP>
+</WRAP>
+
 
 ---
 
