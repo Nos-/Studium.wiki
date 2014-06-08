@@ -128,6 +128,9 @@ digraph finite_state_machine {
 
 {{mindmap>playground#depth=3}}
 
+{{mindmap>studium}}
+
+
 ===== Pandoc bzw. Markdown-Test =====
 
 [[BspMitschriften]]
