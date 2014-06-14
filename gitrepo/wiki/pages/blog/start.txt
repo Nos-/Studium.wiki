@@ -4,8 +4,8 @@
 
 {{autoarchive>}}
 
-Als [[http://localhost/dokuwiki/feed.php?mode=list&ns=blog|Newsfeed]] abonieren.
+Als {{:wiki:feed-icon_48x48.png?nolink&24|Newsfeed}} [[http://localhost/dokuwiki/feed.php?mode=list&ns=blog | Newsfeed ]] abonieren.
 
 {{archive>*?*}}
 
-Als [[http://localhost/dokuwiki/feed.php|Newsfeed]] abonieren.
+Als {{:wiki:feed-icon_48x48.png?nolink&24|Newsfeed}} [[http://localhost/dokuwiki/feed.php | Newsfeed ]] abonieren.
