@@ -4,4 +4,8 @@
 
 {{autoarchive>}}
 
+Als [[http://localhost/dokuwiki/feed.php?mode=list&ns=blog|Newsfeed]] abonieren.
+
 {{archive>*?*}}
+
+Als [[http://localhost/dokuwiki/feed.php|Newsfeed]] abonieren.
