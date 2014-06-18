@@ -1,0 +1,17 @@
+Admins Profilseite
+===================
+
+
+Kontaktinfo
+-----------
+
+* Email:
+* Chat
+
+
+Meine aktuellsten Blogeinträge
+------------------------------
+
+{{editor>blog?admin&firsthl&list}}
+
+{{editorfeed>admin}}

@@ -1813,6 +1813,41 @@ weiteres Beispiel:
 Nach dem Verlassen des catch-Blocks wird das Prog. weiter normal ausgeführt. Sogar der Stack wird wieder hergestellt.
 Exceptions selbst werden klassenartig deklariert.
 
+Hier nun noch ein etwas anspruchsvolleres Beispiel:
+
+<code C++>
+  #include <iostream>
+  #include <typeinfo>
+  
+  using namespace std;
+  class myEClXYZ{};
+  class myExO{
+  public:  myExO(int x){reason=x;}
+             int what(){return reason;}
+  private: int reason;} ;
+  int main(int arc, char*argv[])
+  {
+     try
+     {
+       switch (argv[1][0])
+       {
+         case 'i':throw 77;                   break;
+         case 'c':throw 'X';                  break;
+         case 'p':throw "Lieblingsexception"; break;
+         case 't':throw myEClXYZ();              break;
+         case 'o':throw myExO(789);           break;
+       }
+     }
+     catch (int   i)                {cout <<"Exception int :"<<i<<endl;}
+  //   catch (char  c)                {cout <<"Exception char :"<<c<<endl;}
+  //   catch (const char* p)    {cout <<"Exception char* :"<<p<<endl;}
+  //   catch (myEClXYZ t)                {cout <<"Exception Class 
+  :"<<typeid(t).name()<<endl;}
+     catch (myExO&o)                {cout <<"Exception 
+  Object:"<<o.what()<<endl;}
+  *  catch (...){cout<< "other"<< endl;}*
+  }
+</code>
 
 ### Listen (objektorientiert) ###
 
@@ -1836,3 +1871,84 @@ digraph G {
 * Am besten als **Ringliste** programmieren, um Sonderfälle (Listenanfang/ -ende) zu vermeiden!; (besonders elegant und passt auf eine Folie)
 * eine leere Liste besteht nur aus einen Connectorelement (ohne Datenelement), das auf sich selbst zeigt
 * das **Überladen von Operatoren** (z.B. <, >) ist echt hilfreich!
+
+
+Einstieg in Java
+----------------
+
+(Quelle der Präsentation: http://www.informatik.htw-dresden.de/~beck/java/Vorlesung/Folien/)
+
+* einfach
+* (streng) objektorientiert
+* verteilte Anendungen gut möglich
+  * remote procedure calls
+* interpretierend (naja eigentlich Bytecode für eine VM)
+* die Geschindigkeit ;-)
+  * angeblich schnell
+* robust (z.B.: keine Pointer)
+* sicher
+  * automatische Speicherveraltung, kein rumgefusche möglich nötig
+  * securitymanager (Berechtigungskonzept)
+* architekturneutral (von Motorola-Byteorder abgesehen; ist portabel, kann auf dem Server und dem Client laufen)
+* einige GUI-Frameorks
+  * AWT (mit OS-Integration, um wie eine native Anendung auszusehen)
+  * Swing (eigene Oberflächenbibliotheken, die themable sind; ist etas langsamer)
+* Multithreaded
+* Vielfalt von Java-Anendungen (s. Präsentation)
+
+
+### Ein einfaches Beispiel für die Konsole ###
+
+* **Achtung!** Klassenname und Dateiname müssen übereinstimmen! (class `HelloOne` -> HelloOne.java)
+* Es gibt keine Headerfiles; Klassendefinition und Aneisungen müssen in der selben Datei stehen
+* zusätzliche Bibliotheke importieren: `import java.util.*;`
+
+<code java HelloOne.java>
+public class HelloOne {
+    public static void main(String args[]) {
+        System.out.println("welcome to java");
+        System.out.println("today is "+new java.util.Date());
+    }
+}
+</code>
+
+<code java HelloEcho.java>
+/** Dies ist noch ein Beispielprogramm
+ * Es listet die Aufrufparamter auf
+ */
+public class HelloEcho {
+    public static void main(String args[]) {
+        for(int i=0;i<args.length;i++)
+            System.out.println(args[i]);
+        // oder
+        for(String s:args)
+            System.out.println(s);
+        System.exit(0);
+    }
+}
+</code>
+
+Komilieren mit: `javac <options> <source files>`
+Ausführen mit: `java <Klassenname>` (Am besten aus dem Verzeichnis mit der Java.class-Datei ausführen! Das Verzeichnis kann aber ggf. auch per extra Option übergeben)
+
+
+### Grafische Benutzeroberflächen ###
+
+
+#### AWT ####
+
+<WRAP center round todo 60%>
+Ein passendes Beispiel wäre hier schön...
+</WRAP>
+
+
+#### Applets ####
+
+* haben keine *Mainfunktion* und auch keinen *Konstruktor*
+* es muss die *Init-Funktion* überschrieben erden
+* z.B. zum Einbinden in Webseiten
+* `Appletviewer <Java-Applet>` zum testen von Applets (teileise Funktionseinschränkung der Applets)
+
+<WRAP center round todo 60%>
+Bitte ergänze ein Beispiel...
+</WRAP>
