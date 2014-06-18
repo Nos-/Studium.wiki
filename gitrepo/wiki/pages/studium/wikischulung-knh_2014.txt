@@ -1,0 +1,280 @@
+Gemeinsame Wissensverwaltung per Wiki
+=====================================
+
+~~SLIDESHOW thesis~~
+
+| [Crystal Clear app kworldclock](Crystal Clear app kworldclock.png "Crystal Clear app kworldclock") Veranstaltungskurzinfo ||
+| **Thema:**                                   | **Gemeinsame Wissensverwaltung per Wiki**                                   |
+| Ort:                                         | FAS Dresden                                                                 |
+| Datum:                                       | 30.05.2014                                                                  |
+| Zeit:                                        | 17.00 - 18.00 Uhr                                                           |
+
+
+Eure Erwartungen?
+-----------------
+
+[zentriert](Datei:Notepad icon.svg "wikilink")
+
+Inhaltsübersicht
+----------------
+
+-   was sind Wikis
+-   grundsätzliche Hinweise
+-   Theorie oder Praxis? (Je nach Wunsch)
+    -   ein wenig zu Aufbau und Struktur des StuRa-Wikis der HTW-DD und
+        dem The-Empire- Wiki
+    -   der erste selbst erstellte Wikiartikel
+-   Was gehört ins Wiki und was nicht
+-   Semantic-MediaWiki und Addons (falls noch Zeit übrig sein sollte)
+-   Fragerunde
+
+Was sind Wikis
+--------------
+
+<small>“Ein Wiki (hawaiisch für „schnell“[1]), seltener auch WikiWiki
+oder WikiWeb genannt, ist ein Hypertext-System für Webseiten, deren
+Inhalte von den Benutzern nicht nur gelesen, sondern auch online direkt
+im Webbrowser geändert werden können (Web-2.0-Anwendung). Diese
+Eigenschaft wird durch ein vereinfachtes Content-Management-System, die
+sogenannte Wiki-Software oder Wiki-Engine, bereitgestellt. Zum
+Bearbeiten der Inhalte wird meist eine einfach zu erlernende
+vereinfachte Auszeichnungssprache verwendet. Die bekannteste Anwendung
+ist die Online-Enzyklopädie Wikipedia, welche die Wiki-Software
+MediaWiki einsetzt.” </small> Quelle:
+<http://de.wikipedia.org/wiki/Wiki>, Stand 08.01.2014
+
+<big>Ein Wiki bezeichnet also eine **Onlineplattform**, die mittels
+Computer **zur gemeinsamen Wissensverwaltung** genutzt werden
+kann.</big>
+
+### Einige Wikis im Vergleich
+
+|---|---|
+|**[StuRa-Wiki](http://wiki.stura.htw-dresden.de)** [miniatur|rechts](Datei:StuRa-Wiki.png "wikilink") Typ: MediaWiki Zweck: Das StuRa-Wiki soll KEIN Lexikon sein, sondern unserer Archivierung dienen|**[the-empire- Wiki](http://www.the-empire.de)** [miniatur|links|](Datei:TheEmpire-Wiki.png "wikilink") Typ: Semantic-MediaWiki Zweck: Organisations- und Kommunitationsplattform einer öffentlichen Initiative|
+|**[Wikipedia](http://www.wikipedia.de)** [miniatur|rechts](Datei:Wikipedia-Startseite.png "wikilink") Typ: MediaWiki Zweck: Das Wissen der Welt sammeln und jedermann weltweit frei zur Verfügung stellen|**[Mein MitschriftenWiki](http://www2.htw-dresden.de/~s70341/cgi-bin/dokuwiki/doku.php)** [miniatur|links|](Datei:Mitschriftenwiki.png "wikilink") Typ: DokuWiki Zweck: Gemeinsames Erstellen von Studienmitschriften als *freies* Wissen (s.a. [ Open Educational Ressources](Open Educational Resources "wikilink"); es wird die gleich Lizenz wie bei der Wikipedia verwendet)|
+
+### Einige Wikis im Vergleich II
+
+|---|---|
+|**StuRa-Wiki** [miniatur|rechts](Datei:Screenshot Stura-Wiki-Bsp.png "wikilink") Typ: MediaWiki Funktionsumfang: an StuRa- Alltag angepasst, einfach und ohne überflüssige Funktionen|**the-empire- Wiki** [miniatur|links](Datei:Lebensmittelretten-Dresden Landkarte.png "wikilink") Typ: Semantic-MediaWiki Funktionsumfang: Ähnlich Mediawiki, jedoch mit einigen Zusatzfunk- tionen (dyn. Landkarten...)|
+|**Wikipedia** [miniatur|rechts|](Datei:Wikipedia-Hauptseite Ausschnitt.png "wikilink") Typ: MediaWiki Funktionsumfang: gemacht um das (gesamte) Wissen der Welt zu speichern - von allen für alle|**MitschriftenWiki** [miniatur|links](Datei:MitschriftenWiki-Bsp.png "wikilink") Typ: DokuWiki Funktionsumfang: Angepasst an Studienalltag und den Hochschulserver, auf dem es läuft|
+
+Grundsätzliche Hinweise
+-----------------------
+
+### Haftung für Inhalte
+
+![rechts|](Circle-style-warning.svg "fig:rechts|") Wikiartikel werden
+i.d.R offen erstellt und haben weder eine direkte redaktionelle
+Begleitung noch eine ständige Kontrolle. Auch wenn zahlreiche Aktive
+ständig an ihrer Verbesserung arbeiten, können Beiträge falsch sein und
+möglicherweise gefährdende Empfehlungen enthalten.
+
+Daher sollte sollte möglichst immer sorgsam, mit gesundem
+Menschenverstand und als angemeldeter Nutzer gearbeitet werden...
+
+Funktionsweise am Beispiel eines Mediawikis
+-------------------------------------------
+
+### Die Startseite des Wikis
+
+-   Die Begrüßungseite des Wikis:
+    -   z.B.: <http://wiki.stura.htw-dresden.de>
+-   wozu Anmelden?
+    -   bessere Zuordenbarkeit von Einträgen
+    -   Zugriff auf nichtöffentliche Bereiche
+    -   individuelle Einstellungen
+    -   Empfangen und Senden von Benachrichtigungen
+
+### Die Suchmaske
+
+[rechts](Datei:Stura-Wiki-Seitenleiste.png "wikilink")
+
+-   Suchen und finden
+    -   für konkrete Suchbegriffe
+-   Kategorien und Unterkategorien
+    -   für thematische Suchen
+-   Übersichtsseiten z.B.:
+    -   [Abkürzungsverzeichnis](http://wiki.stura.htw-dresden.de/index.php/Kategorie:Abk%C3%BCrzung)
+    -   Regional-[Übersichtsseite](http://food.the-empire.de/index.php/Hauptseite)
+-   etc.
+
+### Die erste Bearbeitung
+
+Artikel können nicht nur gelesen werden, sondern wollen auch bearbeitet
+werden - und zwar von euch!
+[zentriert](Datei:StuRa-Wiki-Menuezeile_Bearbeitenlink-markiert.png "wikilink")
+
+### Wie sag’ ich’s auf Wikiisch?
+
+|Formatierung|Ergebnis|
+|------------|--------|
+|normaler Text <small>(Leerzeile beginnt einen neuen Absatz)</small>||
+|'''fettschrift'''|**fettschrift**|
+|''kursivschrift''|*kursivschrift*|
+|[[Link auf eine Seite]]|[Link auf eine Seite](Link auf eine Seite "wikilink")|
+|[[Link\_auf\_eine\_Seite anderer Titel]]|[Link\_auf\_eine\_Seite anderer Titel](Link_auf_eine_Seite anderer Titel "wikilink")|
+
+### Wie sag’ ich’s auf Wikiisch? II
+
+|Formatierung|Ergebnis|
+|------------|--------|
+|Überschriften
+
+-   ==Ebene 2==
+-   ===Ebene 3===|Ebene 2
+-------
+
+### Ebene 3|
+|ungeordnete Aufzählung
+
+-   \# Äpfel
+-   \# Birnen|1.  Äpfel
+2.  Birnen|
+|geordnete Aufzählung
+
+-   \# erstens
+-   \# zweitens|1.  erstens
+2.  zweitens|
+
+### Weitere Wiki-Formatierungen
+
+|Formatierung|Ergebnis|
+|------------|--------|
+|[[[Datei:Bild.jpg|Text]]](https://de.wikipedia.org/wiki/Hilfe:Bilder) <small>[[Bilddatei|miniatur|Größe|Position|Bilduntertitel]] </small>|![Bilduntertitel](Tux icon.svg "Bilduntertitel")|
+|Tabellen|[Beispiel siehe hier](https://de.wikipedia.org/wiki/Hilfe:Tabellen)|
+|...||
+
+Keine Sorge beim ausprobieren! Sämtliche Änderungen sind nachvollziehbar
+und können in der Regel rückgängig gemacht werden.
+
+### Was sind Diskussionsseiten?
+
+-   sie dienen der Diskussion über den zugehörigen Artikel
+-   auf ihnen können Fragen und Ideen zur Diskussion gestellt werden,
+    die im eigentlichen Artikel fehl am Platz wären
+
+[zentriert](Datei:Wiki-Kopfzeile Diskussionslink markiert.png "wikilink")
+
+### Wer hat was wann wie geändert?
+
+Antwort auf diese Frage geben die:
+
+-   Versionshistorie
+    -   Wann, warum und von wem wurde der aktuelle Artikel bisher
+        bearbeitet?
+-   Differenzenansicht
+    -   Wie sah der Artikel früher einmal aus?
+
+### Änderungsbenachrichtigungen
+
+-   Um sofort zu erfahren, wenn Artikel bearbeitet wurden
+-   bequem per
+    -   Email
+    -   Newsfeed
+-   individuell abonnierbar
+    -   z.B. per Beobachtungsliste
+
+Eingeloggtes Arbeiten bringt Vorteile mit sich...
+
+### Wikilinks, Permalinks und “Links auf diese Seite”
+
+-   Wikiartikel können besonders einfach miteinander verknüpft werden
+-   nicht existierende Zielartikel werden beim 1. Besuch automatisch
+    erstellt
+-   sog. Perma(nent)links verweisen hierbei nicht auf die aktuelle
+    Artikelfassung sondern auf **eine bestimmte** frühere
+-   Doch von wo alles wird hierher verlinkt?
+
+### Einen neuen Wikiartikel erstellen
+
+-   Vorab-Fragen
+    -   Zweck (z.B.: Ideenfindung, Dokumentation)
+    -   Sinn, gibt es bereits ähnliche Artikel
+    -   Name des neuen Artikels (Singular verwenden)
+-   Artikelerstellung
+    -   Artikelgestaltung (Schreibstil & Co.)
+    -   ggf. Quellenangaben/ Belege anfügen
+-   Übersichtsseite neu angelegter Artikel
+
+Artikel, Namespaces, Kategorien bitte in Singularform!
+
+Aufbau/ Struktur des StuRa-Wikis
+--------------------------------
+
+-   [Kategorien](http://wiki.stura.htw-dresden.de/index.php/Spezial:Kategorien)
+    und
+    [<http://wiki.stura.htw-dresden.de/index.php/Kategorie>:!Hauptkategorie
+    Unterkategorien]
+-   [Namensräume](http://wiki.stura.htw-dresden.de/index.php/Admin:Namensr%C3%A4ume)
+-   Einstiegs-/ Übersichtsseiten
+    -   [Startseite](http://wiki.stura.htw-dresden.de/index.php/Hauptseite)
+        des Wikis
+    -   [Erste
+        Schritte](http://wiki.stura.htw-dresden.de/index.php/StuRa_HTW_Dresden:Erste_Schritte)
+        (!)
+    -   Einarbeitungsseiten
+        ([Wiki](http://wiki.stura.htw-dresden.de/index.php/Wiki/Einarbeitung),
+        [Allgemein](http://wiki.stura.htw-dresden.de/index.php/Einarbeitung))
+    -   Infos zur
+        [Artikelerstellung](http://wiki.stura.htw-dresden.de/index.php/Artikelerstellung)
+        und
+        [-gestaltung](http://wiki.stura.htw-dresden.de/index.php/Admin:Artikelgestaltung)
+        sowie [weitere
+        Tipps](https://de.wikipedia.org/wiki/Wikipedia:Wie_schreibe_ich_gute_Artikel)
+
+Was gehört (nicht) ins Wiki?
+----------------------------
+
+Datei:Icon\_of\_three\_people\_in\_different\_shades\_of\_grey.svg
+<File:Warning> copyright icon.svg
+
+Was sollte nun klar sein?
+-------------------------
+
+-   Was Wikis sind und wie man sie benutzt
+-   Wie aus einer Idee ein Wikiartikel werden kann, der uns allen nützt
+-   Wieso man auf seinen gesunden Menschenverstand hören sollte
+-   wie Wikis meist aufgebaut sind
+-   Wo bzw. wie ich Hilfe finden kann
+
+Semantik MediaWiki
+------------------
+
+[600px|gerahmt|zentriert| [...Am Beispiel von *Lebensmittelretten
+Dresden*](http://food.the-empire.de) - ein *The Empire*
+Unterwiki](Datei:Lebensmittelretten-Dresden Landkarte mit Seitenleisten.png "wikilink")
+
+### Semantik-MediaWiki II (Semantik)
+
+[800px|gerahmt|zentriert|...und hier noch ein [Bsp. aus dem The
+Empire-Wiki](http://www.the-empire.de/index.php/Spezial:Durchsuchen/Einrichtung:Aprikosengarten)](Datei:The-Empire-Wiki Semantisches-Browsen.png "wikilink")
+
+### Wiki-Erweiterungen (sog. Addons)
+
+[gerahmt|zentriert|Übersichtsseite der [Mediawiki-
+Erweiterungen](https://www.mediawiki.org/wiki/Manual:Extensions/de)](Datei:Mediawiki-Extensions.png "wikilink")
+
+Danke für eure Aufmerksamkeit!
+------------------------------
+
+Gibts Fragen? ![zentriert](Circle-question.svg "fig:zentriert")
+
+Quellen
+-------
+
+-   <http://wiki.stura.htw-dresden.de>
+-   <http://www.the-empire.de>
+-   <http://food.the-empire.de>
+-   <http://www2.htw-dresden.de/~s70341/cgi-bin/dokuwiki>
+-   <http://www.wikipedia.org>
+-   <https://commons.wikimedia.org>
+-   <https://www.mediawiki.org/wiki/Manual:Extensions/de>
+
+Das Wiki ist, was ihr draus macht!
+----------------------------------
+
+<http://www.the-empire.de/index.php/Wiki-Schulung>
+
+
+{{tag>Wiki}}

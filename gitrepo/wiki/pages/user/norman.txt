@@ -1,0 +1,33 @@
+Normans Profilseite
+===================
+
+
+
+Kontaktinfo
+-----------
+
+* Email:
+* Chat
+  * Jabber/ XMPP: nos@jit.si
+  * LinPhone
+
+
+Über mich
+---------
+
+x
+
+Meine aktuellsten Blogeinträge
+------------------------------
+
+{{editor>blog?norman&firsthl&list}}
+
+{{editorfeed>norman}}
+
+
+Github- Profil
+--------------
+
+{{github.profile:https://github.com/Nos-/Studium}}
+
+{{rss>https://github.com/Nos-/Studium/commits/master.atom 5 date 1h }}

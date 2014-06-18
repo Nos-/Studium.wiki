@@ -128,6 +128,9 @@ digraph finite_state_machine {
 
 {{mindmap>playground#depth=3}}
 
+{{mindmap>:studium}}
+
+
 ===== Pandoc bzw. Markdown-Test =====
 
 [[BspMitschriften]]
@@ -138,7 +141,7 @@ digraph finite_state_machine {
 
 (Welches leider nicht funktioniert(e))
 
-==== Test eines (externen) Etherpad-Lites ====
+===== Test eines (externen) Etherpad-Lites =====
 Eingebunden per HTML- iframe-Tag
 
 <html><iframe name='embed_readwrite' src='http://etherpad.wikimedia.org/p/KoSe2014-Vorbereitung?showControls=true&showChat=true&showLineNumbers=true&useMonospaceFont=false' width=600 height=400></iframe>
@@ -218,7 +221,7 @@ und per Imagemap-Plugin:
 
 ==== lokale Videoclips (lokale Dateien)====
 
-Hier Ein Bsp. des [[https://media.c3d2.de/u/astro/m/weddingbugs-8558/|C3D2]] unter CC0 1.0 Lizenz:
+Hier Ein Bsp. des [[https://media.c3d2.de/u/astro/m/weddingbugs-8558/|C3D2]] unter [[http://creativecommons.org/about/cc0|CC0 1.0 Lizenz]]:
 
 {{:playground:weddingbugs2.medium.webm| Elektronik in Aktion}}
 
@@ -228,7 +231,7 @@ Hier Ein Bsp. des [[https://media.c3d2.de/u/astro/m/weddingbugs-8558/|C3D2]] unt
 Ein Beispiel von Youtube:
 
 {{ youtube>AqF-FPriY2k?medium |Eine kleine Dokuwikianleitung}}
-Quelle: http://www.youtube.com/watch?v=AqF-FPriY2k Lizenz: CreativeCommons Namensnennung 2.0 Deutschland (kurz: CC BY 2.0 DE)
+Quelle: http://www.youtube.com/watch?v=AqF-FPriY2k Lizenz: CreativeCommons Namensnennung 2.0 Deutschland (kurz: [[http://creativecommons.org/licenses/by-sa/2.0/|CC BY 2.0 DE]])
 
 <WRAP center round important 60%>
 **Bei verlinkt eingebetteten Medien bitte immer die Quelle und Lizenz mit angeben!**
@@ -262,6 +265,22 @@ with namespaces: {{tag>test_a:Stichwort_a1 test_b:Stichwort_b2 test_b:Stichwort_
 ### Planet.fsfe.org/de ###
 {{rss>http://planet.fsfe.org/de/rss20.xml 5 author date 1h }}
 
+
+===== Newsfeed-Plugin =====
+
+Eigene Newsfeeds der Wikikomponenten.
+
+{{blogfeed>*|Blog Entries}}
+
+{{commentsfeed>*|Individual Comments}}
+
+{{threadsfeed>*|Kommentare als Threads}}
+
+{{topicfeed>*?Programmierung|Tagged «programmierung»}}
+
+{{editorfeed>*}}
+
+{{tasksfeed>*|zu erledigendes}}
 ===== Diskussionsecke =====
 
 ~~DISCUSSION|Deine Meinung dazu?~~
@@ -269,6 +288,19 @@ with namespaces: {{tag>test_a:Stichwort_a1 test_b:Stichwort_b2 test_b:Stichwort_
 ===== Social Bookmarking =====
 
 {{socialshareprivacy2}}
+
+  {{service[.type]:parameter|name}}
+
+{{facebook.link:https://www.facebook.com/full/links/here}}
+
+{{facebook.profile:https://www.facebook.com}}
+
+{{github.link:https://www.github.com/full/links/here}}
+
+{{github.profile:https://www.github.com}}
+
+google, twitter, github etc.
+
 
 ===== Container und Infoboxen =====
 
@@ -338,23 +370,174 @@ Einbindungstest der Tag-Übersicht für "Informatik:":
 
 ===== Pagelist-Bsp. =====
 
-<pagelist&[flags]>
-  * [[..:blog:|Blog Plugin]]
-  * [[..:discussion:|Discussion Plugin]]
-  * [[..:editor:|Editor Plugin]]
-  * [[..:tag:|Tag Plugin]]
-  * [[..:wrap|Wrap Plugin|This is shown in the description cell]]
+<pagelist>
+  * [[:blog:|Blog Plugin]]
+  * [[:discussion:|Discussion Plugin]]
+  * [[:editor:|Editor Plugin]]
+  * [[:tag:|Tag Plugin]]
+  * [[:*:action|Zu Erledigendes]]
+  * [[:wrap|Wrap Plugin|This is shown in the description cell]]
 </pagelist>
 
+
+===== Kalenderzeug und Aufgabenlisten =====
+
+
+==== iCalendar-Plugin ====
+
+{{iCalendar> :playground:examplecalendar.ics}}
+
+  {{iCalendar>http://host/myCalendar.ics#from=today&previewDays=30}}
+  {{iCalendar>http://host/myCalendar.ics#from=01/01/2011&previewDays=30}}
+  {{iCalendar>http://host/myCalendar.ics#from=today}}
+  {{iCalendar>http://host/myCalendar.ics#to=today}}
+  {{iCalendar>http://host/myCalendar.ics#from=today&numberOfEntries=5}}
+  {{iCalendar>http://host/myCalendar.ics#sort=DESC}}
+  {{iCalendar>http://host/myCalendar.ics#showAs=list}}
+
+
+==== Task-Plugin ====
+
+Diesen Wikiartikel als Aufgabe markieren:
+
+  ~~TASK:[user]?[due date][priority]~~
+
+~~TASK:admin?2014-06-15!!~~
+
+Aufgabenübersicht anzeigen:
+
+  {{tasks>[namespace]?[view]&[flags]}}
+
+{{tasks>playground?all}}
+
+
+==== Todo-Plugin ====
+
+
+==== Aufgaben festlegen ====
+
+Syntax:
+
+  <todo @leo>Task for leo</todo> 
+  <todo @leo #>Completed task for leo</todo>
+  <todo start:YYYY-MM-DD due:YYYY-MM-DD>Testeintrag mit Beginn- und Enddatum</todo>
+
+Beispiel:
+
+<todo @Admin>Verwendete Wikiplugins und deren Verwendung dokumentieren</todo> 
+
+<todo @Admin #>Wikisoftware updaten</todo>
+
+<todo start:2014-06-14 due:2014-06-15>Testeintrag mit Beginn- und Enddatum</todo>
+
+==== Aufgabenübersicht anzeigen ====
+
+Syntax:
+
+  ~~TODOLIST~~
+  ~~TODOLIST assigned:yes~~ 
+  ~~TODOLIST assigned:User1,User2~~ 
+  ~~TODOLIST assigned:@User1,@User2~~
+  ~~TODOLIST assigned:@@USER@@~~
+  ~~TODOLIST assigned:@@MAIL@@~~ finds tasks assigned using someones email.
+  ~~TODOLIST startbefore:<date>~~
+  ~~TODOLIST startafter:<date>~~
+  ~~TODOLIST duebefore:<date>~~
+  ~~TODOLIST dueafter:<date>~~
+
+Beispiel:
+
+Ihre Aufgaben:
+~~TODOLIST assigned:@@USER@@~~
+
+Aktuelle allgemeine Aufgaben (der nächsten 2 Wochen, niemanden zugewiesen):
+~~TODOLIST assigned:no startbefore:+14 duebefore:+14~~
+
+
+ ==== AV Task Box Plugin ====
+
+Syntax:
+
+  <task>
+  TITLE: A test task
+  PRIORITY: High
+  ESTIMATE: 4h
+  PROGRESS: 10%
+  ASSIGNED: Norman
+  DESCRIPTION: Some stuff for you. You can have newlines in this part. Description must be the last item.
+  </task>
+
+Beispiel:
+
+<task>
+TITLE: A test task
+PRIORITY: High
+ESTIMATE: 4h
+PROGRESS: 10%
+ASSIGNED: Norman
+DESCRIPTION: Some stuff for you. You can have newlines in this part. Description must be the last item.
+</task>
+
+<task>
+TITLE: A test task
+PRIORITY: High
+ESTIMATE: 4h
+PROGRESS: 10%
+ASSIGNED: Norman
+DESCRIPTION: Teil2
+</task>
+
+<task>
+TITLE: Test task2
+PRIORITY: Normal
+ESTIMATE: 2h
+PROGRESS: 20%
+ASSIGNED: Norman
+DESCRIPTION: Dies ist
+der Beschreibungstext.
+</task>
+
+
+=====Authorlist-Plugin=====
+
+Syntax:
+
+  ~~AUTHORS~~
+
+Beispiel:
+
+~~AUTHORS~~
+
+===== OrphansWanted-Plugin =====
+
+Übersicht verwaister und gewünschter Artikel.
+
+Syntax:
+
+  ~~ORPHANSWANTED:orphans~~
+  ~~ORPHANSWANTED:wanted~~
+  ~~ORPHANSWANTED:valid~~    
+  ~~ORPHANSWANTED:all~~
+
+Beispiel:
+
+~~ORPHANSWANTED:orphans!playground~~
+
+~~ORPHANSWANTED:wanted!playground~~
+
+
+===== Editor(Chronik)-Plugin =====
+
+  {{editor>[namespace]?[user|ip|group]&[flags]}}
 
 ===== Blog-Bsp. =====
 
 Blog (Bindet in letzter Zeit erstellte Seiten ein):
-  {{blog>wiki?5&topform}}
+  {{blog>wiki?5&topform&firstseconly}}
 
 [[blog:start|Alle Blogeinträge anzeigen...]]
 
-{{blog>}}
+{{blog>blog&firstseconly}}
 
 Blogarchiv:
 {{archive>studium?*}}
@@ -368,3 +551,45 @@ Autoarchiv:
 Palava: [[https://palava.tv/Mitschriften-Chat]]
 
 Mehr Infos im: [[https://blog.palava.tv/ | Plava-Blog]]
+
+
+===== Kontaktformular =====
+
+  {{contact>}}
+  {{contact>to=profile1|subj=Mitteilung vom Kontaktformular des Mitschriftenwikis}}
+
+Funzt leider nicht.
+
+===== Bildergallerien =====
+
+{{gallery>:playground?=10}}
+{{gallery>:Studium?~10&showname&showtitle?lightbox}}
+
+===== ImageMaps =====
+
+Bsp. des Aimg-Plugins
+
+{{aimg> :playground:latex-beispiel.png?200x303 |Image title}}
+
+@10,30,60,60|Annotation title
+the content is optional, as well as the title and author name.
+coordinates format is:
+top,left,width,height.
+~author Ich
+
+... wash, rinse, repeat ...  
+
+{{<aimg}}
+
+
+Bsp. des Imagemap-Plugins:
+
+{{map>:playground:latex-beispiel.png?200x303|Alternate Text}}
+
+Type normal wiki markup here. Links will be automatically detected and used in the image map.
+
+  * [[:Start|Description @ 10,12,100,100]]
+  * [[wp>image_map|An interwiki link @ 110,50,40]]
+  * [[http://www.dokuwiki.org|{{:wiki:dokuwiki-128.png?100|Even image links work @10,115,80,95,150,115,80,135}}]]
+{{<map}}
+

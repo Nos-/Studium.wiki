@@ -1,7 +1,11 @@
 ====== Wiki-Blog ======
 
-===== Aktuelles ===== 
+===== Aktuelle Mitteilungen ===== 
 
-{{autoarchive>}}
+{{blog>blog&firstseconly}}
+
+Als {{:wiki:feed-icon_48x48.png?nolink&24|Newsfeed}} [[http://localhost/dokuwiki/feed.php?mode=list&ns=blog | Newsfeed ]] abonieren.
 
 {{archive>*?*}}
+
+Als {{:wiki:feed-icon_48x48.png?nolink&24|Newsfeed}} [[http://localhost/dokuwiki/feed.php | Newsfeed ]] abonieren.

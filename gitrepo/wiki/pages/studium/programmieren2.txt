@@ -85,7 +85,7 @@ Weitere Informationen: www.cplusplus.com
     cin >> buff;  // Achtung Eingabe (">>")!
     cout<<"buf:    "<<buff<<endl;
     cout<<"davor:  "<<davor<<endl;
-    cout<<"danach: "<<<<danach<<endl;
+    cout<<"danach: "<<<<danach<<endl;	// ???
     int i;
     // cin>>i; // Zahleneingabe mit automatischer Typumwandlung (Texte werden (bis zum nächsten Leerzeichen ausgewertet und) ggf. als 0 gewertet).
     // cout<<"i: "<<i<<endl;
@@ -1593,15 +1593,7 @@ Problematisch kanns werden, wenn Elternklassen von der selben Basisklasse abstam
 * Besonderheiten bei (Default-)Konstruktoren und Memberinitialisierer beachten!
 -> s.a. Praktikumsaufgabe zu Musikinstrumenten
 
-+---------+  +----------------+
-| Besch |   | Lohnempf. |
-+---------+  +----------------+
-| VMT   |   | VMT         |
-| Name  |  | Name        |
-| ...       |  | ...              |
-+---------+ +-----------------+ ...
-
-*VMT -Virtual Method Table*: Es wird ein verborgendes Datenmember erstellt, auf einen Pointer auf irgendetwas was von der Klasse abgeleitet ist.
+* VMT -Virtual Method Table*: Es wird ein verborgendes Datenmember erstellt, auf einen Pointer auf irgendetwas was von der Klasse abgeleitet ist.
 
 * Essentiell für die objektorientierte Programmierung
 * Prinzip der späten/dynamischen Bindung
@@ -1638,3 +1630,325 @@ Bsp.:
 </code>
 
 Protected- und Privatemember können anscheinend von anderen Objekten vom selben Klassentyp zugegriffen werden (ich dachte bisher immer das die Abschottung Sinn von Private bzw. Protected wäre).
+
+
+
+
+
+
+
+### Templates ###
+
+(sind auch online verfügbar; Bsp. gab's bereits per Email)
+
+* sind eine Art *intelligente Makros*
+* Templates (Bildungsvorschrift für Klassen) -> Klassen (Bildungsvorschrift für Objekte) -> Objekte
+* mit Templates sind Klassen parameterisierbar (z.B. der Datentyp, der zu erzeugenden Klasse)
+
+Syntax (Deklaration) : `template <class T>` (T steht hier für den Datentyp)
+Achtung: Es müssen alle Sachen mit Templatebezug ins Headerfile!
+
+
+#### Klasse in Template umbauen ####
+
+und nun die auf Templates umgebaute Version:
+
+<code C++ iam-2.C>
+  // A. Beck
+  
+  //HAUPTPROGRAMM
+  #include <iostream>
+  #include <new>
+  #include <cstdlib>
+  #include "intarr.h"
+  using namespace std;
+  
+  void MemError ()
+  {
+     cout << "Not enough memory\n";
+      exit (1);
+  }
+  int main()
+  {
+    set_new_handler(&MemError);
+    IntArr<long> IA (10);
+    try
+    {
+      for (int i = 0; i < IA.GetNum() ; ++i) IA[i]=i;
+      for (int i = 0; i < IA.GetNum() ; ++i) cout << IA[i] <<", ";
+      cout << '\n';
+      IA.resize(16);
+      for (int i = 0; i < IA.GetNum() ; ++i) cout << IA[i] <<", ";
+      cout << '\n';
+      cout << IA[100] <<'\n';
+    }
+    catch(IntArr<long>::Range)
+    {
+      cerr<< "Indexerror detected by try & catch\n";
+      exit (1);
+    }
+    return 0;
+  }
+</code>
+  
+<code C++ intarr-2.C>
+  // A. Beck
+  
+  #include <iostream>
+  #include "intarr.h"
+  using namespace std;
+</code>
+
+<code C++ intarr.h>
+  // A. Beck
+  
+  #include <iostream>
+  
+  const int SizeArr = 24;
+  
+  template <class T>
+  
+  class IntArr
+  {
+     public:
+        class Range{};
+        IntArr (int Gr = SizeArr);    // Konstruktor
+        IntArr (const IntArr&);			// Kopierkonstruktor
+        ~IntArr() {delete IA;}
+        IntArr & operator = (const IntArr&);	// Ueberladener
+        T& operator [] (int i);			// Ueberlad. []-operator
+        int GetNum()const {return Size;}		// Uebergabe der Groesse
+        void resize(int NewSz);			// Neue Groesse
+     protected:
+        int  Size;				// Groesse des Feldes
+        T *IA;
+  };
+  
+  template <class T>
+  IntArr<T> :: IntArr (int Sz)
+  {
+    Size = Sz;
+    IA = new T [Size];
+  }
+  
+  template <class T>
+  IntArr<T> :: IntArr (const IntArr& Other)
+  {
+     Size = Other.Size;
+     IA = new T[Size];
+     for (int i=0; i<Size;++i) IA[i]=Other.IA[i];
+  }
+  
+  template <class T>
+  IntArr<T>& IntArr<T> :: operator = (const IntArr<T>& Other)
+  {
+    delete IA;
+    IA = new T [Other.Size];
+    Size = Other.Size; 
+    for ( int i=0; i<Size;i++) IA[i]=Other.IA[i];
+    return * this;
+  }
+  
+  template <class T>
+  T& IntArr<T> :: operator []( int i)
+  {
+     if (i<Size && i >= 0) return IA[i];
+     else 
+     {
+  //     cout << "Indexfehler " << i << '\n';
+  //     return Dummy;
+         throw Range();
+     }
+  }
+  
+  template <class T>
+  void IntArr<T> :: resize (int NewSz)
+  {
+    T* OldIA = IA;
+    int   OldSz = Size;
+    Size = NewSz;
+    IA = new T[Size];
+    int i=0;
+    for (i=0; i<OldSz; ++i) IA[i]=OldIA[i];
+    for (   ; i<Size ; ++i) IA[i]=0;
+    delete[]OldIA;
+  }
+  
+  template <class T>
+  T* sort (IntArr<T>& A) {
+  	int n=A.GetNum();
+  	for(int i=0; i < n-1; i++)
+  		for(int j=i+1; j < n; j++)
+  			if( A[i] < A[j]) {
+  				T tmp=A[j];
+  				A[j] = A[i];
+  				A[i] = tmp;
+  			}
+  }
+</code>
+
+
+### Fehlerbehandlung per Exeption-Handling ###
+
+Beispiel:
+<code C++>
+    // ...
+    throw Range ();    // Exception werfen
+    // ...
+</code>
+
+weiteres Beispiel:
+<code C++>
+    try
+    {
+        // ... (hier könnte eine Exeption auftreten)
+    }
+    catch (IntArr::Range)    // Exception-Handling (wird im Fehlerfall - hier Fehler *Range* - ausgeführt)
+    {
+        // ... (Fehlerbehandlung z.B. Fehlermeldung ausgeben)
+    }
+    // weitere catch-Blöcke für andere Fehler
+</code>
+
+Nach dem Verlassen des catch-Blocks wird das Prog. weiter normal ausgeführt. Sogar der Stack wird wieder hergestellt.
+Exceptions selbst werden klassenartig deklariert.
+
+Hier nun noch ein etwas anspruchsvolleres Beispiel:
+
+<code C++>
+  #include <iostream>
+  #include <typeinfo>
+  
+  using namespace std;
+  class myEClXYZ{};
+  class myExO{
+  public:  myExO(int x){reason=x;}
+             int what(){return reason;}
+  private: int reason;} ;
+  int main(int arc, char*argv[])
+  {
+     try
+     {
+       switch (argv[1][0])
+       {
+         case 'i':throw 77;                   break;
+         case 'c':throw 'X';                  break;
+         case 'p':throw "Lieblingsexception"; break;
+         case 't':throw myEClXYZ();              break;
+         case 'o':throw myExO(789);           break;
+       }
+     }
+     catch (int   i)                {cout <<"Exception int :"<<i<<endl;}
+  //   catch (char  c)                {cout <<"Exception char :"<<c<<endl;}
+  //   catch (const char* p)    {cout <<"Exception char* :"<<p<<endl;}
+  //   catch (myEClXYZ t)                {cout <<"Exception Class 
+  :"<<typeid(t).name()<<endl;}
+     catch (myExO&o)                {cout <<"Exception 
+  Object:"<<o.what()<<endl;}
+  *  catch (...){cout<< "other"<< endl;}*
+  }
+</code>
+
+### Listen (objektorientiert) ###
+
+<graphviz dot>
+digraph G {
+  "Doppelt verkettete Ringliste" -> "Listenverbinder_1" [taillabel = "Current"]
+  "Listenverbinder_1" -> "Listenverbinder_2"
+  "Listenverbinder_2" -> "Listenverbinder_1"
+  "Listenverbinder_1" -> "Datensatz_1"
+  "Listenverbinder_2" -> "Datensatz_2"
+  "Listenverbinder_2" -> "..."
+  "..." -> "Listenverbinder_2"
+  "..." -> "Listenverbinder_n"
+  "Listenverbinder_n" -> "..."
+  "Listenverbinder_n" -> "Datensatz_n"
+  "Listenverbinder_n" -> "Listenverbinder_1"
+  "Listenverbinder_1" -> "Listenverbinder_n"
+} </graphviz>
+
+* Natürlich mit *Templates* und Connector- sowie Datenelementen ;-)
+* Am besten als **Ringliste** programmieren, um Sonderfälle (Listenanfang/ -ende) zu vermeiden!; (besonders elegant und passt auf eine Folie)
+* eine leere Liste besteht nur aus einen Connectorelement (ohne Datenelement), das auf sich selbst zeigt
+* das **Überladen von Operatoren** (z.B. <, >) ist echt hilfreich!
+
+
+Einstieg in Java
+----------------
+
+(Quelle der Präsentation: http://www.informatik.htw-dresden.de/~beck/java/Vorlesung/Folien/)
+
+* einfach
+* (streng) objektorientiert
+* verteilte Anendungen gut möglich
+  * remote procedure calls
+* interpretierend (naja eigentlich Bytecode für eine VM)
+* die Geschindigkeit ;-)
+  * angeblich schnell
+* robust (z.B.: keine Pointer)
+* sicher
+  * automatische Speicherveraltung, kein rumgefusche möglich nötig
+  * securitymanager (Berechtigungskonzept)
+* architekturneutral (von Motorola-Byteorder abgesehen; ist portabel, kann auf dem Server und dem Client laufen)
+* einige GUI-Frameorks
+  * AWT (mit OS-Integration, um wie eine native Anendung auszusehen)
+  * Swing (eigene Oberflächenbibliotheken, die themable sind; ist etas langsamer)
+* Multithreaded
+* Vielfalt von Java-Anendungen (s. Präsentation)
+
+
+### Ein einfaches Beispiel für die Konsole ###
+
+* **Achtung!** Klassenname und Dateiname müssen übereinstimmen! (class `HelloOne` -> HelloOne.java)
+* Es gibt keine Headerfiles; Klassendefinition und Aneisungen müssen in der selben Datei stehen
+* zusätzliche Bibliotheke importieren: `import java.util.*;`
+
+<code java HelloOne.java>
+public class HelloOne {
+    public static void main(String args[]) {
+        System.out.println("welcome to java");
+        System.out.println("today is "+new java.util.Date());
+    }
+}
+</code>
+
+<code java HelloEcho.java>
+/** Dies ist noch ein Beispielprogramm
+ * Es listet die Aufrufparamter auf
+ */
+public class HelloEcho {
+    public static void main(String args[]) {
+        for(int i=0;i<args.length;i++)
+            System.out.println(args[i]);
+        // oder
+        for(String s:args)
+            System.out.println(s);
+        System.exit(0);
+    }
+}
+</code>
+
+Komilieren mit: `javac <options> <source files>`
+Ausführen mit: `java <Klassenname>` (Am besten aus dem Verzeichnis mit der Java.class-Datei ausführen! Das Verzeichnis kann aber ggf. auch per extra Option übergeben)
+
+
+### Grafische Benutzeroberflächen ###
+
+
+#### AWT ####
+
+<WRAP center round todo 60%>
+Ein passendes Beispiel wäre hier schön...
+</WRAP>
+
+
+#### Applets ####
+
+* haben keine *Mainfunktion* und auch keinen *Konstruktor*
+* es muss die *Init-Funktion* überschrieben erden
+* z.B. zum Einbinden in Webseiten
+* `Appletviewer <Java-Applet>` zum testen von Applets (teileise Funktionseinschränkung der Applets)
+
+<WRAP center round todo 60%>
+Bitte ergänze ein Beispiel...
+</WRAP>
