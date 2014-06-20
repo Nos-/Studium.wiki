@@ -1,4 +1,47 @@
-Hallo Welt
+<WRAP right round box 45%>
 
-* erstens
-* zweitens
+
+
+===== Übersicht im Wiki =====
+
+**Die Bereiche des Wikis**
+
+* Die [[playground:playground|"Spielwiese"]] - die Probierecke des Wikis
+* [[studium:mitschriften|Studium]] - der Bereich mit den Mitschriften (!)
+* [[wiki:Dokuwiki|Wiki/Dokumentation]] - der Hilfebereich des Wikis
+
+**Stichworthäufigkeit per "Tag-cloud":**
+~~TAGCLOUD~~
+
+Stichwort basierte [[SeitenSuche]]
+
+**Worthäufigkeit per "Word-Cloud":**
+~~CLOUD~~
+
+**Die häufigsten Suchbegriffe als Wolke:**
+
+(derzeit abgeschaltet)
+
+(Für die Informatiker unter uns: Siehe auch den Wikipediaartikel über [[http://de.wikipedia.org/wiki/TagCloud|"TagClouds"]] , ihre Funktion und einigen theoretischen Grundlagen ;-)
+
+
+===== Zu Erledigendes =====
+
+**Ihre Aufgaben:**
+~~TODOLIST assigned:@@USER@@~~
+
+**weitere aktuelle Aufgaben**
+~~TODOLIST assigned:no startbefore:+14 duebefore:+14~~
+
+[[Aufgabenueberblick|Aufgabenüberblick]]
+
+
+==== gewünschte Wikiartikel ====
+
+Hilf mit die [[Gewuenschte_Artikel|gewünschten Wikiartikel]] zu erstellen...
+
+==== verwaiste Wikiartikel ====
+
+...Und die [[Verwaiste_Wikiartikel|Verwaisten Wikiartikel]] aufzuräumen!
+
+</WRAP>
