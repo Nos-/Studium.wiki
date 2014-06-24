@@ -24,6 +24,9 @@ Die folgenden Wikiartikel enthalten Aufgaben.
 
 {{tasksfeed>*|Aufgabenliste als Newsfeed abonieren}}
 
+Siehe auch
+----------
 
+Siehe auch alle mit {{tagpage>ZuErledigen}} verstichworteten Wikiartikel. {{topic>ZuErledigen &desc&sort&toolbar_icon&list_tags_of_subns}}
 
 {{tag>ZuErledigen}}

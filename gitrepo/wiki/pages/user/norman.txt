@@ -1,16 +1,18 @@
 Normans Profilseite
 ===================
 
+{{:user:norman.png?100|Norman}}
 
 
 Kontaktinfo
 -----------
 
-* Email:
+* [[http://prism-break.org/de/all/#email-clients|Email]]:
 * Chat
-  * Jabber/ XMPP: nos@jit.si
-  * LinPhone
+  * [[http://prism-break.org/de/protocols/xmpp/|Jabber/ XMPP]]: nos@jit.si
+  * [[http://prism-break.org/de/projects/linphone/|LinPhone]]
 
+{{page>norman_contact}}
 
 Über mich
 ---------
@@ -22,12 +24,12 @@ Meine aktuellsten Blogeinträge
 
 {{editor>blog?norman&firsthl&list}}
 
-{{editorfeed>norman}}
+{{editorfeed>blog?norman}}
 
 
 Github- Profil
 --------------
 
-{{github.profile:https://github.com/Nos-/Studium}}
+{{github.profile:Nos-}}
 
 {{rss>https://github.com/Nos-/Studium/commits/master.atom 5 date 1h }}

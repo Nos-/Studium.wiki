@@ -1,0 +1,21 @@
+Automatentheorie
+================
+
+Als erstes soll es um [[Automat_Informatik|Automaten]] und [[formale Sprache]]n gehen.
+
+
+Begrifflichkeiten und Vereinbarungen
+------------------------------------
+
+^Begriflichkeit              ^Bedeutung                                             ^Beispiele ^
+|Alphabet: Σ                 |Symbole (z.B. Buchstaben), Ist endlich und nicht leer |{a, b, c, 1, 2, 3, "if", "then", "else", <, =, >} |
+|Wortschatz: Σ*              |Wörter, Bauen auf Alphabet auf                        |{"if a < b then b = 2", "a=3", "abc"} |
+|Länge eines Wortes: $$|w|$$ |Anzahl der Symbole aus denen es besteht               |
+|"Leeres" Wort: ε            |Wort mit der Länge 0 $$(also: |ε|=0)$$                |
+|**Verkettung (Konkatenation)**  |
+|v,w                         |ergibt: vw                                            |z.B.: "Hallo", "Welt" ergibt: "HalloWelt"             |
+|w<sup>w</sup>               |ergibt: die w-fache Verkettung von w                  |
+|w<sup>0</sup>               |ergibt: ε (also das leere Wort)                       |
+|(abc)<sup>3</sup>           |ergibt: abcabcabc                                     |
+|εw = w = wε                 | 
+
