@@ -24,54 +24,6 @@ Vor allem die Punkte:
 </WRAP>
 
 
-<WRAP right round box 45%>
-
-
-
-===== Übersicht im Wiki =====
-
-**Die Bereiche des Wikis**
-
-* Die [[playground:playground|"Spielwiese"]] - die Probierecke des Wikis
-* [[studium:mitschriften|Studium]] - der Bereich mit den Mitschriften (!)
-* [[wiki:Dokuwiki|Wiki/Dokumentation]] - der Hilfebereich des Wikis
-
-**Stichworthäufigkeit per "Tag-cloud":**
-~~TAGCLOUD~~
-
-Stichwort basierte [[SeitenSuche]]
-
-**Worthäufigkeit per "Word-Cloud":**
-~~CLOUD~~
-
-**Die häufigsten Suchbegriffe als Wolke:**
-
-(derzeit abgeschaltet)
-
-(Für die Informatiker unter uns: Siehe auch den Wikipediaartikel über [[http://de.wikipedia.org/wiki/TagCloud|"TagClouds"]] , ihre Funktion und einigen theoretischen Grundlagen ;-)
-
-
-===== Zu Erledigendes =====
-
-**Ihre Aufgaben:**
-~~TODOLIST assigned:@@USER@@~~
-
-**weitere aktuelle Aufgaben**
-~~TODOLIST assigned:no startbefore:+14 duebefore:+14~~
-
-[[Aufgabenueberblick|Aufgabenüberblick]]
-
-
-==== gewünschte Wikiartikel ====
-
-Hilf mit die [[Gewuenschte_Artikel|gewünschten Wikiartikel]] zu erstellen...
-
-==== verwaiste Wikiartikel ====
-
-...Und die [[Verwaiste_Wikiartikel|Verwaisten Wikiartikel]] aufzuräumen!
-
-</WRAP>
-
 ===== Aufbau dieses Wikis =====
 
 Dieses Wiki besteht aus den folgenden drei Bereichen:
@@ -88,6 +40,10 @@ Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und -
 
 Hier befindet sich schließlich die [[wiki:Dokuwiki|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
 
+==== Der Bereich Blog/ Mitteilungen ====
+
+Hier findest du [[:blog:start|Mitteilungen]] rund ums Wiki.
+
 ===== FAQ (Häufig gestellte Fragen) =====
 
 
@@ -100,6 +56,7 @@ Hier befindet sich schließlich die [[wiki:Dokuwiki|Dokumentation]] des Wikis se
 ====Zum Einstieg====
   * [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Videoclip zum allgemeinen Umgang mit Wikis mit Schwerpunkt (Hoch-)Schule]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich) 
   * Umgang mit Dokuwiki am Beispiel des AK Vorrat: {{youtube>AqF-FPriY2k?medium}} Quelle: http://www.youtube.com/watch?v=AqF-FPriY2k Lizenz: CreativeCommons Namensnennung 2.0 Deutschland (kurz: [[http://creativecommons.org/licenses/by-sa/2.0/ | CC BY 2.0 DE]])
+  * Siehe auch alle mit {{tagpage>Einarbeitung}} verstichworteten Wikiartikel.
   * (noch) kein Student bzw. kein Student mehr? Du möchtest aber trotzdem mehr über Wikis und freie Lerninhalte im Bildungsbereich erfahren, dann schau dochmal beim [[http://meta.wikimedia.org/wiki/Wikipedia-Schulprojekt|Wikipedia-Schulprojekt]] rein!
 
 

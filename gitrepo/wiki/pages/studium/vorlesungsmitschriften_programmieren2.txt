@@ -10,7 +10,10 @@ Vorlesungsmitschriften Programmieren 2
 * [[https://mitschriften.pads.ccc.de/305|Vorlesung vom 15.05.2014]]
 * [[https://mitschriften.pads.ccc.de/306|Vorlesung vom 22.05.2014]]
 * [[https://mitschriften.pads.ccc.de/307|Vorlesung vom 05.06.2014]]
-* [[https://mitschriften.pads.ccc.de/308|Vorlesung vom ...]]
+* [[https://mitschriften.pads.ccc.de/308|Zusätzliche Vorlesung vom 11.06.2014]]
+* [[https://mitschriften.pads.ccc.de/309|Vorlesung vom 19.06.2014]]
+* [[https://mitschriften.pads.ccc.de/310|Vorlesung vom 26.06.2014]]
+* [[https://mitschriften.pads.ccc.de/311|Vorlesung vom ...]]
 
 Zur Erstellung weitere [[http://de.wikipedia.org/wiki/Etherpad|Etherpads]] hier klicken: https://mitschriften.pads.ccc.de/2 (anschließend einfach den Link des Pads oben eintragen)
 

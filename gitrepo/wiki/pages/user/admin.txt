@@ -1,17 +1,27 @@
 Admins Profilseite
 ===================
 
+{{:user:admin.png?100|Admin}}
+
 
 Kontaktinfo
 -----------
 
-* Email:
+* [[http://prism-break.org/de/all/#email-clients|Email]]: mitschriften at freenet.(dies bitte weglassen).de
 * Chat
+  * [[http://prism-break.org/de/protocols/xmpp/|Jabber/ XMPP]]:
+  * [[http://prism-break.org/de/projects/linphone/|LinPhone]]:
 
+
+Über mich
+---------
+
+x
 
 Meine aktuellsten Blogeinträge
 ------------------------------
 
 {{editor>blog?admin&firsthl&list}}
 
-{{editorfeed>admin}}
+{{editorfeed>blog?admin}}
+

@@ -1931,7 +1931,6 @@ public class HelloEcho {
 Komilieren mit: `javac <options> <source files>`
 Ausführen mit: `java <Klassenname>` (Am besten aus dem Verzeichnis mit der Java.class-Datei ausführen! Das Verzeichnis kann aber ggf. auch per extra Option übergeben)
 
-
 ### Grafische Benutzeroberflächen ###
 
 
@@ -1952,3 +1951,138 @@ Ein passendes Beispiel wäre hier schön...
 <WRAP center round todo 60%>
 Bitte ergänze ein Beispiel...
 </WRAP>
+
+
+<WRAP center round info 60%>
+
+=== Anmerkung zur Prüfung: ===
+
+Java kommt vermutlich dran (als Punktesammleraufgabe)
+
+</WRAP>
+
+
+### Implements, Interfaces  und extends ###
+
+* z.B. das Interface *WindowListener*
+
+
+### Packages ###
+
+* Betrifft alle Java-Dateien inerhalb eines Verzeichnisses
+* Funktionen sind standardmäßig für alle Klassen im selben Package sichtbar
+
+
+### Methoden ###
+
+* public
+* protected
+* static
+* final
+* ...
+* per *Native* können in Java externe C-Programmteile eingebunden werden
+* Exception-Weiterleitung mit 'throws'
+* Funktionsüberladung in Java (verhält sich ie  virtual-Funktionen in C)
+* Variableninitialisierung
+
+
+### Konstruktoren ###
+
+* sind ähnlich ie in C++
+* in Java können (als erste Aneisung) andere Konstruktoren der gleichen Klasse aufgerufen erden
+* *super* in Java
+* *Initialisierer* - quasi kopflose Konstruktoren (bei mehreren erden alle nach einander ausgeführt)
+  * *statische* Initialisierer
+    * können Instanzen ihrer eigenen Klasse erzeugen
+      * Beispiel: Datenbanktreiber *jdbcMysqlDriver*
+      * oder selbstmodifizierender Code
+
+<code Java>
+public class Initialisierer
+{
+        private String testStr;
+        
+        // Das ist der Initialisierer Er hat einen Koerper, aber keinen Kopf
+        {
+        testStr="Max"+" & "+"Moritz";
+        }
+        public String getTestStr()
+        {
+                return testStr;
+        }
+        public static void main(String args[])
+        {
+                Initialisierer meinObject=new Initialisierer();
+                System.out.println(meinObject.getTestStr());
+        }
+}
+</code>
+
+Ausgabe: `Max & Moritz`
+
+
+### Möglichkeiten der Initialisierung von Instanzdaten ###
+
+* Konstanten können sogar erstmal ohne Wert vereinbart werden (warum auch immmer)
+
+
+### Vererbung ###
+
+Sprachliches Bild: Klasse als "Lego"-Grundplatte
+
+<code Java>
+    public class HelloTo extends Panel implements WindoListener
+    {
+        // ...
+    }
+</code>
+
+* extends
+* implements
+* 
+
+
+### Objekte und Referenzen ###
+
+
+* Objekterzeugung in Java in 2 (!) Schritten
+  - Referenzvariable anlegen: `String s1;`
+  - Objektinitialisierung mit *new*: `s1 = new String;`
+
+
+### Java I/O ###
+
+* Library importieren mit: `import java.utils.*`
+* Java unterstützt von Haus aus *Unicode* (jedenfalls eigentlich ;-)
+  * also Character- statt Byte- Funktionen für Texte verenden!
+* enthält furchtbar viele Klassen (siehe API-Dokumentation)
+
+
+#### Hierarchie der Klassen in "java.io" ####
+
+* Stamen alle von den folgenden 2 abstrakten Klassen ab:
+  * InputStream
+  * OutputStream
+* Streams, die Bytes transportieren
+* FilterStreams (dient zur Weiterverarbeitung)
+  * DataInputStream
+  *
+* Die Klasse *File* zur Ermittlung von Dateieigenschaften
+
+
+#### Daten lesen - Reader ####
+
+Ist etwas tricky, da es sein kann, das noch nicht alle Daten verfügbar sind (Netzerkübertragung, andere Prozesse/ Threads etc.)
+Daher wird i.d.R. mit einer Schleife gearbeitet, in der bei jedem Durchlauf nur die bereits im Puffer zur Verfügung stehenden Daten verarbeitet werden. (Auf diese Weise blockiert das Programm nicht, falls noch auf Daten gewartet werden muss)
+
+Hier ein Beispiel:
+
+<code Java>
+  while (bytesRead<size)
+  bytesRead+=in.read(data,bytesRead,size-bytesRead);
+</code>
+
+
+#### Daten schreiben - Writer ####
+
+Verhält sich analog zu *Reader*
