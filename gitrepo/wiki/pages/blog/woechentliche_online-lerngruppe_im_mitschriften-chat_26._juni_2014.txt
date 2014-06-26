@@ -1,0 +1,31 @@
+====== Wöchentliche Online-Lerngruppe im Mitschriften-Chat (26. Juni 2014) ======
+
+Es ist Donnerstag Abend, Zeit das Wiki umzukrempeln,
+
+Wikiartikel zu verbessern, die Struktur derselben zu überarbeiten und ggf. einige Mitschriften der aktuellen Woche einzuspielen...
+
+* Hier die Terminankündigung: [[:studium:actions:Wöchentliche Online-Lerngruppe im Mitschriften-Chat]] ...
+* ... und zum Link zum entsprechenden [[:blog:Wöchentliche Online-Lerngruppe im Mitschriften-Chat (26. Juni 2014)|Blogeintrag]]
+
+
+=== Mein Plan für heute ===
+
+* <todo #>Die neuen Funktionen im Wiki ausprobieren</todo>
+* <todo>Die heutigen Prog2-Mitschriften auf dem ChaosPad ins Wiki übernehmen</todo>
+* <todo>Kontaktmöglichkeiten verbessern</todo>
+* <todo>Github-Integration bzw. Sync schaffen</todo>
+* <todo>zu Erledigendes aus der Aufgabenübersicht abarbeiten</todo> (bevor es sich ansammelt -> [[:aufgabenueberblick|Aufgabenüberblick]];-)
+
+Hilfreiche Tools (wie z.B. der [[https://palava.tv/Mitschriften-Chat|Gruppen Videochat]]) befinden sich auf der Startseite (Abschnitt: [[Start#Funktionen_Tools|Funktionen & Tools]])
+
+Fragen können gern an mich ([[user:norman]]) gestellt werden.
+
+Viel Spass
+
+
+--- //[[user:norman|Norman]] 2014/06/26 20:00//
+
+{{tag>Lerngruppe Kommunikation:Livechat ZuErledigen:Wikigärtnern Wiki:Github-Integration Termin}}
+
+
+~~DISCUSSION~~

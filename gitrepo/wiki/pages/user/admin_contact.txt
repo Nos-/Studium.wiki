@@ -1,0 +1,3 @@
+  {{contact>}}
+  {{contact>to=profile1|subj=[Mitschriftenwiki] Mitteilung von @@USER@@}}
+  

@@ -12,6 +12,7 @@ Kontaktinfo
   * [[http://prism-break.org/de/protocols/xmpp/|Jabber/ XMPP]]:
   * [[http://prism-break.org/de/projects/linphone/|LinPhone]]:
 
+{{page>admin_contact}}
 
 Über mich
 ---------
