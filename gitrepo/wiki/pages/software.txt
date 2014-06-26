@@ -22,3 +22,5 @@ Externe Softwareübersichten
 * Gegenüberstellung unfreier Software und freier Alternativen: http://prism-break.org/de/
 * Liste verwendeter freier/ OpenSource- Software des StuRa der HTW-Dresden: http://wiki.stura.htw-dresden.de/index.php/Software
 * Freie Onlinedienste-Software zum selber hosten: http://libreprojects.net
+
+{{tag>Software Tools}}
