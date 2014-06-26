@@ -1,11 +1,1 @@
-Themenseite Betriebswirtschaftslehre (Bwl)
-==========================================
-
-Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Betriebswirtschaftslehre thematisch strukturieren.
-
-* [[Was ist Bwl]]
-* [[Bwl-Grundlagen]]
-* [[Wirtschaftsformen]]
-* ...
-
-{{tag>Bwl Betriebswirtschaft}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/bwl-themenseite.txt

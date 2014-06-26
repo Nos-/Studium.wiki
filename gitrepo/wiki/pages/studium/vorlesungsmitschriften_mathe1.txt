@@ -1,12 +1,1 @@
-Vorlesungsmitschriften Mathematik 2
-===================================
-
-* [[zu den bisherigen Vorlesungen]]
-* [[https://mitschriften.pads.ccc.de/100|Vorlesung vom 02.04.2014]]
-* [[https://mitschriften.pads.ccc.de/101|Vorlesung vom 07.04.2014]]
-
-Passwort: Dresden
-
-Zur Erstellung weitere [[http://de.wikipedia.org/wiki/Etherpad|ChaosPads]] hier klicken: https://mitschriften.pads.ccc.de/2 (anschließend einfach den Link des Pads oben eintragen)
-
-{{tag>Mathematik Mitschriften}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/vorlesungsmitschriften_mathe1.txt

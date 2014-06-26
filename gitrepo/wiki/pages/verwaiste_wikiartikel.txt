@@ -1,9 +1,1 @@
-Verwaiste Wikiartikel
-=====================
-
-Auf diese Wikiartikel wird nicht (mehr) verwiesen. Hilf mit, sie (oder einzelne Teile von ihnen) an passenden Stellen in anderen Artikeln zu verlinken bzw. einzufügen, bzw. sie zu entfernen.
-
-~~ORPHANSWANTED:orphans~~
-
-
-{{tag>Wiki:verwaisteArtikel ZuErledigen:verwaisteWikiartikelAufräumen}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/verwaiste_wikiartikel.txt

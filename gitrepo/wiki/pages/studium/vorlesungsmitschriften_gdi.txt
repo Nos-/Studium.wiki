@@ -1,12 +1,1 @@
-Vorlesungsmitschriften Grundlagen der Informatik
-================================================
-
-* [[zu den bisherigen Vorlesungen]]
-* [[https://mitschriften.pads.ccc.de/400|Vorlesung vom ...]]
-* [[https://mitschriften.pads.ccc.de/401|Vorlesung vom ...]]
-
-Passwort: Dresden
-
-Zur Erstellung weitere [[http://de.wikipedia.org/wiki/Etherpad|Etherpads]] hier klicken: https://mitschriften.pads.ccc.de/2 (anschließend einfach den Link des Pads oben eintragen)
-
-{{tag>Informatik GdI Mitschriften}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/vorlesungsmitschriften_gdi.txt

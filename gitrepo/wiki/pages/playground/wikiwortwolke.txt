@@ -1,3 +1,1 @@
-====== Das Wiki als WortWolke ======
-
-~~CLOUD:1000~~
+/var/www/dokuwiki/data/gitrepo/wiki/pages/playground/wikiwortwolke.txt

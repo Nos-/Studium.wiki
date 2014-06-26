@@ -1,16 +1,1 @@
-Themenseite Elektrotechnik
-==========================
-
-Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Mathematik thematisch strukturieren.
-
-* [[Was ist Elektrotechnik]]
-* [[Grundlagen der Elektrotechnik]]
-* [[Elektronik]]
-* ...
-
-Hier ein Beispiel aus dem [[https://github.com/c3d2/pentabug | Github-Repo des C3D2]]
-
-{{:studium:pentabug-prototype.jpg?200|}} [[https://media.c3d2.de/mgoblin_media/media_entries/111/weddingbugs2.medium.webm |...in Aktion]]
-{{tag>Bildung:Elektrotechnik}}
-
-{{tag>Elektrotechnik}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/elektrotechnik-themenseite.txt

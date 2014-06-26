@@ -1,18 +1,1 @@
-<- [[:playground:playground]]
-
-====== Zweiten Testeintrag erstellen ======
-
-~~TASK:Admin?2014-06-18~~
-
-<task>
-TITLE: Testaufgabe
-PRIORITY: Normal
-ESTIMATE: 4h
-PROGRESS: 10%
-ASSIGNED: admin
-DESCRIPTION: Some stuff for you. You can have newlines in this part. Description must be the last item.
-</task>
-
-{{tag>Testeintrag}}
-
-~~DISCUSSION~~
+/var/www/dokuwiki/data/gitrepo/wiki/pages/playground/zweiten_testeintrag_erstellen.txt

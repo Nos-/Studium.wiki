@@ -1,10 +1,1 @@
-Themenseite Englisch
-======================
-
-Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet der englischen Sprache thematisch strukturieren.
-
-* [[Fremdsprachen allgemein]]
-* [[Kulturen englischsprachiger Länder]]
-* ...
-
-{{tag>Fremdsprachen Sprache:Englisch}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/englisch-themenseite.txt

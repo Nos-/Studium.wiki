@@ -1,1 +1,1 @@
-~~BOOK~~
+/var/www/dokuwiki/data/gitrepo/wiki/pages/wiki/ebook.txt

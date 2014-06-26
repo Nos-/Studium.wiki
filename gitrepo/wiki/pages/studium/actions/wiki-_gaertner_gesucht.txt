@@ -1,11 +1,1 @@
-<- [[..:Mitschriften]]
-
-====== Wiki-"Gärtner" gesucht! ======
-
-~~TASK:?!~~
-
-Unterstützung beim Wikiaufräumen und -Ausbau gesucht...
-
-{{tag>ZuErledigen:Aufräumen}}
-
-~~DISCUSSION~~
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/actions/wiki-_gaertner_gesucht.txt

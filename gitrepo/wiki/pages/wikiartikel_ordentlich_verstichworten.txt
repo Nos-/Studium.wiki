@@ -1,13 +1,1 @@
-<- [[:aufgabenueberblick]]
-
-====== Wikiartikel ordentlich verstichworten ======
-
-~~TASK:?!~~
-
-Die Stichwörter, mit denen die Wikiartikel in diesem Wiki kategorisiert werden, müssten mal aufgeräumt werden!
-
-Mithilfe willkommen ;-)
-
-{{tag>ZuErledigen:Aufräumen Kategorisierung}}
-
-~~DISCUSSION~~
+/var/www/dokuwiki/data/gitrepo/wiki/pages/wikiartikel_ordentlich_verstichworten.txt

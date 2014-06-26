@@ -1,9 +1,1 @@
-Gewünschte Wikiartikel
-======================
-
-Auf diese Wikiartikel wird bereits verwiesen. Hilf mit, sie zu Erstellen und mit sinnvollem Inhalt zu füllen.
-
-~~ORPHANSWANTED:wanted~~
-
-
-{{tag>Wiki:gewünschteArtikel ZuErledigen:gewünschteWikiartikelAnlegen}}
+/var/www/dokuwiki/data/gitrepo/wiki/pages/gewuenschte_artikel.txt

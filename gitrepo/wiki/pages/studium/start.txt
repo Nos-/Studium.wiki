@@ -1,1 +1,1 @@
-Hier gehts zu den [[studium:mitschriften|Mitschriften]].
+/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/start.txt

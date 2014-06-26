@@ -1,6 +1,1 @@
-====== Buchtest1 ======
-  * [[:start]]
-  * [[:studium:mitschriften]]
-  * [[:playground:playground]]
-  * [[:dokuwiki_technisches]]
-  * [[:wiki:ebook:buchtest1_anhang]]
+/var/www/dokuwiki/data/gitrepo/wiki/pages/wiki/ebook/buchtest1.txt
