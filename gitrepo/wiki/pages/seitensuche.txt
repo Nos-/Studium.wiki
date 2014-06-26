@@ -2,7 +2,7 @@
 
 ==== Stichwort-"wolke" ====
 
-Hier eine erste Übersicht, der in diesem Wii verwendeten Stichwörter. Die am häufigsten verwendeten sind am größten dargestellt. Ein Klick auf eines davon führt zu einer Auflistung jener Wikiartikel, die mit ihm verstichwortet wurden.
+Hier eine erste Übersicht, der in diesem Wiki verwendeten Stichwörter. Die am häufigsten verwendeten sind am größten dargestellt. Ein Klick auf eines davon führt zu einer Auflistung jener Wikiartikel, die mit ihm verstichwortet wurden.
 
 <WRAP right round info 60%>
 (Für die Informatiker unter uns: Siehe auch den Wikipediaartikel über [[http://de.wikipedia.org/wiki/TagCloud|"TagClouds"]] , ihre Funktion und einigen theoretischen Grundlagen ;-)
