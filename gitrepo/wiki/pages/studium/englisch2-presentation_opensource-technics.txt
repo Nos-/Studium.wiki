@@ -1,1 +1,68 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/englisch2-presentation_opensource-technics.txt
+Englischpräsentation zum Thema OpenSource
+=========================================
+
+~~SLIDESHOW thesis~~
+
+In diesem Artikel (und seinen Unterartikeln) soll es um unsere Englisch2- Präsentation gehen. 
+
+* Siehe auch dieses ChaosPad: https://mitschriften.pads.ccc.de/801
+* ...und den OPAL-Kurs: https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/6467420185/CourseNode/73859374943468/dirpath/ESPS%20Team%208/
+
+
+
+Organisatorisches
+-----------------
+
+### Wer macht was? ###
+
+* Maxim 
+* Norman
+
+
+### Wann wird was gemacht? ###
+
+Bitte eintragen! 
+
+* Präsentation am: 02.07.2014
+
+### Literatur ###
+
+Bitte ergänzen! 
+
+
+### (technische) Hilfsmittel ###
+
+* Siehe [[:Start]]seite
+* und dort speziell den Abschnitt: Funktionen & Tools 
+* Es gibt auch ein ChaosPad zur gemeinsamen Arbeit: https://mitschriften.pads.ccc.de/801
+
+
+Themenfindung und Eingrenzung
+-----------------------------
+
+Brainstorming (bitte ergänzen!) 
+
+
+Ausarbeitung
+------------
+
+1. Video abspielen
+2. Begriffserklärung OSS (Max)
+3. Geschichte OSS -> Kathedrale und Basar (Max)
+4. 5 Freiheiten (Norman)
+5. Unterschied der Lizenzen (Norman)
+6. Beispiele für OSS
+  * Linux
+  * OpenOffice/Libre (Bsp. im GitHub)
+  * Firefox
+  * Wikipedia 
+
+Fragen:
+
+* Wer hat MS-Office käuflich erworben?
+  * Wieso?
+* Wer findet das System von OSS gut?
+  * Wieso? Wieso nicht?
+* Wer hängt fest in jetziger SW fest?
+* Wer arbeitet evtl. an OSS dran?
+* Wer würde dran arbeiten?

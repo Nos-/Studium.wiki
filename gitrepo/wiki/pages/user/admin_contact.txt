@@ -1,1 +1,1 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/user/admin_contact.txt
+[[mitschriften@freenet.de]]

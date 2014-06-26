@@ -1,1 +1,24 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/betriebssysteme.txt
+Betriebssysteme 1
+=================
+
+* Professor: Baumgartl (http://www2.htw-dresden.de/~robge/)
+* Studiengang: Informatik, HTW-Dresden
+  * Wintersemester 2013/2014
+    * [[Vorlesungsmitschriften_BSys1|Vorlesungsmitschriften]] (bisher nur Wikiartikel)
+    * [[Praktikumsnotizen_BSys#Semester_1|Praktikumsnotizen]] (Wikiartikel)
+    * [[Betriebssysteme-Themenseite]] (Wikiartikel)
+    * Übung
+      * mein Github-repository: https://github.com/Nos-/Studium (gern auch zum gemeinschaftlichen Programmieren)
+  * Literaturempfehlungen
+    * eigene
+      * Wikibook: [[https://de.wikibooks.org/wiki/Linux-Praxisbuch|Linux-Praxisbuch]]
+
+Zusammenfassung:
+----------------
+
+Diese Aufzeichnung gehen zurrück auf die im Wintersemester 2013/2014 an der HTW Dresden, im Studiengang "Allgemeine Informatik", gehaltene Vorlesung "Betriebssysteme 1" von Herrn Prof. Dr.-Ing. Robert Baumgartl (http://www2.htw-dresden.de/~robge/) sowie den dazugehörigen Praktikas, Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit.
+Konstruktive Verbesserungsvorschläge können aber gerne hier hinterlassen werden.
+
+Tags: {{tag>Betriebssysteme Semester:WS2013/2014 Informatik:Semester_1}}

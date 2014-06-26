@@ -1,1 +1,1 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/user/norman_contact.txt
+[[n.schwirz@freenet.de]]

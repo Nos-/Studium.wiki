@@ -1,1 +1,32 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/aufgabenueberblick.txt
+Aufgabenüberblick
+=================
+
+## Aufgabenübersicht ##
+
+Aufgaben werden in diesem Wiki per Wikiartikel verwaltet. Ganz gleich ob es sich um zu Erledigendes oder bereits abgearbeitete Aufgaben handelt. Sie alle werden in Wikiartikeln beschrieben und tauchen kurz darauf in der nachfolgenden Übersicht auf.
+
+Die folgenden Wikiartikel enthalten Aufgaben.
+{{tasks>*?}}
+
+
+## Aufgaben je Wikiartikel ##
+
+### Ihre Aufgaben ###
+~~TODOLIST assigned:@@USER@@ showdate:yes~~
+
+### Alle noch offenen Aufgaben ###
+~~TODOLIST completed:no showdate:yes~~
+
+### Alle bereits abgeschlossenen Aufgaben ###
+~~TODOLIST completed:yes showdate:yes~~
+
+-------------
+
+{{tasksfeed>*|Aufgabenliste als Newsfeed abonieren}}
+
+Siehe auch
+----------
+
+Siehe auch alle mit {{tagpage>ZuErledigen}} verstichworteten Wikiartikel. {{topic>ZuErledigen &desc&sort&toolbar_icon&list_tags_of_subns}}
+
+{{tag>ZuErledigen}}

@@ -1,1 +1,21 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/englisch.txt
+Englisch B2
+===========
+
+* Lehrerin: Fr. B. Mickel (http://www.htw-dresden.de/sprachenzentrum/personal/sprechzeiten-der-lehrkraefte.html)
+* Studiengang: Informatik, HTW-Dresden
+  * Sommersemester 2014
+    * [[Englisch1]] (Opal-Kurs: https://bildungsportal.sachsen.de/opal/auth/BusinessGroup/5523210259)
+    * [[Englisch2]] (Opal-Kurs: https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/6467420185)
+    * [[Englisch-Themenseite]] (Wikiartikel)
+    * Übung
+  * Literaturempfehlungen
+
+Zusammenfassung:
+----------------
+
+Diese Aufzeichnung gehen zurrück auf die im Sommersemester 2014 an der HTW Dresden, im Studiengang "Allgemeine Informatik", gehaltene Lehrveranstaltung "Englisch B2" (Opal-Kurs: https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/6467420185) von Fr. B. Mickel sowie den dazugehörigen Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit.
+Konstruktive Verbesserungsvorschläge können aber gerne hier hinterlassen werden.
+
+Tags: {{tag>Sprachen:Englisch_B2 Semester:SS2014 Informatik:Semester_2}}

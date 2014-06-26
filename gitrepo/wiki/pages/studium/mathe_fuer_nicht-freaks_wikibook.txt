@@ -1,1 +1,106 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/mathe_fuer_nicht-freaks_wikibook.txt
+Das Wikibook: "Mathe für Nicht-Freaks"
+======================================
+
+[[https://de.wikibooks.org/wiki/Mathe_f%C3%BCr_Nicht-Freaks|Mathe für Nicht-Freaks]] auf [[https://de.wikibooks.org]] (Teil1 Grundlagen der Mathematik: {{:studium:mathe_fuer_nicht-freaks_wikibook-druckversion.pdf|}}, Stand: 01.03.2014)
+
+Beschreibt sich selbst wie folgt:
+
+---------------------------------------------
+
+===== Mathe für Nicht-Freaks: Lehrbuch: Grundlagen der Mathematik =====
+
+| Titelbild | Dieses Buch wird durch intensive Zusammenarbeit sicher schnell besser. Der Hauptautor freut sich über jeden, der mitmacht. Kaputtmachen kannst du nicht viel – also [[https://de.wikibooks.org/w/index.php?title=Hilfe:Sei_mutig_beim_%C3%84ndern_der_Seiten|sei mutig]]. Wenn etwas nicht passt, rührt sich der Hauptautor bestimmt. Danke. | ::: |
+
+Für Autoren:
+
+ siehe [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Projektseite|Mathe für Nicht-Freaks: Projektseite]]
+
+Zielgruppe:
+
+ Dieses Buch richtet sich an Studienanfänger, die entweder Mathematik studieren oder Mathe als Vorlesung belegen müssen. Wie der Titel bereits andeutet, ist dieses Buch insbesondere für solche Leute geschrieben, die sich nicht von Haus aus als Mathe-Freaks bezeichnen würden. Einige Kapitel dieses Buches dürften aber auch für Oberstufenschüler interessant sein. 
+
+Thema:
+
+Thema des Buches sind die Grundlagen der Mathematik, wie sie am Anfang eines Mathematikstudiums vermittelt werden. 
+
+Kann ich an diesem Buch mitschreiben?
+
+Ja, auf jeden Fall. Lies dir aber bitte vorher die [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Projektseite%23Anker:Projektdefinition|Projektdefinition]] zu diesem Buch durch. 
+
+===== Was ist Mathematik? =====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Was_ist_Mathematik%3F|Was ist Mathematik?]]
+
+===== Logik und Beweise =====
+
+==== Logik – die Sprache der Mathematik ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik|Einführung in die Logik und Erklärung des Begriffs „Aussage“]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik:_Junktor|Junktoren – Verknüpfungen zwischen Aussagen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik:_Quantor|Quantoren – Existenz- und Allaussagen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik:_Tautologie|Tautologien – was wahr ist, ist wahr]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik:_Anwendung|Anwendungen der Aussagenlogik]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Logik:_Zusammenfassung|Zusammenfassung]]
+
+==== Beweise führen ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Beweis|Was sind Beweise?]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Beweis:_Beweisarten|Beweisarten]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Beweis:_Beweismethoden|Beweismethoden]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Beweis:_Zusammenfassung|Zusammenfassung]]
+
+==== Vollständige Induktion – Der Beweis mit dem Dominoeffekt ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Vollst%C3%A4ndige_Induktion|Definition und Erklärung]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Vollst%C3%A4ndige_Induktion:_Beispiele|Lösungshilfe und Beispielaufgaben]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Vollst%C3%A4ndige_Induktion:_Fragen|Häufige Fragen]]
+
+===== Grundlegende Begriffe =====
+
+==== Mengenlehre ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Mengenlehre|Mengenlehre]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Mengenlehre:_Verkn%C3%BCpfungen|Verknüpfungen zwischen Mengen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Mengenlehre:_Kartesisches_Produkt|Paare, Tupel und das kartesische Produkt]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Mengenlehre:_Zusammenfassung|Zusammenfassung]]
+
+==== Relationen ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Relation|Relationen – Wie Beziehungen zwischen Objekten modelliert werden]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Relation:_Bin%C3%A4re_Relation|Binäre Relationen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Relation:_%C3%84quivalenzrelation|Äquivalenzrelationen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Relation:_Ordnungsrelation|Ordnungsrelationen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Relation:_Zusammenfassung|Zusammenfassung]]
+
+==== Abbildungen ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Abbildung|Abbildungen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Verkn%C3%BCpfung|Verknüpfungen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Abbildung:_Zusammenfassung|Zusammenfassung]]
+
+==== Mächtigkeit von Mengen ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_M%C3%A4chtigkeit_von_Mengen|Mächtigkeit von Mengen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_M%C3%A4chtigkeit_von_Mengen:_Zusammenfassung|Zusammenfassung]]
+
+===== Rechentechniken =====
+
+==== Grundlegendes ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Terme:_Umformungen|Termumformungen]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Gleichungen:_Umformungen|Gleichungsumformungen]]
+
+==== Summe und Produkt ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Summe_und_Produkt|Summe und Produkt]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Fakult%C3%A4t|Fakultät]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Summe_und_Produkt:_Zusammenfassung|Zusammenfassung]]
+
+==== Binomialkoeffizient ====
+
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Binomialkoeffizient|Binomialkoeffizient]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Binomialkoeffizient:_Binomischer_Lehrsatz|Der binomische Lehrsatz]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Binomialkoeffizient:_Rechenregeln|Rechenregeln]]
+* [[https://de.wikibooks.org/w/index.php?title=Mathe_f%C3%BCr_Nicht-Freaks:_Binomialkoeffizient:_Zusammenfassung|Zusammenfassung]]
+
+{{tag>Mathe Wikipedia Wikibook:Mathematik}}

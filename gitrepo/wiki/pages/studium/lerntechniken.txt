@@ -1,1 +1,12 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/lerntechniken.txt
+Lerntechniken
+=============
+
+Lerntypen
+---------
+
+Auf der Webseite http://www.philognosie.net/index.php/tests/testsview/150/ gibt es einen Online-Lerntypentest. Viel Spass beim Ausprobieren.
+
+{{tag>Lerntechnik Lerntechnik:Lerntyp:Lerntypbestimmung}}
+
+
+{{tag>Lerntechnik}}

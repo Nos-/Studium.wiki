@@ -1,1 +1,11 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/thinf-themenseite.txt
+Themenseite Theoretische Informatik
+===================================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet der (theoretischen) Informatik thematisch strukturieren.
+
+* [[Was ist Theoretische Informatik]]
+* siehe auch [[GdI|Grundlagen der Informatik (GdI)]]
+* [[Automatentheorie(Informatik)]]
+* ...
+
+{{tag>Informatik Theoretische_Informatik}}

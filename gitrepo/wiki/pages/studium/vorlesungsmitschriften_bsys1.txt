@@ -1,1 +1,284 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/vorlesungsmitschriften_bsys1.txt
+Vorlesungsmitschriften Betriebssysteme1
+=======================================
+
+Prozezesssteuerung (Fortsetzung)
+--------------------------------
+
+* Beendigung
+* Erzeugung
+  * fork
+  * exec & Co.
+* Steuerung und Prozess-Synchronisation
+  * wait (wartet auf Ende eines Kindprozesses; gibts keine Kindproz. wird einfach weitergearb.)
+  * ein Prozessanz. und Zeit- Diagramm kann zur Visualisierung nützlich sein
+  * Funktionsweise einer einfachen Shell (siehe Bsp. Minishell.c)
+* Unterschied zwischen Linux und Windows
+  * Linux: Prozesshierarchie mit fork, exec und wait
+  * Windows: keine hierarchischen Prozesse, stattdessen CreateProcess, Threads & Co.
+* Interprozesskommunikation
+  (Inter Process Communication (kurz: IPC))
+  * z.B. die Pipe (Befehl1 | Befehl2), welche die Standardin /-out durchreicht
+  * s.a. Nachrichten, Signale, shared memory, Dateien, Sockets, Mailboxen, Clipborads, Message Passing Interface (kurz: MPI) etc.
+  * Authetifizierung zw. Prozessen
+  * Kommunikationsbeziehungen
+    * Anzahl der Teilnehmer
+    * uni- / bidirektional
+    * lokale und entfernte Komm.
+    * (in)direkte Komm.
+    * (a)synchrone Komm.
+        * synchron wartet auf Fertigstellung (blockiert also! - Standardfall für Komm. in Unix)
+        * asynchron ("fire and forget", kein "Deadlock" möglich, komplizierter zu programmieren)
+
+### Interprozesskommunikation (IPC) ###
+
+#### synchron ####
+
+Kommunikationspartner warten auf einander.
+Sowohl das Senden als auch das Empfangen kann blockieren! Eignet sich ansonsten gut für sequentielle Abarbeitung.
+
+Abhilfe: Abruch nach Timeout
+
+#### asynchron ####
+
+Kommunikationspartner warten nicht auf einander. Daher ggf. Zwischenspeicher nötig.
+Blockiert nicht! Eignet sich eher für Parallelverarbeitung, da nicht wartend.
+
+#### Beispiel: "Forkbombe" ####
+
+...    
+
+#### Verbindungsorientierte Kommunikation ####
+
+* Ablauf in 3 Phasen:
+    * Verbindungsaufbau
+    * Datenübertragung
+    * Verb. abbau
+
+#### Verbindungslose Kommunikation ####
+
+* Ablauf:
+    * (nur) Datenübertragung
+
+#### Verbindungsarten ####
+
+* *Unicast*: Punkt-zu-Punkt-Verbindung
+* *Multicast*: 1 zu viele (aber nicht alle) 
+* *Broadcast*: 1 zu alle
+
+#### etwas Praxis ####
+
+* Kommunikation per *Datei*
+* Kommunikation per *(unnamed) Pipe*
+* Kommunikation per *Signal*
+
+##### Kommunikation per Datei #####
+
+* ältester *IPC-Mechanismus*
+* sehr vielseitig
+* kann ineffizient sein (Massenspeicherzugriff)
+* Lese-Schreib- Problemlösungsansätze: *Filelocking* (z.B. per Lockfile: `lockf())` oder *Synchronisation* (z.B. per Semaphore)
+
+##### Kommunikation per Pipe #####
+
+* ähnlich Dateien (mit read, write, close; jedoch kein open)
+* Vorgehensweise: `pipe()` (zu dt.: Röhre)
+* 2 Übertragungskanäle (einer zum Schreiben und einer zum Lesen) - die jeweils nicht (mehr) benötigten müssen geschlossen werden
+* häufig vor *fork* eingesetzt
+* *read()* und *write()* werden vom OS gepuffert sind teilweise synchron (es wird gewartet)
+* nur zw. verwandten Prozessen mögl.
+* mit den C- Funktionen `popen()` und `pclose()` klappts auch mit anderen Prozessen - und sogar unter Windows
+
+* *benannte Pipe* wären persistent und ebenfalls für andere Prozesse zugreifbar
+
+#### Nachtrag ####
+
+* Lesen von leerer/ geschlosener Pipe -> siehe überarbeitete Präsentation vom Baumgartl
+
+####Signale####
+
+#####das "klassische" Signalsystem#####
+
+* `kill()`  versendet Signale (**Achtung, wird häufig verwechselt!**)
+    * `kill -l` listet alle auf dem System zur Verfügung stehenden Signale auf
+    * Nutzer muss dazu berechtigt sein!
+* `signal()` richtet einen *Signalhandler* ein. (**Achtung, wird häufig verwechselt!**)
+    * wird bei Empfang von Signalen aufgerufen, egal was das Hauptprog. gerade tut (entfernt ähnlich mit Interrupts).
+    * gibts keinen Signalhandler für ein empf. Signal, wird die Standardaktion ausgeführt (meist Programmabbruch)
+    * Bsp.: `trap "echo Strg+C wurde gedrück..." SIGINT` zur Behandlung des Signalhandlers *SIGINT*; nur externe Befehlsaufrufe zulässig
+* `killall <Programmname>` Sendet allen Prozessen mit dem entspr. Namen das Signal zu
+* einige Bsp:
+    * `pause()`
+    * `alarm()`
+* da unter manchen Bedingungen Signale verloren gehen können, gibts auch ein neueres aber auch komplizierteres System
+
+#####und nun in C#####
+
+* `kill(<Signalhandler (als Funktionspointer)><Signal>)`
+    * wird als Pid -1 übergeben, wird das *Signal* an alle Prozesse geschickt, für die der Nutzer berechtigt ist.
+    * *Signalhandler* siehe auch: *Callback-Funktion* welcher dies vom Prinzip her ähnlich ist
+    * Signale können auch ignoriert werden oder deren Handler aufs Standardverh. zurückgesetzt werden
+
+####gemeinsam genutzter Speicher (Shared Memory)####
+
+* so zu sagen eine Aufweichung des Adressraumschutzes
+* Vorteil: wesentlich schneller als die Pipe, da nichts übertragen geschweige denn gepuffert werden braucht, kein Systemruf nötig
+* Nachteil: keine eingebaute Synchronisierung; Prozesse können sich beim Zugriff ins Gehege kommen (s.a *Semaphore*/ `Mutex_Lock()` zwecks Synchronisationsmechanismus)
+* Unixkommandos: `shmget()`, `shmat()`, `shmdt()`, `shmctl()`; Datenstrukturen werden nun per Zeiger übertragen
+
+####Nachrichtenaustausch (Message Passing)####
+
+* für strukturierte Nachrichten
+* *synchron* und *asynchron* möglich
+* senden per: `send()`
+* empfangen: `receive(<zuvor reservierter Speicherbereich>)`
+*Bsp:
+    * Message Passing Interface (MPI)
+    * Nachrichtenwarteschlange POSIX
+* siehe auch *System V* (was wohl ziemlich unpraktisch sein soll) -> besser: *POSIX*
+
+####Kommunikation über Sockets####
+
+Für Rechnernetze (kommt von Unix und wurde ins Windows übernommen); Kommt später
+
+### Prozessorzuteilung (Scheduling) ###
+
+* Was wann wo und wielange ausführen
+* typische Zielgrößen
+    * mittlere Reaktionszeit
+    * garantierte Reaktionszeit (z.B. bei *Echtzeitbetriebssystemen*)
+    * maximale CPU- Ausnutzung (z.B. bei Batchsystemen)
+    * Energieeffizienz
+    * Fairness
+    * Quality-of-Service (QoS; also je nach Bezahlung)
+* Ressourcenplanung
+    * Speicher, Kommunikationsbandbreite, Rechenzeit etc.
+    * Priorisierung
+* Scheduler (Ressourcenplaner) werden häufig miteinander kombiniert
+* Planungsverfahren
+    * *Off-Line* (der Plan wird im Vorfeld erstellt)
+        * ermöglicht höchstmögliche Auslastung zur Laufzeit (ohne sich dann mit Planungskram befassen zu müssen)
+        * ist sehr inflexibel
+        * alle Abhängigkeit müssen im Vorfeld bekannt sein
+    * *on-line* (der Plan wird bei Bedarf dynamisch - also zur entspr. Zeit - erstellt)
+        * sehr flexibel und anpassungsfähig
+        * Planung muss zur Laufzeit (sozusagen nebenbei) erfolgen (Rechenaufwand & -zeit hierfür erforderlich)
+    * Kompromiss: *situationsspez. Planungsverfahren*
+* Präzedenzen
+    * die erforderliche Abarbeitungsreihenfolge kann als *Präzedenzgraph* abgebildet werden (siehe auch: [Graphentheorie](Graphentheorie))
+    * z.B.: Teilproz. eines Prozesses oder abhängige Prozesse
+* Ableitung eines Schedulers:
+    * ...
+    * Darstellung z.B. als *Gantt-Diagramm*
+* Zeitgesteuertes vs. ereignisgesteuertes Scheduling
+    * Zeitgesteuert
+        * Bsp.: Trommler auf Sklavenschiff
+        * also nur ein Interrupt, den Taktgeber (im Bsp. der Trommler)
+        * Abfrage alles wichtigen: per *Polling*, also eigenverantwortlich mögl. regelmäßig
+        * Einteilung in (time-)slots
+        * Vorteil: lässt sich nicht aus dem Takt bringen; keine Kollision möglich
+    * Ereignisgesteuert
+        * *Ereignisse* (Interrupts) statt Taktgeber
+        * Vorteil: effizient, es ist nichtmal *Polling* nötig
+        * Nachteil: kann chaotisch sein, ist nicht vorhersehbar, System kann aus dem Takt gebracht werden
+    * Interrupts
+        * führt auf bestimmte Ereignisse entsprechende Unterprogramme aus und kehrt anschließend wieder zurrück zum eigentlichen Programmablauf
+* *präemptives* vs. *kooperatives* Multitasking
+    * beim präemptiven Multitasking entscheidet das OS über die Prozesse
+    * beim kooperativen Multitasking (z.B.: alte Windows-versionen) rufen die Prozesse regelmäßig, bzw. wann es ihnen passt, entspr. OS-Routinen auf
+* Prioritäten
+    * verschiedene Modelle
+
+### *Uniprozessor*- vs. *Multiprozessor*- Scheduling ###
+
+* Ziel: Load Balancing
+    * zu starr: möglicherweise schlechte Ausnutzung mehrerer CPUs
+    * zu flexibel: Prozesse werden ständig zwischen den CPUs hin- und hergeschoben; Gefahr des *Thrashings* (also mehr Overhead als Nutzen)
+* günstig: *Affinität* für Prozesse (Prozesse möglichst auf gleichen Prozessoren fortsetzen) wegen Cache etc.
+* schlechte Scheduler haben Laufzeiten von O(n), also linear
+* bessere Scheduler haben dagegen Laufzeiten von O(1) (!) (welche durch Listen erreicht werden)
+* *Round Robin* - Zeitscheibenverfahren
+    * Grundgedanke: Fairness (also keine Prioritäten)
+    * Jeder Prozess ist für eine (einheitliche) Zeitspanne (*Quantum*) dran
+    * die Umschaltzeit *t<sub>cs<sub>* (context switch) ist die Zeit für dem Umschaltaufwand
+    * aufs richtige Verhältnis kommts an
+* *Batch-Verfahren* (Stapelabarbeitung; meist zur maximalen Auslastung)
+    * *First In First Out (FIFO, FCFS)* - also Warteschlange
+        * fair
+    * *Shortest Job Next (SJN)* - kurze Prozesse vor langen
+        * minimiert mittlere Verweilzeit
+    * es gäbe aber auch noch weitere
+* Wie machts Unix?
+    * Zeitscheibengesteuert
+    * versucht Prozesse in 2 Klassen einzuteilen
+        * interaktive Prozesse ("I/O-bound") - warten häufig auf etwas
+        * rechnende Prozesse ("compute-bound-") - könnten pausenlos rechnen
+    * die Priorität interaktiver Prozesse wird leicht erhöht, damit diese besser reagieren, auf Kosten rechnender Prozesse
+* Wie machts Linux?
+    * dynamische Prioritäten mit Zeitscheibe
+    * genaues Verfahren ziemlich kompliziert
+    * *(re)nice*- Kommando (vordrängeln -20..19 nett-sein, andere vorlassen)
+* Wie machts Windows 2000/XP/Vista?
+    * Prioritätsgesteuert, präemptiv
+    * Prioritäten:
+        * 0:        system level
+        * 1...15:   variable level
+        * 16..31:   "realtime level" (hat jedoch nicht viel mit Echtzeit zu tun)
+    * The "*Yorktown Accident*" - Was passiert wenn man Windows auf einem Kriegsschiff installiert... (...es geht (natürlich;-) schief!)
+        * Das "Smartship" USS Yorktown (CG-48), zeigte das es sich NICHT um Echtzeit handelt
+        * *Round-Robin* bei Threads GLEICHER Priorität
+        * in Desktopsystemen werden Vordergrundprozesse bevorzugt, auf Servern, die anderen
+        * *Priority Boost* - z.B. zum Fenster zeichnen, des Nutzerempfindens wegen
+
+### Threads (Leichtgewichtprozesse) ###
+
+* Idee
+    * *Prozess* = Kontainer für *Ressourcen* (passiv)
+    * *Thread* = identifizierbarer unabhängiger Handlungsablauf (aktiv)
+    * der Kooperationsgedanke steht im Vordergrund, gemeinsamer Adressraum etc.
+* Threads können nur innerhalb eines Prozesses existieren; Sonderfall bei *fork*
+* Prozesse und ihre jeweiligen Threads teilen sich fast alles außer
+    * den Registern
+    * dem Stack
+    * etc.
+
+* Threads haben einen **eigenen Stack** (*malloc* wäre zwar Prozessweit nutzbar, der Pointer ist aber meist nur lokal bekannt)
+* sind schneller und leichtgewichtiger als *Prozesse*
+* effektive Ausnutzung mehrerer *CPU-Kerne*
+* Performancegewinn durch Dekomposition (Aufspaltung/ Zergliederung) in Threads
+* User-/ Kernel- Level-Threads
+	* Threads im *Userspace* (also Nutzerkontext) - *User-Level-Threads*
+		* die entspr. Thread-Bibo implementiert eine Art *kooperatives Scheduling* - mit all ihren Vor- und Nachteilen
+		* geht sogar auf Betriebssystemen, die eigentl. keine Threads kennen - z.B. *MS-Dos*
+		* geht sehr schnell, ist besonders effektiv
+		* macht ein Thread einen Systemruf, blockiert der gesamte Prozesse (inkl. all seiner Threads) solange - gleiches gilt für *Page Fault* (also die Speicherauslagerung auf die Festplatte)
+		* mit 'select()' ließe sich vorher abfragen, ob ein Systemruf blockieren kann
+	* Threads im *Kernelspace* (1 Userspace-Thread ist je 1 Kernelaktivität zugeordnet)
+		* Die Threads sind dem Kernel bekannt, der sie berücksichtigt
+		* die nötigen Systemein- & austritte sind zeitaufwendig
+* single-threaded vs. multi-threaded
+	* Programme sind üblicherweise erstmal single-treaded - wie auch die sequentielle Denkweise vieler ;-)
+	* viele Dinge sind ebenfalls Prozessspezifisch, also für single-threaded Programme, ausgelegt (z.B.: errno(), Signalhandler)
+	* viele Bibliotheken sind nicht *Thread-sicher*!
+	* Am besten gleich parallelisiert programmieren
+	* ...
+* Unter Windows: *Threads* genannt
+* Unter GNU/Linux: auch *Fibers* genannt (?)
+	* *LinuxThreads* sind nicht POSIX-kompatibel und haben einige Nachteile
+	* Die *Native POSIX Thread Library* (kurz: *NPTL*) -> *pthreads()* siehe `man 7 pthreards`
+	  * unterschiedliche Implementierungen je nach Unix, jedoch sollten sie alle POSIX-kompatibel sein
+	  * Es gibt eine API für die Windowskompatibilität *pthreads-w32* (?)
+* Pthreads-API (API der Native POSIX Thread Library)
+	* Threads anlegen, wieder zusammenführen etc.
+	* Synchronisationsmechanismen: etwa die *Semaphore*
+		* Thread unbedingt weiter ausführen (um Speicherzugriffsoperation abzuschließen) `pthread_mutex_lock()`
+		* Thread wieder in Normalzustand zurücksetzen `pthread_mutex_unlock()` 
+		* Sinnvoll um z.B. schreibende Zugriffe abzusichern; verhindern von konkurierenden Zugriffen
+	* Die `Pthreads_Create()` braucht eine `Start_Function()` (als Funktionspointer) übergeben, die der neue Thread ausführt
+	* Kompilieren mittels `-lpthreads` -Option
+	* Keine Vater-Sohn- Beziehung wie bei Prozessen; Die Threads eines Prozesses sind im Prinzip gleichberechtigt
+	* Threads können vom zugehörigen Prozess abgekoppelt werden (detach)
+	* nicht abgekoppelte Threads müsen gejoined werden, ansonten analog zum *Zombie-Status* von Prozessen
+	* Achtung! Beim Beenden werden auch alle dazugehörigen Variablen (auf dem Stack) gelöscht. Pointer würde somit ins leere zeigen. Daher: gobale/ static Variablen oder malloc verwenden, um Speicher vom *Heap* abzugreifen
+* Die *GNU Portable Threads* (kurz *GNU Pth*)
+
+Tags: {{tag>Mitschriften Betriebssysteme Semester:WS2013/2014 Informatik:Semester_1 Betriebssysteme:Linux Betriebssysteme:Wind... Betriebssystemvergleich}}

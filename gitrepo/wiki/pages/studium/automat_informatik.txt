@@ -1,1 +1,41 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/automat_informatik.txt
+Automaten
+=========
+
+Ein Automat ist ein *formales [[Modell]]* um [[formale Sprache|formale Sprachen]] zu verarbeiten.
+
+
+Notation und Darstellung
+------------------------
+
+<graphviz>
+digraph M {
+graph [rankdir=LR]
+Z_0 -> Z_1 [label=a]
+Z_0 -> Z_0 [label=b]
+Z_0 -> Z_0 [label=c]
+Z_1 -> Z_1 [label=a]
+Z_1 -> Z_2 [label=b]
+Z_1 -> Z_0 [label=c]
+Z_2 -> Z_1 [label=a]
+Z_2 -> Z_0 [label=b]
+Z_2 -> Z_E [label=c]
+Z_E -> Z_E [label=a]
+Z_E -> Z_E [label=b]
+Z_E -> Z_E [label=c]
+}
+</graphviz>
+
+{{:studium:zustaende.png|Zustandssymbole}}
+
+
+
+Automatentypen
+--------------
+
+### DFA (deterministischer endlicher Automat) ###
+
+Ein [[DFA]] (engl.: *Deterministic Final Automat*) ist ein **Automat mit endlich vielen [[Zustand|Zuständen]] und [[Übergang|Übergängen]]** zwischen diesen.
+
+* [[Übergang|Zustandswechsel]] bei jedem *Schritt* (also der Verarbeitung eines *Zeichens*)
+* Eine *Zeichenfolge* ([[Wort]]), wird vom Automaten akzeptiert, wenn sie zu einem *akzeptierten Endzustand* führt.
+

@@ -1,1 +1,16 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/actions/woechentliche_online-lerngruppe_im_mitschriften-chat.txt
+<- [[:Mitschriften]]
+
+======  Wöchentliche Online-Lerngruppe im Mitschriften-Chat ======
+
+Neu hier und suchst Anschluss? Dann schau doch mal im [[https://palava.tv/Mitschriften-Chat|Mitschriften-Chat]] beim wöchehentlichen Treffen am Donnerstagabend vorbei!
+
+~~TASK:Norman?2014-06-19!~~
+
+^Ort | https://palava.tv/Mitschriften-Chat|
+^Wann | Wöchentlich Donnerstags, ab 20:00 Uhr |
+
+Bei Fragen zum Termin könnt ihr euch auch gern vorab an mich wenden.  --- //[[user:norman|Norman]] 2014/06/18 13:04//
+
+{{tag>Lerngruppe Termin Kommunikation Einarbeitung}}
+
+~~DISCUSSION~~

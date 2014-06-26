@@ -1,1 +1,19 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/bwl.txt
+Betriebswirtschaftslehre (i-370: BWL)
+=====================================
+
+* Lehrer: Dr. Wolf-Eckart Grüning (http://www.htw-dresden.de/wiwi/personal/lehrkraefte-fuer-besondere-aufgaben/dipl-lehrerin-beate-mickel.html)
+* Studiengang: Informatik, HTW-Dresden
+  * Sommersemester 2014
+    * [[Vorlesungsmitschriften_Bwl|Vorlesungsmitschriften]] (Etherpad; s.a. Opal-Kurs: https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/6498320384)
+    * [[Bwl-Themenseite]] (Wikiartikel)
+  * Literaturempfehlungen:
+
+Zusammenfassung:
+----------------
+
+Diese Aufzeichnung gehen zurrück auf die im Sommersemester 2014 an der HTW Dresden, im Studiengang "Allgemeine Informatik", gehaltene Vorlesung "i-370: BWL" (siehe Opal-Kurs: https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/6498320384) von Herrn Dr. Wolf-Eckart Grüning sowie den dazugehörigen Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit.
+Konstruktive Verbesserungsvorschläge können aber gerne hier hinterlassen werden.
+
+Tags: {{tag>Betriebswirtschaftslehre Semester:SS2014 Informatik:Semester_2}}

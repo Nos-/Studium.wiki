@@ -1,1 +1,12 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/vorlesungsmitschriften_thinf.txt
+Vorlesungsmitschriften Theoretische Informatik
+==============================================
+
+* [[zu den bisherigen Vorlesungen]]
+* [[https://mitschriften.pads.ccc.de/500|Vorlesung vom ...]]
+* [[https://mitschriften.pads.ccc.de/501|Vorlesung vom ...]]
+
+Passwort: Dresden
+
+Zur Erstellung weitere [[http://de.wikipedia.org/wiki/Etherpad|Etherpads]] hier klicken: https://mitschriften.pads.ccc.de/2 (anschließend einfach den Link des Pads oben eintragen)
+
+{{tag>Informatik Theoretische_Informatik Mitschriften}}

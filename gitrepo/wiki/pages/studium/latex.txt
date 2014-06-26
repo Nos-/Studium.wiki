@@ -1,1 +1,12 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/latex.txt
+Das Textsatzsystem LaTeX für den Hochschulalltag
+================================================
+
+*LaTeX* ist ein Textsatzsystem zum erstellen professioneller Ausarbeitungen und im ingieurwissenschaftlichen Bereich weit verbreitet. Siehe auch die Erklärung auf http://www.dante.de/tex/TeXAnfaenger.html.
+Community
+---------
+
+* [[https://www.htw-dresden.de/fakultaet-informatikmathematik/fakultaet/einrichtungen/fachschaftsrat-informatikmathematik/latex.html|Latex-Selbsthilfegruppe]] der Htw-Dresden
+* [[http://tn-home.de/TUGDD/index.html|TeX-User-Group Dresden]]
+
+
+{{tag>Textsatz:LaTeX}}

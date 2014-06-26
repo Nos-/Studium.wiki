@@ -1,1 +1,16 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/gdi-themenseite.txt
+Themenseite Grundlagen der Informatik
+=====================================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet (Grundlagen der) Informatik thematisch strukturieren.
+
+* [[Was ist Informatik]]
+* [[Informatik-Grundlagen]]
+* ...
+
+Weitere nützliche Links
+------------------------
+
+Etwas zur "O"-Notation (Laufzeitangabe/ Speicherkomplexität):
+* http://bigocheatsheet.com/
+
+{{tag>Informatik}}

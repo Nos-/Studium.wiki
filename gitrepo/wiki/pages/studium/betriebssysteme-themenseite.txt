@@ -1,1 +1,17 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/betriebssysteme-themenseite.txt
+Themenseite Betriebssysteme
+===========================
+
+Diese Themenseite soll, nach dem Vorbild der Wikipedia, das Themengebiet Betriebssysteme thematisch strukturieren.
+
+* [[Was sind Betriebssysteme]]
+* [[praktikumsnotizen_bsys|Betriebssysteme-Einstieg]]
+* [[Betriebssystemfamilien]]
+* ...
+
+Siehe auch:
+-----------
+
+* [[studium:programmieren-themenseite|Themenseite Programmieren]]
+
+
+{{tag>Betriebssysteme}}

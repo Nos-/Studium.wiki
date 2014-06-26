@@ -1,1 +1,64 @@
-/var/www/dokuwiki/data/gitrepo/wiki/media/wiki/mitschriften20140107.md.txt
+## Kommunikation ##
+
+### synchron ###
+
+Kommunikationspartner warten auf einander.
+Sowohl das Senden als auch das Empfangen kann blockieren! Eignet sich ansonsten gut für sequentielle Abarbeitung.
+
+Abhilfe: Abruch nach Timeout
+
+### asynchron ###
+
+Kommunikationspartner warten nicht auf einander. Daher ggf. Zwischenspeicher nötig.
+Blockiert nicht! Eignet sich eher für Parallelverarbeitung, da nicht wartend.
+
+### Beispiel: "Forkbombe" ###
+
+    
+
+### Verbindungsorientierte Kommunikation ###
+
+* Ablauf in 3 Phasen:
+    * Verbindungsaufbau
+    * Datenübertragung
+    * Verb. abbau
+
+### Verbindungslose Kommunikation ###
+
+* Ablauf:
+    * (nur) Datenübertragung
+
+### Verbindungsarten ###
+
+* *Unicast*: Punkt-zu-Punkt-Verbindung
+* *Multicast*: 1 zu viele (aber nicht alle) 
+* *Broadcast*: 1 zu alle
+
+### etwas Praxis ###
+
+* Kommunikation per *Datei*
+* Kommunikation per *(unnamed) Pipe*
+* Kommunikation per *Signal*
+
+#### Kommunikation per Datei ####
+
+* ältester *IPC-Mechanismus*
+* sehr vielseitig
+* kann ineffizient sein (Massenspeicherzugriff)
+* Lese-Schreib- Problemlösungsansätze: *Filelocking* (z.B. per Lockfile: `lockf())` oder *Synchronisation* (z.B. per Semaphore)
+
+#### Kommunikation per Pipe ####
+
+* ähnlich Dateien (mit read, write, close; jedoch kein open)
+* Vorgehensweise: `pipe()` (zu dt.: Röhre)
+* 2 Übertragungskanäle (einer zum schreiben und einer zum lesen) - die nicht (mehr) benötigten müssen geschlossen werden
+* häufig vor *fork* eingesetzt
+* *read()* und *write()* werden vom OS gepuffert sind teilweise synchron (es wird gewartet)
+* nur zw. verwandten Prozessen mögl.
+* mit den C- Funktioen `popen()` und `pclose()` klappts auch mit anderen Prozessen - und sogar unter Windows
+
+* *benannte Pipe* wären persistent und ebenfalls für andere Prozesse zugreifbar
+
+##Nachtrag##
+
+* Lesen von leerer/ geschlosener Pipe -> siehe überarbeitete Präsentation vom Baumgartl

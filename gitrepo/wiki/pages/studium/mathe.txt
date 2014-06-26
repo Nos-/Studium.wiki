@@ -1,1 +1,31 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/mathe.txt
+Mathematik 1
+============
+
+(Mathematik für Informatiker)
+-----------------------------
+
+(http://www2.htw-dresden.de/~neumannk/Mathematik.html)
+
+
+* Professor: Prof. Dr. rer. nat. habil. Klaus Neumann (http://www2.htw-dresden.de/~neumannk/)
+* Studiengang: Informatik, HTW-Dresden
+  * Wintersemester 2013/2014
+    * [[Vorlesungsmitschriften_Mathe1|Vorlesungsmitschriften]] (in einem ChaosPad)
+    * [[Mathematik-Themenseite]] (Wikiartikel)
+  * Literaturempfehlungen
+    * vom Prof.
+    * sonstige
+      * Wikibook: [[Mathe_für_Nicht-Freaks(Wikibook)|Mathe für Nicht-Freaks(Wikibook)]]
+      * Wikiversity: [[https://de.wikiversity.org/wiki/Fachbereich_Mathematik]] (incl. Vorkurs und diversen Übungsaufgaben auf universitärem Niveau etc. - Alles unter freier Lizenz!)
+  * Softwareempfehlungen
+    * Matheprogramm für PC& Smartphone: GeoGebra ([[http://www.geogebra.org/cms/de/]]), Beispielmaterialien: [[http://www.geogebratube.org/?lang=de|GeoGebraTube]]
+
+Zusammenfassung:
+----------------
+
+Diese Aufzeichnung gehen zurrück auf die im Wintersemester 2013/2014 an der HTW Dresden, im Studiengang "Allgemeine Informatik", gehaltene Vorlesung "Mathematik Studiengang Informatik" (Mathematik für Informatiker) von Herrn Prof. Dr. rer. nat. habil. Klaus Neumann (http://www2.htw-dresden.de/~neumannk/), Übungen und teils auch eigenen Beschäftigungen rund um die behandelten Themen.
+
+Sie erhebt keinen Anspruch auf Vollständigkeit und Fehlerfreiheit.
+Konstruktive Verbesserungsvorschläge können aber gerne hier hinterlassen werden.
+
+Tags: {{tag>Mathematik Semester:WS2013/2014 Semester:SS2014 Mathematik:Semester_1 Mathematik:Semester_2 Software:Mathetools:Geogebra}}

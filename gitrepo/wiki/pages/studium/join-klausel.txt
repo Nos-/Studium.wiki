@@ -1,1 +1,16 @@
-/var/www/dokuwiki/data/gitrepo/wiki/pages/studium/join-klausel.txt
+Joins in Datenbanken
+====================
+
+Werden für Abfragen verwendet und dienen auch der Verknüpfung von Tabellen. Es gibt sie in verschiedener Art.
+
+Hier ein Beispiel mit [[WHERE-Klausel|WHERE]] sowie mit [[JOIN-Klausel|JOIN-Klauseln]]:
+
+<code SQL>
+  -- Variante mit Where-Klauseln (wird intern in Joins umgewandelt)
+  CREATE VIEW Paz(Mitarbeiter, Projekt, Zuordnung) AS SELECT M.Nachname, P.Proname, Z.Plananteil FROM Projekt P, Zuordnung Z, Mitarbeiter M WHERE M.MitID=Z.MitID AND Z.ProNr=P.ProNr
+  
+  -- Variante mit Joins
+  CREATE VIEW Paz(Mitarbeiter, Projekt, Zuordnung) AS SELECT M.Nachname, P.Proname, Z.Plananteil FROM Projekt P JOIN Zuordnung Z ON Z.ProNr=P.ProNr JOIN Mitarbeiter M ON M.MitID=Z.MitID
+</code>
+
+Während bei der ersten Variante erst eine normale [[SELECT-Abfrage]] gemacht und deren Ergebnis mit *WHERE* eingegrenzt wird, wird der der 2. Variante bei den Quelltabellen per *JOIN* angesetzt. Das *AND* verknüpft die beiden *WHERE*-Klauseln während sich das 2. *JOIN* auf das Ergebnis des 1. bezieht.
