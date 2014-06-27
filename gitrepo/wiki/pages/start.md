@@ -1,4 +1,5 @@
-====== Willkommen im Mitschriftenwiki ======
+Willkommen im Mitschriftenwiki
+==============================
 
 Du tippst im Studium fleißig an deinem Rechner mit und möchtest deine Mitschriften nicht länger auf deiner Festplatte, bei Dropbox oder Google versauern lassen? Du bist es leid, nach jedem Studientag deine Aufzeichnungen aufwendig mit denen deiner Kommilitonen abzugleichen. Du benutzt eh viel lieber die [[http://www.wikipedia.org|Wikipedia]], als jedes mal in die Bibliothek zu gehen?
 
@@ -12,7 +13,8 @@ Für ein gutes Miteinander ist jedoch das einigen auf bestimmte Regeln wichtig:
 
 <WRAP center round info>
 
-===== Benutzungsregeln =====
+Benutzungsregeln
+----------------
 
 Bitte beachte die [[Grundregeln dieses Wikis|Grundregeln dieses Wikis]]!
 
@@ -24,43 +26,44 @@ Vor allem die Punkte:
 </WRAP>
 
 
-===== Aufbau dieses Wikis =====
+Aufbau dieses Wikis
+-------------------
 
 Dieses Wiki besteht aus den folgenden drei Bereichen:
 
-==== Die "Spielwiese" (engl.: playground) ====
+### Die "Spielwiese" (engl.: playground) ###
 
 Ist die [[Playground:Playground|Experimentierecke]] des Wikis. Sie bietet auber auch einen guten Überblick über den Funktionsumfang dieses Wikis, da auf ihr die verschiedensten Plugins ausprobiert werden - prima zum "abgucken" und lernen für eigene Wikiartikel ;-).
 
-==== Der Bereich Studium ====
+### Der Bereich Studium ###
 
 Hier befinden sich meine [[Studium:Mitschriften]], die ihr gerne erweitern und - falls nötig - korrigieren könnt.
 
-==== Der Bereich Wiki/ Dokumentation ====
+### Der Bereich Wiki/ Dokumentation ###
 
 Hier befindet sich schließlich die [[wiki:Dokuwiki|Dokumentation]] des Wikis selbst, für alle die sich einarbeiten wollen oder einfach nur mal neugierig sind.
 
-==== Der Bereich Blog/ Mitteilungen ====
+### Der Bereich Blog/ Mitteilungen ###
 
 Hier findest du [[:blog:start|Mitteilungen]] rund ums Wiki.
 
-===== FAQ (Häufig gestellte Fragen) =====
+FAQ (Häufig gestellte Fragen)
+-----------------------------
 
-
-====Allgemeines====
+###Allgemeines###
 
   * Es kann vorkommen, das bei Speichern von Artikeln das Browserfenster leer bleibt. In diesem Fall bitte die Seite nochmal neuladen ("Seite Aktualisieren", geht meist per F5-Taste).
   * Für technische Informationen zum Wiki siehe auch: [[Dokuwiki_Technisches]] sowie die Dokumentation des Wikis im Bereich [[wiki:welcome|Wiki]].
 
 
-====Zum Einstieg====
+###Zum Einstieg###
   * [[http://www.youtube.com/watch?v=BwAE5kkliyM&feature=c4-overview&list=UU_FGVqET9-GHgKZ7G0ejTSA|Videoclip zum allgemeinen Umgang mit Wikis mit Schwerpunkt (Hoch-)Schule]] - anschauenswert! (auch wenn dort ein leicht anderes Wiki vorgestellt wird, ist die Funktionalität nahezu gleich) 
   * Umgang mit Dokuwiki am Beispiel des AK Vorrat: {{youtube>AqF-FPriY2k?medium}} Quelle: http://www.youtube.com/watch?v=AqF-FPriY2k Lizenz: CreativeCommons Namensnennung 2.0 Deutschland (kurz: [[http://creativecommons.org/licenses/by-sa/2.0/ | CC BY 2.0 DE]])
   * Siehe auch alle mit {{tagpage>Einarbeitung}} verstichworteten Wikiartikel.
   * (noch) kein Student bzw. kein Student mehr? Du möchtest aber trotzdem mehr über Wikis und freie Lerninhalte im Bildungsbereich erfahren, dann schau dochmal beim [[http://meta.wikimedia.org/wiki/Wikipedia-Schulprojekt|Wikipedia-Schulprojekt]] rein!
 
 
-====Funktionen & Tools ====
+###Funktionen & Tools###
 
 * [[https://palava.tv/Mitschriften-Chat | Gruppen-Videochat]] (Mehr Infos im Palavablog: https://blog.palava.tv/)
 * [[https://mitschriften.pads.ccc.de/2 | MitschriftenPad]] (s. a. [[http://de.wikipedia.org/wiki/Etherpad|ChaosPad]] für weitere Informationen)
@@ -70,21 +73,22 @@ Hier findest du [[:blog:start|Mitteilungen]] rund ums Wiki.
 
 ----------
 
-===== Neuigkeiten aus dem Wiki =====
+Neuigkeiten aus dem Wiki
+------------------------
 
-==== Aktuelle Mitteilungen ====
+###Aktuelle Mitteilungen###
 
 {{autoarchive>blog?desc}}
 
 {{blogfeed>blog|Als Newsfeed abonieren}}
 
-==== Neue und überarbeitete Artikel ====
+###Neue und überarbeitete Artikel###
 
 {{autoarchive>*}}
 
 [[blog:start|Alle Blogeinträge anzeigen...]] oder {{blogfeed>*|als Newsfeed abonieren}}.
 
-==== Neueste Diskussionen ====
+###Neueste Diskussionen###
 
 Dies sind die Wikiartikel mit den neuesten Diskussionsbeiträgen:
 
