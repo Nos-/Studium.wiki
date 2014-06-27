@@ -1,7 +1,5 @@
 Welcome to the Studium wiki
 ===========================
 
-Hello world!
-
-  :-)
+Hier gehts zur [Startseite](../start).
 
