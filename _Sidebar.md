@@ -1,6 +1,7 @@
-===== Wikiübersicht =====
+Wikiübersicht
+-------------
 
-====Die Bereiche des Wikis====
+###Die Bereiche des Wikis###
 
 * [[:start| Startseite]]
 * [[:playground:playground|"Spielwiese" (Probierecke)]]
@@ -8,37 +9,37 @@
 * [[:wiki:Dokuwiki|Wiki (Dokumentation/Hilfe)]]
 * [[:blog:start| Blog (Mitteilungen)]]
 
-====Stichwort-"wolke"====
+####Stichwort-"wolke"####
 
 ~~TAGCLOUD:20>.~~
 
 -> Stichwort basierte [[:SeitenSuche]]
 
 
-====Wort-"wolke"====
+####Wort-"wolke"####
 ~~CLOUD>.~~
 
 
-===== Zu Erledigendes =====
+###Zu Erledigendes###
 
-====Ihre Aufgaben:====
+####Ihre Aufgaben:####
 ~~TODOLIST assigned:@@USER@@~~
 
-====weitere aktuelle Aufgaben====
+####weitere aktuelle Aufgaben####
 ~~TODOLIST assigned:no startbefore:+14 duebefore:+14~~
 
 [[Aufgabenueberblick|Aufgabenüberblick]]
 
 
-===== gewünschte Wikiartikel =====
+###gewünschte Wikiartikel###
 
 Hilf mit die [[:Gewuenschte_Artikel|gewünschten Wikiartikel]] zu erstellen...
 
-===== verwaiste Wikiartikel =====
+###verwaiste Wikiartikel###
 
 ...Und die [[:Verwaiste_Wikiartikel|Verwaisten Wikiartikel]] aufzuräumen!
 
-===== Hilfe/ Tools =====
+###Hilfe/ Tools###
 
 * Bearbeiten & Co. (siehe Menü an der rechten Seite)
 * Volltextsuche (siehe Suchefeld oben rechts)
