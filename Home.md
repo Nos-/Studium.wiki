@@ -8,7 +8,7 @@ Da man aber nicht nur aus Erfolgen sondern auch Fehlschägen lernen kann, hier d
 
 Siehe auch
 ----------
-* Artikel im [StuRa-Wiki](http://wiki.stura.htw-dresden.de/index.php/Hauptseite) über [Mitschriftenverwaltungen](http://wiki.stura.htw-dresden.de/index.php/Mitschriftenverwaltung)
+* Artikel im [StuRa-Wiki](http://wiki.stura.htw-dresden.de/index.php/Hauptseite) über [Lernplattformen](https://wiki.stura.htw-dresden.de/index.php/Lernplattform) oder [Mitschriftenverwaltungen](http://wiki.stura.htw-dresden.de/index.php/Mitschriftenverwaltung)
 * [StudienWiki](http://www.informatik.htw-dresden.de/~s70341/cgi-bin/dokuwiki/doku.php)
 * [Wikiversity](https://www.wikiversity.org/)
 * [WikiBooks](https://www.wikibooks.org/)
